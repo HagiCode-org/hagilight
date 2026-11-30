@@ -65,7 +65,6 @@ const PROVIDER_SLUG_MAP = {
   QoderCli: 'qoder',
   KiroCli: 'kiro',
   KimiCli: 'kimi',
-  GeminiCli: 'gemini',
   DeepAgentsCli: 'deepagents',
   PiCli: 'pi',
   OmpCli: 'omp',
