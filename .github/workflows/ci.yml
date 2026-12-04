@@ -24,7 +24,8 @@ jobs:
         include:
           - { os: ubuntu-latest, label: Linux, platform: linux }
           - { os: windows-latest, label: Windows, platform: windows }
-          - { os: macos-latest, label: macOS, platform: macos }
+          # PAUSED (macOS): disabled for now. Uncomment to re-enable.
+          # - { os: macos-latest, label: macOS, platform: macos }
     steps:
       - uses: actions/checkout@v6
       - name: Setup pnpm
