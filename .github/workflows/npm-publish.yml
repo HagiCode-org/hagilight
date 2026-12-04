@@ -5,6 +5,14 @@ on:
     branches: [main]
   release:
     types: [published]
+  # Stable publish of an existing release tag. A release published with GITHUB_TOKEN (for example by
+  # release-publish-scheduled.yml) does not fire the release event, so that workflow dispatches this one.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable release tag to publish, vX.Y.Z
+        required: true
+        type: string
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -14,7 +22,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: npm-publish-${{ github.event_name }}-${{ github.ref || github.run_id }}
+  group: npm-publish-${{ github.event_name }}-${{ inputs.tag || github.ref || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -65,12 +73,12 @@ jobs:
           echo "Hagilight core, Docusaurus, Mermaid, plain Astro, and Starlight packages, version $VERSION: $RESULT (dist-tag: dev)." >> "$GITHUB_STEP_SUMMARY"
 
   publish-release:
-    if: github.event_name == 'release' && github.event.action == 'published' && !github.event.release.prerelease && !github.event.release.draft
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && github.event.action == 'published' && !github.event.release.prerelease && !github.event.release.draft)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
@@ -84,7 +92,7 @@ jobs:
       - name: Verify stable release tag
         id: version
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: echo "version=$(node scripts/release.mjs verify "$RELEASE_TAG")" >> "$GITHUB_OUTPUT"
       # The example builds run in CI; the stamped tarballs are packed and installed below.
       - name: Type-check and test

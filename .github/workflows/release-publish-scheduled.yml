@@ -1,0 +1,45 @@
+name: Release Publish (scheduled)
+
+# Publishes the newest draft release every day at 00:00 Asia/Shanghai (16:00 UTC).
+# Drafts are created by release-draft-action.yml; this workflow only flips the newest one to published.
+# It uses the default GITHUB_TOKEN, so the publish (and the tag it creates) does NOT trigger other
+# workflows by itself. workflow_dispatch is the exception, so this workflow dispatches npm-publish.yml
+# for the new tag (needs actions: write). No PAT is required.
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Publish the newest draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Newest draft by creation time; the API id stays valid even for an untagged draft.
+          id="$(gh api "repos/${GH_REPO}/releases?per_page=100" \
+            --jq '[.[] | select(.draft)] | sort_by(.created_at) | reverse | .[0].id // empty')"
+          if [ -z "$id" ]; then
+            echo "No draft release to publish."
+            exit 0
+          fi
+          tag="$(gh api -X PATCH "repos/${GH_REPO}/releases/${id}" -F draft=false --jq .tag_name)"
+          echo "Published release: $tag"
+          # A release published with GITHUB_TOKEN does not fire the release event, so dispatch npm publish explicitly.
+          gh workflow run npm-publish.yml --ref "${GITHUB_REF_NAME}" -f tag="$tag"
+          echo "Dispatched npm-publish.yml for $tag"
