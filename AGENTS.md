@@ -82,6 +82,8 @@ node test/mermaid-browser.mjs  # Mermaid browser checks alone: default, reduced-
 - All three demo workflows run independently on pushes to `main`; none updates `gh-pages`. Each force-pushes its branch as one latest commit (`force_orphan: true`, with `CNAME` and `.nojekyll` kept) on every publish, so a demo branch is not a rollback source; roll back by reverting the offending source commit on `main`.
 - `release-draft-action.yml` maintains the next stable draft through `HagiCode-org/hagi-release-drafter@v0.1.2`, from Conventional Commit messages since the latest `vX.Y.Z` tag (no PR labels needed, direct pushes to `main` are included). A feature bumps the minor, a breaking change bumps the minor while 0.x (major afterwards), anything else bumps the patch; run the workflow manually with the `version` input to override. Publishing the draft triggers `npm-publish.yml`.
 
+- `release-publish-scheduled.yml` runs every day at 00:00 `America/Los_Angeles` (and on manual dispatch). It publishes the newest draft made by `release-draft-action.yml`. A release published with the default token does not fire the release event, so this workflow dispatches `npm-publish.yml` for the new tag itself (`actions: write`).
+
 ## Package management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
