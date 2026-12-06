@@ -1,6 +1,6 @@
 name: Release Publish (scheduled)
 
-# Publishes the newest draft release every day at 00:00 Asia/Shanghai (16:00 UTC).
+# Publishes the newest draft release every day at 00:00 America/Los_Angeles (Pacific time, daylight saving included).
 # Drafts are created by release-draft-action.yml; this workflow only flips the newest one to published.
 # It uses the default GITHUB_TOKEN, so the publish (and the tag it creates) does NOT trigger other
 # workflows by itself. workflow_dispatch is the exception, so this workflow dispatches npm-publish.yml
@@ -8,7 +8,8 @@ name: Release Publish (scheduled)
 
 on:
   schedule:
-    - cron: '0 16 * * *'
+    - cron: '0 0 * * *'
+      timezone: America/Los_Angeles
   workflow_dispatch:
 
 permissions:
