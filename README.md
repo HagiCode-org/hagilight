@@ -10,7 +10,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/HagiCode-org/hagilight?label=release)](https://github.com/HagiCode-org/hagilight/releases)
 [![Last commit](https://img.shields.io/github/last-commit/HagiCode-org/hagilight)](https://github.com/HagiCode-org/hagilight/commits/main)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ESM-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Astro](https://img.shields.io/badge/Astro-6%20%7C%207-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-CB3837?logo=npm&logoColor=white)](https://docs.npmjs.com/generating-provenance-statements)
 [![Core demo](https://img.shields.io/badge/demo-core-2ea44f)](https://hagilight.hagicode.com)
 [![Starlight demo](https://img.shields.io/badge/demo-starlight-2ea44f)](https://hagistar.hagicode.com)
@@ -360,3 +360,21 @@ neither routes nor Footer URLs. Both packages coordinate through
 `@hagicode/hagilight-core/rss-ownership`. Having both packages installed does not enable
 either integration. If the Starlight integration is present with RSS explicitly
 disabled, the plain-Astro `hagilight()` owns the RSS routes instead.
+
+## Development
+
+This is a pnpm workspace (`packages/*` and `examples/*`). Use `corepack enable` once so the pinned pnpm version from `package.json` is used.
+
+```sh
+pnpm install
+pnpm run build              # compile every package's src/ to dist/
+pnpm run typecheck          # build, then check the route files and test/types fixtures
+pnpm test                   # build, then run the node:test suites in test/
+pnpm run build:example      # build the demo sites and verify their output
+```
+
+`pnpm run test:viewport` also runs the Playwright browser checks and needs Chromium. [AGENTS.md](./AGENTS.md) has the full command list, the package boundaries and the publishing rules.
+
+## License
+
+Released under the [MIT License](./LICENSE).
