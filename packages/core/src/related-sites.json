@@ -563,5 +563,33 @@
       "ru-RU": "Получите SuperDucky в Microsoft Store."
     },
     "url": "https://apps.microsoft.com/detail/9NDBTDKQBX30"
+  },
+  {
+    "id": "modsift-docs",
+    "name": {
+      "zh-CN": "ModSift 文档",
+      "zh-Hant": "ModSift 文件",
+      "en-US": "ModSift Docs",
+      "ja-JP": "ModSift ドキュメント",
+      "ko-KR": "ModSift 문서",
+      "de-DE": "ModSift-Dokumentation",
+      "fr-FR": "Documentation ModSift",
+      "es-ES": "Documentación de ModSift",
+      "pt-BR": "Documentação do ModSift",
+      "ru-RU": "Документация ModSift"
+    },
+    "description": {
+      "zh-CN": "PC 游戏模组安全扫描工具 ModSift 的使用指南。",
+      "zh-Hant": "PC 遊戲模組安全掃描工具 ModSift 的使用指南。",
+      "en-US": "User guide for ModSift, a security scanner for PC game mods.",
+      "ja-JP": "PC ゲームの MOD をセキュリティスキャンする ModSift の使い方です。",
+      "ko-KR": "PC 게임 모드 보안 검사 도구 ModSift의 사용 안내입니다.",
+      "de-DE": "Anleitung zu ModSift, einem Sicherheitsscanner für PC-Spielmods.",
+      "fr-FR": "Guide de ModSift, un outil d’analyse de sécurité des mods de jeux PC.",
+      "es-ES": "Guía de ModSift, una herramienta de análisis de seguridad para mods de juegos de PC.",
+      "pt-BR": "Guia do ModSift, uma ferramenta de análise de segurança para mods de jogos de PC.",
+      "ru-RU": "Руководство по ModSift, сканеру безопасности модов для компьютерных игр."
+    },
+    "url": "https://modsift.hagicode.com/"
   }
 ]

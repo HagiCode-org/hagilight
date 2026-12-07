@@ -47,6 +47,7 @@ test('matches Docs footer destinations, order, and localized link copy', () => {
     'hagicode-main', 'hagicode-docs', 'newbe-blog', 'index-data', 'compose-builder', 'status-page',
     'awesome-sites', 'awesome-design-gallery', 'soul-builder', 'trait-builder', 'openspec-docs', 'omniroute-docs',
     'fullstack-tutorial', 'gallery', 'impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store',
+    'modsift-docs',
   ]);
   assert.equal(links.quick[0].label, 'Download HagiCode');
   assert.equal(links.quick[1].label, 'Download HagiCode for Windows');
@@ -144,8 +145,8 @@ test('includes the Impeccable Commands site with a localized description for eve
     resolveSiteLinks('zh-CN').relatedSites.find(({ id }) => id === 'impeccable-site').description,
   );
   assert.deepEqual(
-    resolveSiteLinks('en-US').relatedSites.slice(-4).map(({ id }) => id),
-    ['impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store'],
+    resolveSiteLinks('en-US').relatedSites.slice(-5).map(({ id }) => id),
+    ['impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store', 'modsift-docs'],
   );
   assert.equal(
     resolveSiteLinks('en-US', { siteId: 'impeccable-site' }).relatedSites.some(({ id }) => id === 'impeccable-site'),
@@ -175,6 +176,20 @@ test('includes the SuperDucky site and Microsoft Store entries with a localized 
   // SuperDucky Docs lists neither itself nor, through its own URL, a duplicate of its site entry.
   assert.ok(!resolveSiteLinks('en-US', { siteId: 'superducky-docs', siteUrl: 'https://sd.hagicode.com/' })
     .relatedSites.some(({ id }) => id === 'superducky-docs'));
+});
+
+test('ModSift Docs links to its root in every locale and is excluded from its own footer', () => {
+  const siteUrl = 'https://modsift.hagicode.com/';
+  for (const locale of [
+    'zh-CN', 'zh-Hant', 'en-US', 'ja-JP', 'ko-KR',
+    'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU',
+  ]) {
+    const entry = resolveSiteLinks(locale).columns.flatMap(({ entries }) => entries)
+      .find(({ id }) => id === 'modsift-docs');
+    assert.equal(entry?.href, siteUrl, locale);
+  }
+  const ownFooter = resolveSiteLinks('en-US', { siteId: 'modsift-docs', siteUrl });
+  assert.ok(!ownFooter.columns.some(({ entries }) => entries.some(({ id }) => id === 'modsift-docs')));
 });
 
 test('the Fullstack entry can be removed, replaced, or excluded on its own site', () => {
