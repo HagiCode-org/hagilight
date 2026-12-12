@@ -20,12 +20,16 @@ export const FOOTER_FEED_IDS: readonly string[] = ['rss', 'rssLocale', 'sitemap'
  * ecosystem site ids share one namespace on purpose: they never collide.
  */
 const ASSIGNMENT: Readonly<Record<FooterColumnId, readonly string[]>> = {
-  start: ['downloadClient', 'microsoftStore', 'superducky-store', 'dockerCompose', 'productDocs', 'about', 'hagicode-main', 'hagicode-docs'],
+  start: ['downloadClient', 'microsoftStore', 'superducky-store', 'superducky-release', 'dockerCompose', 'productDocs', 'about', 'hagicode-main', 'hagicode-docs'],
   learn: [
     'blogPosts', 'openspec-docs', 'omniroute-docs', 'fullstack-tutorial',
     'impeccable-site', 'awesome-sites', 'awesome-design-gallery', 'superducky-docs',
+    'hagilight-docusaurus-demo',
   ],
-  build: ['hagitask', 'compose-builder', 'soul-builder', 'trait-builder', 'costCalculator', 'gallery', 'index-data', 'steamworks'],
+  build: [
+    'hagitask', 'compose-builder', 'soul-builder', 'costCalculator', 'gallery', 'index-data', 'steamworks',
+    'hagilight-demo', 'hagilight-starlight-demo',
+  ],
   community: ['github', 'discord', 'issueFeedback', 'contactEmail', 'qqGroup', 'newbe-blog', 'status-page'],
 };
 

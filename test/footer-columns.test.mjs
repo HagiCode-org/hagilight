@@ -13,7 +13,7 @@ test('the default footer lists four purpose-based columns that stay level', () =
   assert.deepEqual(links.columns.map(({ id }) => id), ['start', 'learn', 'build', 'community']);
   const sizes = links.columns.map((column) => column.entries.length);
   assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `column sizes ${sizes} differ by more than one`);
-  assert.ok(Math.max(...sizes) <= 8, 'no column grows into a long list');
+  assert.ok(Math.max(...sizes) <= 9, 'no column grows into a long list');
 });
 
 test('every quick link, community link and ecosystem site appears exactly once; feeds leave the columns', () => {

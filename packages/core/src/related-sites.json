@@ -310,34 +310,6 @@
     "url": "https://soul.hagicode.com/"
   },
   {
-    "id": "trait-builder",
-    "name": {
-      "zh-CN": "Trait Builder",
-      "zh-Hant": "Trait Builder",
-      "en-US": "Trait Builder",
-      "ja-JP": "Trait Builder",
-      "ko-KR": "Trait Builder",
-      "de-DE": "Trait Builder",
-      "fr-FR": "Trait Builder",
-      "es-ES": "Trait Builder",
-      "pt-BR": "Trait Builder",
-      "ru-RU": "Trait Builder"
-    },
-    "description": {
-      "zh-CN": "Agent之能",
-      "zh-Hant": "Agent 之能",
-      "en-US": "Shape what an agent can do.",
-      "ja-JP": "Agent の能力を組み立てる体験です。",
-      "ko-KR": "에이전트의 능력을 설계하는 경험입니다.",
-      "de-DE": "Definiere, was ein Agent kann.",
-      "fr-FR": "Définissez ce qu'un agent peut faire.",
-      "es-ES": "Define lo que un agente puede hacer.",
-      "pt-BR": "Defina o que um agente pode fazer.",
-      "ru-RU": "Соберите способности агента."
-    },
-    "url": "https://trait.hagicode.com/"
-  },
-  {
     "id": "openspec-docs",
     "name": {
       "zh-CN": "OpenSpec 文档",
@@ -591,5 +563,117 @@
       "ru-RU": "Руководство по ModSift, сканеру безопасности модов для компьютерных игр."
     },
     "url": "https://modsift.hagicode.com/"
+  },
+  {
+    "id": "superducky-release",
+    "name": {
+      "zh-CN": "超级丫丫下载站",
+      "zh-Hant": "超級丫丫下載站",
+      "en-US": "SuperDucky Downloads",
+      "ja-JP": "SuperDucky ダウンロード",
+      "ko-KR": "SuperDucky 다운로드",
+      "de-DE": "SuperDucky-Downloads",
+      "fr-FR": "Téléchargements SuperDucky",
+      "es-ES": "Descargas de SuperDucky",
+      "pt-BR": "Downloads do SuperDucky",
+      "ru-RU": "Загрузки SuperDucky"
+    },
+    "description": {
+      "zh-CN": "超级丫丫的公开下载镜像",
+      "zh-Hant": "超級丫丫的公開下載鏡像",
+      "en-US": "Public download mirror for SuperDucky.",
+      "ja-JP": "SuperDucky の公開ダウンロードミラーです。",
+      "ko-KR": "SuperDucky의 공개 다운로드 미러입니다.",
+      "de-DE": "Öffentlicher Download-Spiegel für SuperDucky.",
+      "fr-FR": "Miroir de téléchargement public de SuperDucky.",
+      "es-ES": "Espejo público de descargas de SuperDucky.",
+      "pt-BR": "Espelho público de downloads do SuperDucky.",
+      "ru-RU": "Публичное зеркало загрузок SuperDucky."
+    },
+    "url": "https://sd-release.hagicode.com/"
+  },
+  {
+    "id": "hagilight-demo",
+    "name": {
+      "zh-CN": "Hagilight 演示",
+      "zh-Hant": "Hagilight 示範",
+      "en-US": "Hagilight Demo",
+      "ja-JP": "Hagilight デモ",
+      "ko-KR": "Hagilight 데모",
+      "de-DE": "Hagilight-Demo",
+      "fr-FR": "Démo Hagilight",
+      "es-ES": "Demo de Hagilight",
+      "pt-BR": "Demo do Hagilight",
+      "ru-RU": "Демо Hagilight"
+    },
+    "description": {
+      "zh-CN": "Hagilight 核心组件的在线演示",
+      "zh-Hant": "Hagilight 核心元件的線上示範",
+      "en-US": "Live demo of the Hagilight core components.",
+      "ja-JP": "Hagilight コアコンポーネントのライブデモです。",
+      "ko-KR": "Hagilight 핵심 컴포넌트의 라이브 데모입니다.",
+      "de-DE": "Live-Demo der Hagilight-Kernkomponenten.",
+      "fr-FR": "Démonstration en ligne des composants principaux de Hagilight.",
+      "es-ES": "Demostración en vivo de los componentes principales de Hagilight.",
+      "pt-BR": "Demonstração ao vivo dos componentes principais do Hagilight.",
+      "ru-RU": "Живая демонстрация основных компонентов Hagilight."
+    },
+    "url": "https://hagilight.hagicode.com/"
+  },
+  {
+    "id": "hagilight-starlight-demo",
+    "name": {
+      "zh-CN": "Hagilight Starlight 演示",
+      "zh-Hant": "Hagilight Starlight 示範",
+      "en-US": "Hagilight Starlight Demo",
+      "ja-JP": "Hagilight Starlight デモ",
+      "ko-KR": "Hagilight Starlight 데모",
+      "de-DE": "Hagilight-Starlight-Demo",
+      "fr-FR": "Démo Hagilight Starlight",
+      "es-ES": "Demo de Hagilight Starlight",
+      "pt-BR": "Demo do Hagilight Starlight",
+      "ru-RU": "Демо Hagilight Starlight"
+    },
+    "description": {
+      "zh-CN": "Hagilight 的 Starlight 插件演示",
+      "zh-Hant": "Hagilight 的 Starlight 外掛示範",
+      "en-US": "Demo of the Hagilight Starlight plugin.",
+      "ja-JP": "Hagilight の Starlight プラグインのデモです。",
+      "ko-KR": "Hagilight Starlight 플러그인 데모입니다.",
+      "de-DE": "Demo des Hagilight-Starlight-Plugins.",
+      "fr-FR": "Démonstration du plugin Starlight de Hagilight.",
+      "es-ES": "Demostración del complemento Starlight de Hagilight.",
+      "pt-BR": "Demonstração do plugin Starlight do Hagilight.",
+      "ru-RU": "Демонстрация плагина Hagilight для Starlight."
+    },
+    "url": "https://hagistar.hagicode.com/"
+  },
+  {
+    "id": "hagilight-docusaurus-demo",
+    "name": {
+      "zh-CN": "Hagilight Docusaurus 演示",
+      "zh-Hant": "Hagilight Docusaurus 示範",
+      "en-US": "Hagilight Docusaurus Demo",
+      "ja-JP": "Hagilight Docusaurus デモ",
+      "ko-KR": "Hagilight Docusaurus 데모",
+      "de-DE": "Hagilight-Docusaurus-Demo",
+      "fr-FR": "Démo Hagilight Docusaurus",
+      "es-ES": "Demo de Hagilight Docusaurus",
+      "pt-BR": "Demo do Hagilight Docusaurus",
+      "ru-RU": "Демо Hagilight Docusaurus"
+    },
+    "description": {
+      "zh-CN": "Hagilight 的 Docusaurus 插件演示",
+      "zh-Hant": "Hagilight 的 Docusaurus 外掛示範",
+      "en-US": "Demo of the Hagilight Docusaurus plugin.",
+      "ja-JP": "Hagilight の Docusaurus プラグインのデモです。",
+      "ko-KR": "Hagilight Docusaurus 플러그인 데모입니다.",
+      "de-DE": "Demo des Hagilight-Docusaurus-Plugins.",
+      "fr-FR": "Démonstration du plugin Docusaurus de Hagilight.",
+      "es-ES": "Demostración del complemento Docusaurus de Hagilight.",
+      "pt-BR": "Demonstração do plugin Docusaurus do Hagilight.",
+      "ru-RU": "Демонстрация плагина Hagilight для Docusaurus."
+    },
+    "url": "https://docusaurus.hagicode.com/"
   }
 ]

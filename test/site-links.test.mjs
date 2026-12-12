@@ -45,9 +45,9 @@ test('matches Docs footer destinations, order, and localized link copy', () => {
   assert.deepEqual(links.relatedSites.map(({ id }) => id), [
     'hagitask', 'costCalculator',
     'hagicode-main', 'hagicode-docs', 'newbe-blog', 'index-data', 'compose-builder', 'status-page',
-    'awesome-sites', 'awesome-design-gallery', 'soul-builder', 'trait-builder', 'openspec-docs', 'omniroute-docs',
+    'awesome-sites', 'awesome-design-gallery', 'soul-builder', 'openspec-docs', 'omniroute-docs',
     'fullstack-tutorial', 'gallery', 'impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store',
-    'modsift-docs',
+    'modsift-docs', 'superducky-release', 'hagilight-demo', 'hagilight-starlight-demo', 'hagilight-docusaurus-demo',
   ]);
   assert.equal(links.quick[0].label, 'Download HagiCode');
   assert.equal(links.quick[1].label, 'Download HagiCode for Windows');
@@ -145,8 +145,11 @@ test('includes the Impeccable Commands site with a localized description for eve
     resolveSiteLinks('zh-CN').relatedSites.find(({ id }) => id === 'impeccable-site').description,
   );
   assert.deepEqual(
-    resolveSiteLinks('en-US').relatedSites.slice(-5).map(({ id }) => id),
-    ['impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store', 'modsift-docs'],
+    resolveSiteLinks('en-US').relatedSites.slice(-9).map(({ id }) => id),
+    [
+      'impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store', 'modsift-docs',
+      'superducky-release', 'hagilight-demo', 'hagilight-starlight-demo', 'hagilight-docusaurus-demo',
+    ],
   );
   assert.equal(
     resolveSiteLinks('en-US', { siteId: 'impeccable-site' }).relatedSites.some(({ id }) => id === 'impeccable-site'),
