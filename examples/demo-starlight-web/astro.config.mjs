@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import hagilight from '@hagicode/hagilight-starlight';
 import { locales } from '@hagicode/hagilight-starlight/locales';
+import { fileURLToPath } from 'node:url';
 
 const base = process.env.HAGILIGHT_EXAMPLE_BASE ?? '/';
 const rssOption = (name) => {
@@ -28,6 +29,22 @@ const contentImages = process.env.HAGILIGHT_EXAMPLE_CONTENT_IMAGES === 'off'
   ? { contentImages: { enabled: false } }
   : {};
 // The demo sets its own header logo. HAGILIGHT_EXAMPLE_LOGO=off builds without one, so the header shows the title alone.
+// HAGILIGHT_EXAMPLE_LIGHTBOX=off builds with the image lightbox disabled.
+const imageLightbox = process.env.HAGILIGHT_EXAMPLE_LIGHTBOX === 'off' ? { imageLightbox: { enabled: false } } : {};
+// HAGILIGHT_EXAMPLE_EXTENSIONS=all fills every extension point, so the build can show each one rendering.
+const extensionDir = new URL('./src/extensions/', import.meta.url);
+const extensions = process.env.HAGILIGHT_EXAMPLE_EXTENSIONS === 'all'
+  ? {
+    extensions: {
+      head: fileURLToPath(new URL('Head.astro', extensionDir)),
+      headerEnd: fileURLToPath(new URL('HeaderEnd.astro', extensionDir)),
+      footerBefore: fileURLToPath(new URL('FooterBefore.astro', extensionDir)),
+      footerAfter: fileURLToPath(new URL('FooterAfter.astro', extensionDir)),
+      articleBefore: fileURLToPath(new URL('ArticleBefore.astro', extensionDir)),
+      articleAfter: fileURLToPath(new URL('ArticleAfter.astro', extensionDir)),
+    },
+  }
+  : {};
 const logo = process.env.HAGILIGHT_EXAMPLE_LOGO === 'off'
   ? {}
   : { logo: { src: '@hagicode/hagilight-core/logo.png', alt: 'HagiCode' } };
@@ -45,6 +62,8 @@ export default defineConfig({
       locales,
       plugins: [hagilight({
         ...contentImages,
+        ...imageLightbox,
+        ...extensions,
         ...(process.env.HAGILIGHT_EXAMPLE_METADATA === 'false' ? { metadata: false } : {}),
         seo: {
           enabled: true,

@@ -11,7 +11,7 @@
     "typecheck": "node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc -b && node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc -p tsconfig.routes.json && node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc -p test/types/tsconfig.json",
     "pretest": "pnpm run build",
     "test": "node --test test/*.test.mjs",
-    "test:viewport": "node test/viewport-regression.mjs && node test/root-transit-browser.mjs && node test/mermaid-browser.mjs",
+    "test:viewport": "node test/viewport-regression.mjs && node test/root-transit-browser.mjs && node test/mermaid-browser.mjs && node test/image-lightbox-browser.mjs",
     "build:example": "node scripts/build-example.mjs",
     "build:starlight-example": "pnpm run build && pnpm --filter hagilight-example run build",
     "build:core-footer-example": "pnpm run build && pnpm --filter hagilight-core-footer-example run build",

@@ -38,6 +38,7 @@
     "./Header": "./Header.astro",
     "./Footer": "./Footer.astro",
     "./MarkdownContent": "./MarkdownContent.astro",
+    "./ImageLightbox": "./ImageLightbox.astro",
     "./ArticlePromotion": "./ArticlePromotion.astro",
     "./PageTitle": "./PageTitle.astro",
     "./NotFoundHero": "./NotFoundHero.astro",
