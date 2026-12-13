@@ -1,0 +1,15 @@
+---
+// The default /404 route that hagilight() injects. Its options arrive through virtual:hagilight/not-found.
+import NotFoundRedirect from '@hagicode/hagilight-core/NotFoundRedirect';
+import notFound from 'virtual:hagilight/not-found';
+
+export const prerender = true;
+---
+
+<NotFoundRedirect
+  destination={notFound.destination}
+  seconds={notFound.seconds}
+  redirect={notFound.enabled}
+  locale={Astro.currentLocale}
+  analytics
+/>

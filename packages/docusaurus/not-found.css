@@ -1,0 +1,70 @@
+/* The redirect 404 page. It replaces the Docusaurus layout, so it reads the Infima theme variables with fallbacks. */
+.hagilight-not-found {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--ifm-background-color, var(--ifm-color-white, #fff));
+  color: var(--ifm-font-color-base, #1c1e21);
+}
+
+.hagilight-not-found__code {
+  margin: 0;
+  font-size: clamp(4rem, 18vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ifm-color-primary, #2e8555);
+}
+
+.hagilight-not-found h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+
+.hagilight-not-found__message {
+  margin: 0;
+  max-width: 32rem;
+  color: var(--ifm-color-emphasis-700, #606770);
+}
+
+.hagilight-not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hagilight-not-found__actions > * {
+  font: inherit;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300, #ccd0d5);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hagilight-not-found__actions > .hagilight-not-found__primary {
+  background: var(--ifm-color-primary, #2e8555);
+  border-color: var(--ifm-color-primary, #2e8555);
+  color: var(--ifm-color-white, #fff);
+  font-weight: 600;
+}
+
+.hagilight-not-found__actions > .hagilight-not-found__secondary {
+  background: transparent;
+  color: inherit;
+}
+
+.hagilight-not-found__actions > :focus-visible {
+  outline: 2px solid var(--ifm-color-primary, #2e8555);
+  outline-offset: 2px;
+}

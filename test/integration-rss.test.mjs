@@ -150,7 +150,8 @@ test('plain-Astro and Starlight integrations coordinate a single RSS owner indep
       injectRoute: (route) => starlightRoutes.push(route),
       updateConfig: (config) => starlightUpdated.push(config),
     });
-    assert.deepEqual(starlightRoutes.map(({ pattern }) => pattern), ['/rss.xml', '/rss.[language].xml']);
+    // The Starlight plugin also injects its /404 page; this test is about the RSS owner.
+    assert.deepEqual(starlightRoutes.map(({ pattern }) => pattern).filter((pattern) => pattern !== '/404'), ['/rss.xml', '/rss.[language].xml']);
     assert.equal(starlightUpdated.length, 1);
     const starlightPlugin = starlightUpdated[0].vite.plugins[0];
     const rssConfigId = starlightPlugin.resolveId('virtual:hagilight-starlight/rss-config');
@@ -168,7 +169,7 @@ test('Starlight-only RSS stays enabled, plain-Astro RSS owns routes, and disable
     injectRoute: (route) => starlightRoutes.push(route),
     updateConfig() {},
   });
-  assert.equal(starlightRoutes.length, 2);
+  assert.equal(starlightRoutes.filter(({ pattern }) => pattern.startsWith('/rss')).length, 2);
   starlightOnly.hooks['astro:config:done']({ config: {}, logger: { warn() {} } });
 
   const coreOnly = makeSetup();

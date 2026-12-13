@@ -1,0 +1,213 @@
+---
+import {
+  NOT_FOUND_DEFAULT_DESTINATION,
+  NOT_FOUND_DEFAULT_SECONDS,
+  getNotFoundCopy,
+  getNotFoundHomeHref,
+  resolveNotFoundLanguage,
+} from './dist/not-found.js';
+
+interface Props {
+  /** Where the countdown forwards to. Defaults to the HagiCode index. */
+  destination?: string;
+  seconds?: number;
+  /** `false` keeps the page and drops the countdown, leaving a link to this site's home. */
+  redirect?: boolean;
+  /** Language of the server-rendered copy; the script switches it to the locale named in the missing URL. */
+  locale?: string;
+  /** Send `not_found_viewed` to PostHog when the page has it. Off keeps the page script free of analytics code. */
+  analytics?: boolean;
+}
+
+/**
+ * A whole 404 document, deliberately tiny: no site layout, no navigation, one stylesheet, one small script.
+ * It counts down and forwards the visitor to the HagiCode index, and it works without JavaScript through
+ * its "Go now" link. `hagilight()` and the Starlight plugin route `/404` to it.
+ */
+const {
+  destination = NOT_FOUND_DEFAULT_DESTINATION,
+  seconds = NOT_FOUND_DEFAULT_SECONDS,
+  redirect = true,
+  locale,
+  analytics = false,
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const language = resolveNotFoundLanguage(locale) ?? 'en';
+const text = getNotFoundCopy(language);
+---
+
+<!doctype html>
+<html lang={language} data-hagilight-not-found-page>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex,follow" />
+    <title>{text.title}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <main
+      class="nf"
+      data-hagilight-not-found
+      data-hagilight-lightbox="off"
+      data-destination={destination}
+      data-seconds={seconds}
+      data-redirect={redirect ? 'true' : 'false'}
+      data-analytics={analytics ? 'true' : 'false'}
+    >
+      <p class="code" aria-hidden="true">404</p>
+      <h1 data-nf="heading">{text.heading}</h1>
+      <p class="message" data-nf="message">{text.message}</p>
+      {redirect && <p class="message" data-nf="countdown" role="status" hidden>{text.countdown.replace('{seconds}', String(seconds))}</p>}
+      <div class="actions">
+        {redirect
+          ? <a class="primary" href={destination} data-nf="now">{text.now}</a>
+          : <a class="primary" href={getNotFoundHomeHref(base)} data-nf="home">{text.home}</a>}
+        {redirect && <button class="secondary" type="button" data-nf="stay" hidden>{text.stay}</button>}
+        {redirect && <a class="primary" href={getNotFoundHomeHref(base)} data-nf="home" hidden>{text.home}</a>}
+      </div>
+    </main>
+    <script>
+      import {
+        getNotFoundCopy,
+        getNotFoundHomeHref,
+        resolveRequestLocale,
+        startNotFoundCountdown,
+      } from './dist/not-found.js';
+
+      const root = document.querySelector<HTMLElement>('[data-hagilight-not-found]');
+      if (root) {
+        const base = import.meta.env.BASE_URL;
+        const locale = resolveRequestLocale(window.location.pathname, base);
+        const text = getNotFoundCopy(locale?.language ?? document.documentElement.lang);
+        const set = (key: string, value: string) => {
+          const node = root.querySelector(`[data-nf="${key}"]`);
+          if (node) node.textContent = value;
+        };
+        if (locale) {
+          document.documentElement.lang = locale.language;
+          document.title = text.title;
+          set('heading', text.heading);
+          set('message', text.message);
+          set('now', text.now);
+          set('stay', text.stay);
+          set('home', text.home);
+          root.querySelector('[data-nf="home"]')?.setAttribute('href', getNotFoundHomeHref(base, locale));
+        }
+        if (root.dataset.redirect === 'true') {
+          startNotFoundCountdown(document, {
+            destination: root.dataset.destination ?? '/',
+            seconds: Number(root.dataset.seconds) || 5,
+            template: text.countdown,
+          });
+        }
+        if (root.dataset.analytics === 'true') {
+          // One event per page view. It is silent when PostHog is off or consent is not granted.
+          import('./dist/not-found-analytics.js').then(({ captureNotFoundViewed }) => captureNotFoundViewed(), () => {});
+        }
+      }
+    </script>
+    <style is:global>
+      :root[data-hagilight-not-found-page] {
+        color-scheme: light dark;
+        --nf-bg: #f5f5f7;
+        --nf-ink: #0f172a;
+        --nf-muted: #475569;
+        --nf-line: rgba(0, 0, 0, 0.18);
+        --nf-accent: #0060cc;
+        --nf-accent-ink: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root[data-hagilight-not-found-page] {
+          --nf-bg: #030712;
+          --nf-ink: #f8fafc;
+          --nf-muted: #94a3b8;
+          --nf-line: rgba(255, 255, 255, 0.22);
+          --nf-accent: #0cc;
+          --nf-accent-ink: #031316;
+        }
+      }
+
+      [data-hagilight-not-found-page] body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--nf-bg);
+        color: var(--nf-ink);
+        font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+
+      .nf {
+        box-sizing: border-box;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+
+      .nf .code {
+        margin: 0;
+        font-size: clamp(4rem, 18vw, 7rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--nf-accent);
+      }
+
+      .nf h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        line-height: 1.2;
+      }
+
+      .nf .message {
+        margin: 0;
+        max-width: 32rem;
+        color: var(--nf-muted);
+      }
+
+      .nf .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .nf .actions > * {
+        font: inherit;
+        padding: 0.55rem 1.25rem;
+        border: 1px solid var(--nf-line);
+        border-radius: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .nf .primary {
+        background: var(--nf-accent);
+        border-color: var(--nf-accent);
+        color: var(--nf-accent-ink);
+        font-weight: 600;
+      }
+
+      .nf .secondary {
+        background: transparent;
+        color: var(--nf-ink);
+      }
+
+      .nf [hidden] {
+        display: none;
+      }
+
+      .nf .actions > :focus-visible {
+        outline: 2px solid var(--nf-accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </body>
+</html>

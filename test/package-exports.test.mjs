@@ -12,6 +12,8 @@ const packages = ['core', 'astro', 'starlight', 'mermaid'].map((directory) => ({
 }));
 
 const expectedExports = {
+  '@hagicode/hagilight-core/not-found': ['NOT_FOUND_DEFAULT_DESTINATION', 'NOT_FOUND_DEFAULT_SECONDS', 'NOT_FOUND_LANGUAGES', 'getNotFoundCopy', 'resolveNotFoundRedirect', 'resolveRequestLocale', 'startNotFoundCountdown'],
+  '@hagicode/hagilight-core/not-found-analytics': ['captureNotFoundViewed'],
   '@hagicode/hagilight-core/root-transit': ['ROOT_TRANSIT_DELAY_MS', 'resolveTransitDestination', 'resolveTransitLogo', 'resolveTransitNavigation', 'mountRootTransit'],
   '@hagicode/hagilight-core/root-transit-board': ['TRANSIT_BOARD_WINDOW', 'resolveTransitBoard'],
   '@hagicode/hagilight-core/consent-copy': ['CONSENT_COPY', 'resolveConsentCopy'],

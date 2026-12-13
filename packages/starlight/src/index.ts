@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import type { HookParameters, StarlightPlugin } from '@astrojs/starlight/types';
@@ -17,6 +18,7 @@ import {
   type ConsentPopupOptions,
   type RegionalPopupOptions,
 } from '@hagicode/hagilight-core/consent-markup';
+import { resolveNotFoundRedirect, type NotFoundRedirectOptions, type ResolvedNotFoundRedirect } from '@hagicode/hagilight-core/not-found';
 import { resolveRssLocales, type RssLocale } from '@hagicode/hagilight-core/rss';
 import {
   RSS_OWNER,
@@ -38,6 +40,18 @@ import { hasOgTypeEntry } from './og-type.js';
 
 export interface HagilightToggleOptions {
   enabled?: boolean;
+}
+
+export interface HagilightNotFoundPageOptions extends HagilightToggleOptions {
+  /**
+   * The 404 page itself. On by default: the plugin replaces Starlight's 404 route with a tiny standalone
+   * page that counts down 5 seconds and forwards the visitor to the HagiCode index
+   * (`https://index.hagicode.com/`), and it works without JavaScript through a "Go now" link.
+   * `false` (or `{ enabled: false }`) keeps Starlight's full 404 page with the Hagilight hero and a home
+   * button instead. An object sets `destination` (absolute HTTP(S) URL or a path starting with `/`) and
+   * `seconds` (1 to 60). A site-owned `src/pages/404.*` always wins.
+   */
+  redirect?: boolean | NotFoundRedirectOptions;
 }
 
 export interface HagilightPromotionOptions extends HagilightToggleOptions {
@@ -173,7 +187,7 @@ export interface HagilightStarlightOptions {
    */
   metadata?: boolean | HagilightMetadataOptions;
   header?: HagilightToggleOptions;
-  notFoundPage?: HagilightToggleOptions;
+  notFoundPage?: HagilightNotFoundPageOptions;
   rss?: HagilightRssOptions;
   analytics?: HagilightAnalyticsOptions;
   seo?: HagilightSeoOptions;
@@ -514,6 +528,13 @@ function resolveDefaultSeoLocale(defaultLocale: unknown, locales: readonly SeoLo
   return found.route;
 }
 
+/** A page named `404` in the site's `src/pages`, which replaces any injected 404 route. */
+function hasConsumerNotFoundPage(srcDir: URL | string | undefined): boolean {
+  if (!srcDir) return false;
+  const pageRoot = resolve(fileURLToPath(srcDir), 'pages');
+  return existsSync(pageRoot) && readdirSync(pageRoot).some((name) => /^404\.(?:astro|html|js|jsx|md|mdx|ts|tsx)$/u.test(name));
+}
+
 function createConfiguredIntegration(
   instanceId: string,
   serializedOptions: SerializedOptions,
@@ -527,6 +548,7 @@ function createConfiguredIntegration(
   siteMetadata: StarlightSiteMetadataSetup,
   unregisterSiteMetadataOwner: () => void,
   extensionPaths: ParsedExtensions,
+  notFoundRoute: ResolvedNotFoundRedirect | undefined,
 ): AstroIntegration & { readonly [RSS_OWNER]: RssOwnerClaim } {
   const optionsId = `virtual:hagilight-starlight/${instanceId}/options`;
   const rssConfigId = 'virtual:hagilight-starlight/rss-config';
@@ -535,6 +557,7 @@ function createConfiguredIntegration(
   const pageTitlePath = packageFile('PageTitle.astro');
   const markdownContentPath = packageFile('MarkdownContent.astro');
   const ogTypeConfigId = 'virtual:hagilight-starlight/og-type';
+  const notFoundConfigId = 'virtual:hagilight-starlight/not-found';
   // Extension fragments are empty when unset, so an unused extension leaves the generated source unchanged.
   const extensionDeclaration = (key: ExtensionKey, name: string): string => (
     extensionPaths[key] ? `import ${name} from ${JSON.stringify(extensionPaths[key])};` : ''
@@ -664,7 +687,7 @@ ${withLine(extensionTag('head', 'ExtHead'))}`;
   const vitePlugin = {
     name: `@hagicode/hagilight-starlight:${instanceId}`,
     resolveId(id: string): string | null {
-      return modules.has(id) || id === optionsId || id === rssConfigId || id === ogTypeConfigId ? `\0${id}` : null;
+      return modules.has(id) || id === optionsId || id === rssConfigId || id === ogTypeConfigId || id === notFoundConfigId ? `\0${id}` : null;
     },
     load(id: string): string | null {
       if (!id.startsWith('\0')) return null;
@@ -677,6 +700,7 @@ ${withLine(extensionTag('head', 'ExtHead'))}`;
           buildInfo,
         })};`;
       }
+      if (moduleId === notFoundConfigId) return `export default ${JSON.stringify(notFoundRoute ?? null)};`;
       if (moduleId === rssConfigId) return `export default ${JSON.stringify(rssConfig)};`;
       if (moduleId === ogTypeConfigId) {
         return `export default ${JSON.stringify({ consumerOgType: hasOgTypeEntry(serializedOptions.consumerHead) })};`;
@@ -692,6 +716,10 @@ ${withLine(extensionTag('head', 'ExtHead'))}`;
       'astro:config:setup'({ config, injectRoute, updateConfig, logger }) {
         registerContentImages({ config, logger, enabled: contentImagesEnabled });
         buildInfo = resolveBuildInfo({ root: fileURLToPath(config.root) });
+        // Starlight's own 404 route is disabled above, so this one is the only `/404`. It is a standalone page, not a Starlight page.
+        if (notFoundRoute) {
+          injectRoute({ pattern: '/404', entrypoint: packageFile('NotFoundPage.astro'), prerender: true });
+        }
         if (generateRss) {
           injectRoute({
             pattern: '/rss.xml',
@@ -735,6 +763,10 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
   const headerEnabled = optionalBoolean(header, 'enabled', 'header enabled') !== false;
   const notFoundPage = optionalRecord(input.notFoundPage, 'notFoundPage');
   const notFoundPageEnabled = optionalBoolean(notFoundPage, 'enabled', 'notFoundPage enabled') !== false;
+  const notFoundRedirect = resolveNotFoundRedirect(notFoundPage?.redirect, 'notFoundPage.redirect');
+  // With the redirect on, the plugin owns the whole 404 route; with it off, Starlight's page keeps the Hagilight hero.
+  const notFoundRedirectPage = notFoundPageEnabled && notFoundRedirect.enabled;
+  const notFoundHero = notFoundPageEnabled && !notFoundRedirect.enabled;
   const rss = optionalRecord(input.rss, 'rss');
   const rssEnabled = optionalBoolean(rss, 'enabled', 'rss enabled') !== false;
   const rssOptions = resolveRssOptions(rss);
@@ -807,7 +839,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
     header: headerEnabled
       ? `virtual:hagilight-starlight/${instanceId}/Header.astro`
       : undefined,
-    hero: notFoundPageEnabled
+    hero: notFoundHero
       ? packageFile('NotFoundHero.astro')
       : undefined,
     footer: `virtual:hagilight-starlight/${instanceId}/Footer.astro`,
@@ -852,7 +884,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
         if (headerEnabled && config.components?.Header) {
           throw new Error('Hagilight cannot replace an existing Starlight Header override. Set header: { enabled: false } to keep it, or compose @hagicode/hagilight-starlight/Header directly.');
         }
-        if (notFoundPageEnabled && config.components?.Hero) {
+        if (notFoundHero && config.components?.Hero) {
           throw new Error('Hagilight cannot replace an existing Starlight Hero override. Set notFoundPage: { enabled: false } to keep it, or compose @hagicode/hagilight-starlight/NotFoundHero directly.');
         }
         if (config.components?.Footer) {
@@ -912,6 +944,8 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
           : seo;
         serializedOptions.consumerHead = config.head ?? [];
 
+        // A site-owned `src/pages/404.*` keeps both its page and Starlight's untouched route, as before.
+        const ownNotFoundRoute = notFoundRedirectPage && !hasConsumerNotFoundPage(astroConfig.srcDir);
         const generateRss = rssEnabled && !getRssFeedUrl(config);
         if (generateRss && !astroConfig.site) {
           throw new Error('Hagilight RSS requires the Astro site option. Set site or disable RSS with rss: { enabled: false }.');
@@ -965,8 +999,10 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
           },
           unregisterSiteMetadataOwner,
           resolvedExtensions,
+          ownNotFoundRoute ? notFoundRedirect : undefined,
         ));
         updateConfig({
+          ...(ownNotFoundRoute ? { disable404Route: true } : {}),
           customCss: [
             ...(config.customCss ?? []),
             contentWidthCssPath,

@@ -74,24 +74,26 @@ function build(env, outputDir) {
   });
   const read = (filename) => readFileSync(join(outputDir, filename), 'utf8');
   const pages = readdirSync(outputDir, { recursive: true }).filter((file) => file.endsWith('.html'));
-  assert.ok(pages.some((file) => /404(?:\.html|[\\/]index\.html)$/u.test(file)), 'PostHog checks cover the 404 page');
-  assert.ok(pages.some((file) => file.includes('zh-CN')), 'PostHog checks cover localized pages');
+  const isNotFoundPage = (file) => /(?:^|[\\/])404(?:\.html|[\\/]index\.html)$/u.test(file);
+  const notFoundFile = pages.find(isNotFoundPage);
+  assert.ok(notFoundFile, 'the build has a 404 page');
+  // The 404 page is the tiny redirect page: no analytics and no consent popup, so the page checks below skip it.
+  verifyNotFoundRedirectPage(read(notFoundFile), notFoundFile);
+  const contentPages = pages.filter((file) => !isNotFoundPage(file));
+  assert.ok(contentPages.some((file) => file.includes('zh-CN')), 'PostHog checks cover localized pages');
   // The analytics-off variant disables PostHog on purpose, so no page is expected to initialize it.
   if (env.HAGILIGHT_EXAMPLE_ANALYTICS !== 'off') {
-    for (const file of pages) {
+    for (const file of contentPages) {
       verifyPostHog(read(file), file, { framework: 'starlight' });
       verifyPostHogInteractions(read(file), file, { searchQuery: 'off' });
     }
-    const notFound = pages.find((file) => /404(?:\.html|[\\/]index\.html)$/u.test(file));
-    verifyPostHog(read(notFound), notFound, { framework: 'starlight', pageType: '404' });
-    verifyPostHogInteractions(read(notFound), notFound, { searchQuery: 'off' });
   } else {
-    for (const file of pages) assert.ok(!read(file).includes('posthog.init('), `${file} initializes no PostHog when analytics is off`);
+    for (const file of contentPages) assert.ok(!read(file).includes('posthog.init('), `${file} initializes no PostHog when analytics is off`);
   }
-  for (const file of pages) verifyConsentPage(read(file), file, { enabled: env.HAGILIGHT_EXAMPLE_ANALYTICS !== 'off' });
+  for (const file of contentPages) verifyConsentPage(read(file), file, { enabled: env.HAGILIGHT_EXAMPLE_ANALYTICS !== 'off' });
   const consentMetadata = JSON.parse(read('.well-known/hagilight.metadata.json'));
   assert.equal(consentMetadata.features.consent, env.HAGILIGHT_EXAMPLE_ANALYTICS !== 'off', 'the metadata consent flag matches the popup');
-  verifyConsentArtifacts(read, pages, `Starlight ${outputDir}`, {
+  verifyConsentArtifacts(read, contentPages, `Starlight ${outputDir}`, {
     enabled: env.HAGILIGHT_EXAMPLE_ANALYTICS !== 'off',
     regional: expectedRegional(env),
   });
@@ -160,7 +162,29 @@ function buildDocusaurus(env, outputDir) {
   assert.ok(pages.length > 0, 'the Docusaurus build wrote pages');
   for (const file of pages) verifyConsentPage(read(file), `Docusaurus ${file}`, { enabled: true });
   verifyConsentArtifacts(read, pages, 'Docusaurus', { enabled: true, regional: expectedRegional(env) });
+  verifyDocusaurusNotFound(read, pages);
   return read;
+}
+
+/**
+ * Every locale of the Docusaurus build has a 404 page, and each is the redirect page: no navbar or footer, the
+ * link to the HagiCode index and the 5 second countdown are in the static HTML, and the copy is in the page's language.
+ */
+function verifyDocusaurusNotFound(read, pages) {
+  const notFoundPages = pages.filter((file) => /(?:^|[\\/])404\.html$/u.test(file));
+  assert.ok(notFoundPages.length > 1, 'the Docusaurus build has a 404 page for every locale');
+  for (const file of notFoundPages) {
+    const html = read(file);
+    assert.ok(html.includes('data-hagilight-not-found'), `Docusaurus ${file} is the redirect page`);
+    assert.ok(html.includes('href="https://index.hagicode.com/"'), `Docusaurus ${file} links to the HagiCode index`);
+    assert.match(html, /<p class="hagilight-not-found__message" role="status">[^<]*5[^<]*<\/p>/u, `Docusaurus ${file} shows the 5 second countdown`);
+    assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex,follow"/u, `Docusaurus ${file} is noindex`);
+    assert.doesNotMatch(html, /<nav[^>]*navbar|<footer\b/u, `Docusaurus ${file} has no navbar or footer`);
+  }
+  // The Simplified Chinese build must not fall back to the English copy.
+  const chinese = notFoundPages.find((file) => file.replaceAll('\\', '/').startsWith('zh-CN/'));
+  assert.ok(chinese, 'the Docusaurus build has a Simplified Chinese 404 page');
+  assert.ok(read(chinese).includes('页面未找到'), `Docusaurus ${chinese} is localized`);
 }
 
 function feedItems(xml) {
@@ -348,12 +372,21 @@ function verifySeoOutput(read, basePath = '/') {
   });
   assert.deepEqual(translatedFallback.jsonLd, []);
 
-  const notFound = verifySeoPage(read, '404.html', {
-    canonical: `${siteUrl}/404/`,
-    sitemap: `${base}/sitemap-index.xml` || '/sitemap-index.xml',
-  });
-  assert.deepEqual(notFound.jsonLd, []);
+  // The 404 page is the standalone redirect page: noindex, no canonical, no structured data.
+  const notFound = read('404.html');
+  assert.match(notFound, /<meta name="robots" content="noindex,follow">/u);
+  assert.doesNotMatch(notFound, /rel="canonical"|application\/ld\+json/u);
   assert.ok(read('sitemap-index.xml').includes(`${siteUrl}/`), 'the generated sitemap index is present');
+}
+
+/** The Starlight 404 page: tiny, forwards to the HagiCode index, and loads no analytics or consent. */
+function verifyNotFoundRedirectPage(html, file) {
+  assert.match(html, /data-hagilight-not-found-page/u, `${file} is the redirect page`);
+  assert.ok(html.includes('data-destination="https://index.hagicode.com/"'), `${file} forwards to the HagiCode index`);
+  assert.ok(html.includes('data-seconds="5"'), `${file} counts down 5 seconds`);
+  assert.ok(html.includes('data-nf="now"'), `${file} keeps the no-JavaScript link`);
+  assert.doesNotMatch(html, /posthog|hagilight-consent|googletagmanager|sdk\.51\.la|<header|<nav/iu, `${file} loads no analytics, consent or layout`);
+  assert.ok(Buffer.byteLength(html) < 12 * 1024, `${file} stays tiny (${Buffer.byteLength(html)} bytes)`);
 }
 
 function verifyCoreFooterOutput(read) {

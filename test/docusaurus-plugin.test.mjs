@@ -305,9 +305,11 @@ test('the sharing-image warning is silent when SEO is disabled', () => {
   assert.deepEqual(warnings, []);
 });
 
-test('the theme path is omitted when the footer, SEO and PostHog are all disabled', () => {
-  const plugin = createPlugin({ footer: { enabled: false }, seo: { enabled: false }, analytics: { posthog: { enabled: false } } });
+test('the theme path is omitted when the footer, SEO, PostHog and the 404 page are all disabled', () => {
+  const plugin = createPlugin({ footer: { enabled: false }, seo: { enabled: false }, notFound: false, analytics: { posthog: { enabled: false } } });
   assert.equal(plugin.getThemePath, undefined);
+  const withNotFound = createPlugin({ footer: { enabled: false }, seo: { enabled: false }, analytics: { posthog: { enabled: false } } });
+  assert.ok(withNotFound.getThemePath, 'theme path is exposed for the redirect 404 page');
   const withPosthog = createPlugin({ footer: { enabled: false }, seo: { enabled: false } });
   assert.ok(withPosthog.getThemePath, 'theme path is exposed for the PostHog 404 wrapper');
 });

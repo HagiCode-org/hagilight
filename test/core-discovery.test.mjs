@@ -90,7 +90,8 @@ test('disables both generated outputs without requiring a site', (t) => {
   t.after(() => rmSync(result.root, { recursive: true, force: true }));
 
   assert.equal(sitemapUpdates(result.updated).length, 0);
-  assert.deepEqual(result.routes, []);
+  // `enabled` controls sitemap, robots and RSS only; the default 404 page is independent of it.
+  assert.deepEqual(result.routes.filter(({ pattern }) => pattern !== '/404'), []);
   assert.deepEqual(rssMiddlewares(result.middlewares), []);
 });
 

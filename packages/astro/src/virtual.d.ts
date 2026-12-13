@@ -12,3 +12,8 @@ declare module 'virtual:hagilight/consent-footer' {
   const consentFooter: import('./integration.js').ConsentFooterState;
   export default consentFooter;
 }
+
+declare module 'virtual:hagilight/not-found' {
+  const notFound: import('@hagicode/hagilight-core/not-found').ResolvedNotFoundRedirect;
+  export default notFound;
+}

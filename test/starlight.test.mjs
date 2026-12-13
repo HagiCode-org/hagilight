@@ -32,7 +32,9 @@ test('registers a configured footer without discarding an opted-out header overr
   assert.equal(updated.components.Header, './Header.astro');
   assert.equal(updated.logo, undefined);
   assert.match(updated.components.Footer, /^virtual:hagilight-starlight\/.+\/Footer\.astro$/);
-  assert.match(updated.components.Hero, /[\\/]NotFoundHero\.astro$/);
+  // The default 404 is the standalone redirect page, so the Starlight hero is not replaced.
+  assert.equal(updated.components.Hero, undefined);
+  assert.equal(updated.disable404Route, true);
   assert.match(updated.components.Head, /^virtual:hagilight-starlight\/.+\/Head\.astro$/);
   assert.equal(integrations.length, 1);
 });
@@ -49,11 +51,65 @@ test('keeps a consumer Hero when automatic 404 customization is disabled', () =>
   assert.equal(updated.components.Search, './CustomSearch.astro');
 });
 
-test('rejects a consumer Hero override unless automatic 404 customization is disabled', () => {
+test('keeps the Hagilight hero on Starlight\'s own 404 when the redirect is off, and rejects a consumer Hero then', () => {
+  const { updated } = configure({ notFoundPage: { redirect: false } });
+  assert.match(updated.components.Hero, /[\\/]NotFoundHero\.astro$/);
+  assert.equal(updated.disable404Route, undefined);
   assert.throws(
-    () => configure({}, { Hero: './CustomHero.astro' }),
+    () => configure({ notFoundPage: { redirect: false } }, { Hero: './CustomHero.astro' }),
     /existing Starlight Hero override.*notFoundPage: \{ enabled: false \}.*NotFoundHero/,
   );
+  // With the redirect page the hero is not replaced, so a consumer Hero is left alone.
+  assert.equal(configure({}, { Hero: './CustomHero.astro' }).updated.components.Hero, './CustomHero.astro');
+});
+
+function notFoundRoute(options, astroConfig) {
+  const result = configure(options, {}, undefined, {}, astroConfig);
+  const routes = [];
+  const [vite] = integrationVitePlugins(result.integrations[0], routes);
+  const id = vite.resolveId('virtual:hagilight-starlight/not-found');
+  return { result, routes: routes.filter(({ pattern }) => pattern === '/404'), module: vite.load(id) };
+}
+
+test('the default 404 is a standalone page that forwards to the HagiCode index after 5 seconds', () => {
+  const { result, routes, module } = notFoundRoute();
+  assert.equal(result.updated.disable404Route, true);
+  assert.equal(routes.length, 1);
+  assert.equal(routes[0].prerender, true);
+  assert.match(routes[0].entrypoint, /[\\/]NotFoundPage\.astro$/u);
+  assert.deepEqual(JSON.parse(module.replace(/^export default /u, '').replace(/;$/u, '')), {
+    enabled: true,
+    destination: 'https://index.hagicode.com/',
+    seconds: 5,
+  });
+});
+
+test('notFoundPage.redirect sets the destination and countdown, and the page can be switched off', () => {
+  const custom = notFoundRoute({ notFoundPage: { redirect: { destination: 'https://example.com/hub/', seconds: 9 } } });
+  assert.match(custom.module, /"destination":"https:\/\/example\.com\/hub\/","seconds":9/u);
+  for (const notFoundPage of [{ enabled: false }, { redirect: false }]) {
+    const off = notFoundRoute({ notFoundPage });
+    assert.equal(off.routes.length, 0);
+    assert.equal(off.result.updated.disable404Route, undefined);
+  }
+  assert.throws(() => configure({ notFoundPage: { redirect: { seconds: 61 } } }), /notFoundPage\.redirect\.seconds/u);
+  assert.throws(() => configure({ notFoundPage: { redirect: { destination: 'javascript:alert(1)' } } }), /notFoundPage\.redirect\.destination/u);
+});
+
+test('a site-owned src/pages/404 keeps Starlight\'s route and the plugin injects none', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const root = mkdtempSync(join(tmpdir(), 'hagilight-sl-404-'));
+  try {
+    mkdirSync(join(root, 'src', 'pages'), { recursive: true });
+    writeFileSync(join(root, 'src', 'pages', '404.astro'), '');
+    const { result, routes } = notFoundRoute({}, { srcDir: pathToFileURL(`${root}/src/`) });
+    assert.equal(routes.length, 0);
+    assert.equal(result.updated.disable404Route, undefined);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('validates not-found page options', () => {
@@ -349,9 +405,10 @@ test('generates an RSS route and alternate link by default', () => {
   const footerSource = vite.load(vite.resolveId(updated.components.Footer));
   const options = JSON.parse(source.match(/^export default (.*);$/mu)[1]);
 
-  assert.deepEqual(routes.map(({ pattern }) => pattern), ['/rss.xml', '/rss.[language].xml']);
-  assert.match(routes[0].entrypoint, /rss\.xml\.ts$/);
-  assert.match(routes[1].entrypoint, /rss\.\[language\]\.xml\.ts$/);
+  assert.deepEqual(routes.map(({ pattern }) => pattern).filter((pattern) => pattern !== '/404'), ['/rss.xml', '/rss.[language].xml']);
+  const rssRoutes = routes.filter(({ pattern }) => pattern !== '/404');
+  assert.match(rssRoutes[0].entrypoint, /rss\.xml\.ts$/);
+  assert.match(rssRoutes[1].entrypoint, /rss\.\[language\]\.xml\.ts$/);
   assert.equal(updated.head[0].attrs.href, 'https://example.com/rss.xml');
   assert.equal(options.rssFeedUrl, 'https://example.com/rss.xml');
   assert.deepEqual(options.rssLocaleFeedUrls, {});
@@ -373,8 +430,8 @@ test('respects a site feed and supports disabling RSS generation', () => {
   integrationVitePlugins(ownFeed.integrations[0], ownRoutes);
   integrationVitePlugins(disabled.integrations[0], disabledRoutes);
 
-  assert.deepEqual(ownRoutes, []);
-  assert.deepEqual(disabledRoutes, []);
+  assert.deepEqual(ownRoutes.filter(({ pattern }) => pattern !== '/404'), []);
+  assert.deepEqual(disabledRoutes.filter(({ pattern }) => pattern !== '/404'), []);
   assert.equal(ownFeed.updated.head.length, 4);
   assert.equal(disabled.updated.head.length, 3);
   assert.throws(() => configure({ rss: null }), /rss options must be an object/);
@@ -403,7 +460,7 @@ test('maps Chinese-root Starlight locales to safe unique feed filenames', () => 
     { route: 'en-us', lang: 'en-US', filename: 'en' },
     { route: 'zh-Hant', lang: 'zh-Hant', filename: 'zh-Hant' },
   ]);
-  assert.deepEqual(routes.map(({ pattern }) => pattern), ['/rss.xml', '/rss.[language].xml']);
+  assert.deepEqual(routes.map(({ pattern }) => pattern).filter((pattern) => pattern !== '/404'), ['/rss.xml', '/rss.[language].xml']);
   assert.deepEqual(options.rssLocaleFeedUrls, {
     'zh-CN': 'https://example.com/rss.zh-CN.xml',
     'zh-Hant': 'https://example.com/rss.zh-Hant.xml',

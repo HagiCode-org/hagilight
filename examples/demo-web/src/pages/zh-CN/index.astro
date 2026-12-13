@@ -17,6 +17,14 @@ const sections = [
         example: "import RootTransit from '@hagicode/hagilight-core/RootTransit';\n\n<RootTransit destination=\"/en-US/\" siteName=\"Hagilight\" />",
       },
       {
+        id: 'not-found',
+        title: '404 页面',
+        kind: '注入路由 · 内置样式',
+        summary: 'hagilight() 无需配置即注入 /404：@hagicode/hagilight-core/NotFoundRedirect 是一个极小的独立页面，倒计时 5 秒后跳转到 HagiCode 首页，并提供无需 JavaScript 也可用的“立即跳转”链接和“留在此页”按钮。@hagicode/hagilight-core/not-found 提供十种语言文案、语言段规则和倒计时，@hagicode/hagilight-core/not-found-analytics 发送 not_found_viewed 事件。notFound: false 可关闭，站点自带的 src/pages/404 始终优先。',
+        evidence: '访问本站任一不存在的地址，例如 /zh-CN/missing，即可看到倒计时与跳转。',
+        example: "hagilight({\n  notFound: { redirect: { destination: 'https://index.hagicode.com/', seconds: 5 } },\n});",
+      },
+      {
         id: 'footer',
         title: '本地化页脚',
         kind: '实时组件',

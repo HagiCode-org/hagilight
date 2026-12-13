@@ -1,0 +1,17 @@
+---
+// The standalone /404 route the Starlight plugin injects in place of Starlight's own 404.
+import NotFoundRedirect from '@hagicode/hagilight-core/NotFoundRedirect';
+import notFound from 'virtual:hagilight-starlight/not-found';
+
+export const prerender = true;
+
+// The generated module is `null` only when this route is not injected, so the page never renders without options.
+const options = notFound ?? { enabled: true, destination: 'https://index.hagicode.com/', seconds: 5 };
+---
+
+<NotFoundRedirect
+  destination={options.destination}
+  seconds={options.seconds}
+  redirect
+  locale={Astro.currentLocale}
+/>

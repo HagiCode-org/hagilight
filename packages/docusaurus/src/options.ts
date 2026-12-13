@@ -8,6 +8,7 @@ import {
   type ConsentPopupOptions,
   type RegionalPopupOptions,
 } from '@hagicode/hagilight-core/consent-markup';
+import { resolveNotFoundRedirect, type NotFoundRedirectOptions, type ResolvedNotFoundRedirect } from '@hagicode/hagilight-core/not-found';
 import { isValidSeoImageReference, resolveAbsoluteHttpUrl } from '@hagicode/hagilight-core/seo';
 import { resolveSiteMetadataOption, type SiteMetadataOption } from '@hagicode/hagilight-core/site-metadata';
 import {
@@ -102,6 +103,16 @@ export interface FooterOptions extends FeatureToggle {
   randomAvatar?: boolean;
 }
 
+export interface NotFoundOptions extends FeatureToggle {
+  /**
+   * The 404 page. On by default: the page drops the Docusaurus layout and counts down 5 seconds before it
+   * forwards the visitor to the HagiCode index (`https://index.hagicode.com/`). `false` keeps the
+   * Docusaurus 404 page. An object sets `destination` (absolute HTTP(S) URL or a path starting with `/`)
+   * and `seconds` (1 to 60).
+   */
+  redirect?: boolean | NotFoundRedirectOptions;
+}
+
 export interface HagilightDocusaurusOptions {
   /**
    * Write `.well-known/hagilight.metadata.json` at the end of the build. Defaults to `true`;
@@ -110,6 +121,7 @@ export interface HagilightDocusaurusOptions {
    */
   metadata?: boolean | MetadataOptions;
   footer?: FooterOptions;
+  notFound?: boolean | NotFoundOptions;
   links?: SiteLinksOptions;
   analytics?: AnalyticsOptions;
   promoto?: FeatureToggle;
@@ -150,6 +162,8 @@ export interface ResolvedHagilightOptions {
   rss: ResolvedRssOptions;
   noIndex: boolean;
   metadata: SiteMetadataOption;
+  /** `redirect.enabled` is the combined switch: the redirect page replaces the Docusaurus 404 only when it is on. */
+  notFound: ResolvedNotFoundRedirect;
 }
 
 function invalid(path: string, reason: string): TypeError {
@@ -287,6 +301,16 @@ function resolveConsent(config: unknown, providers: ConsentPopupOptions['provide
   };
 }
 
+function resolveNotFound(value: unknown): ResolvedNotFoundRedirect {
+  if (value === undefined || typeof value === 'boolean') {
+    return resolveNotFoundRedirect(value === false ? false : undefined, 'notFound.redirect');
+  }
+  const options = objectOption(value, 'notFound');
+  const enabled = booleanOption(options.enabled, 'notFound.enabled');
+  const redirect = resolveNotFoundRedirect(options.redirect, 'notFound.redirect');
+  return enabled === false ? { ...redirect, enabled: false } : redirect;
+}
+
 export function resolveOptions(input: HagilightDocusaurusOptions | undefined): ResolvedHagilightOptions {
   const options: HagilightDocusaurusOptions = input === undefined ? {} : objectOption(input, 'options') as HagilightDocusaurusOptions;
   const analytics = options.analytics === undefined ? {} : objectOption(options.analytics, 'analytics');
@@ -334,6 +358,7 @@ export function resolveOptions(input: HagilightDocusaurusOptions | undefined): R
     robots: featureEnabled(options.robots, 'robots'),
     rss: resolveRss(options.rss),
     noIndex: booleanOption(options.noIndex, 'noIndex') ?? false,
+    notFound: resolveNotFound(options.notFound),
     metadata: resolveSiteMetadataOption(options.metadata),
   };
 }

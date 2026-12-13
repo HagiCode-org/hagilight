@@ -151,8 +151,11 @@ function buildFixture(variant, options) {
   return (file) => readFileSync(join(outDir, file), 'utf8');
 }
 
-/** The pages a regional build must cover: a regular page, a nested page and the 404 page. */
-const PAGES = ['index.html', 'guide/index.html', '404.html'];
+/**
+ * The pages a regional build must cover: a regular page and a nested page. The 404 page is the tiny
+ * redirect page, which loads no analytics and so carries no consent popup or entries (see below).
+ */
+const PAGES = ['index.html', 'guide/index.html'];
 
 function consentDescriptor(html, label) {
   const match = html.match(/<script[^>]*\bid="hagilight-consent-config"[^>]*>([\s\S]*?)<\/script>/u);
@@ -172,7 +175,7 @@ function readBuild(variant, options) {
   return builds.get(variant);
 }
 
-test('a regional build renders the Cookie settings and replay entries hidden on regular and 404 pages', { timeout: 900000 }, () => {
+test('a regional build renders the Cookie settings and replay entries hidden on regular pages', { timeout: 900000 }, () => {
   const read = readBuild('regional', { analytics: { consent: { regions: 'default' } } });
   for (const page of PAGES) {
     const html = read(page);
@@ -187,7 +190,7 @@ test('a regional build renders the Cookie settings and replay entries hidden on 
 });
 
 // Needs core's CookieConsent to accept `regional` and pass it to consentDescriptor and renderConsentMarkup.
-test('a regional build renders the regional descriptor and the replay section on regular and 404 pages', { timeout: 900000 }, () => {
+test('a regional build renders the regional descriptor and the replay section on regular pages', { timeout: 900000 }, () => {
   const read = readBuild('regional', { analytics: { consent: { regions: 'default' } } });
   for (const page of PAGES) {
     const html = read(page);
@@ -211,5 +214,17 @@ test('a global build keeps the global descriptor and renders no regional entries
     const preferences = buttonTag(html, 'data-consent-preferences');
     assert.ok(preferences, `${page} keeps the visible Cookie settings entry`);
     assert.doesNotMatch(preferences, /\shidden(?=[\s>=])/u, `${page} shows the Cookie settings entry`);
+  }
+});
+
+test('the 404 page is the tiny redirect page: no site layout, no analytics, no consent popup', { timeout: 900000 }, () => {
+  for (const [variant, options] of [['regional', { analytics: { consent: { regions: 'default' } } }], ['global', {}]]) {
+    const html = readBuild(variant, options)('404.html');
+    assert.match(html, /data-hagilight-not-found-page/u, `${variant} 404 is the redirect page`);
+    assert.match(html, /https:\/\/index\.hagicode\.com\//u, `${variant} 404 forwards to the HagiCode index`);
+    assert.match(html, /data-nf="now"/u, `${variant} 404 keeps the no-JavaScript link`);
+    assert.doesNotMatch(html, /hagilight-consent-config|data-consent-entry=|data-hagilight-consent|posthog|googletagmanager|51\.la/iu, `${variant} 404 loads no analytics or consent`);
+    assert.doesNotMatch(html, /<header|<nav|sl-container|starlight/iu, `${variant} 404 has no Starlight layout`);
+    assert.ok(Buffer.byteLength(html) < 12 * 1024, `${variant} 404 stays tiny (${Buffer.byteLength(html)} bytes)`);
   }
 });

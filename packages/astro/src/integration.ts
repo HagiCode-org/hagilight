@@ -15,6 +15,7 @@ import {
   validatePrivacyUrl,
   type RegionalPopupOptions,
 } from '@hagicode/hagilight-core/consent-markup';
+import { resolveNotFoundRedirect, type NotFoundRedirectOptions, type ResolvedNotFoundRedirect } from '@hagicode/hagilight-core/not-found';
 import { resolveRssLocales, type RssLocale, type RssLocalesInput } from '@hagicode/hagilight-core/rss';
 import { resolvePlainAstroRssOwner } from '@hagicode/hagilight-core/rss-ownership';
 import { resolveSiteMetadataOption } from '@hagicode/hagilight-core/site-metadata';
@@ -71,6 +72,25 @@ export interface HagilightOptions {
    * which owns the head, so this integration adds nothing when `@astrojs/starlight` is registered.
    */
   analytics?: HagilightAnalyticsOptions;
+  /**
+   * Inject a default `/404` page, so a site gets a not-found page with no configuration. The page is tiny: it
+   * counts down 5 seconds and forwards the visitor to the HagiCode index (`https://index.hagicode.com/`).
+   * Defaults to `true`; `false` or `{ enabled: false }` opts out. A site's own `src/pages/404.*` or
+   * `public/404.html` always wins, and a Starlight site gets its 404 from the Starlight plugin instead.
+   * Independent of `enabled`, which controls only sitemap and robots.
+   */
+  notFound?: boolean | HagilightNotFoundOptions;
+}
+
+export interface HagilightNotFoundOptions {
+  /** Defaults to `true`. */
+  enabled?: boolean;
+  /**
+   * The countdown and forward. On by default; `false` keeps the page and shows a link to the site home
+   * instead. An object sets `destination` (absolute HTTP(S) URL or a path starting with `/`) and `seconds`
+   * (1 to 60).
+   */
+  redirect?: boolean | NotFoundRedirectOptions;
 }
 
 export interface HagilightAnalyticsOptions {
@@ -248,7 +268,7 @@ const BUILTIN_RSS_FEED_SOURCE = BUILTIN_RSS_FEED.toString();
  * owns sitemap generation, a consumer-owned robots page or public file takes
  * precedence, and an enabled Starlight Hagilight integration owns RSS feeds.
  */
-export function hagilight({ enabled = true, rss, contentImages, llms, metadata, analytics }: HagilightOptions = {}): AstroIntegration {
+export function hagilight({ enabled = true, rss, contentImages, llms, metadata, analytics, notFound }: HagilightOptions = {}): AstroIntegration {
   if (typeof enabled !== 'boolean') {
     throw new TypeError('Hagilight sitemap and robots enabled option must be a boolean.');
   }
@@ -258,6 +278,7 @@ export function hagilight({ enabled = true, rss, contentImages, llms, metadata, 
   if (isRecord(contentImages) && contentImages.enabled !== undefined && typeof contentImages.enabled !== 'boolean') {
     throw new TypeError('Hagilight content images enabled option must be a boolean.');
   }
+  const notFoundOptions = resolveNotFoundOptions(notFound);
   const posthogApiKey = resolvePostHogApiKey(analytics);
   const consent = resolveConsentOptions(analytics, posthogApiKey !== undefined);
   const llmsOptions = resolveLlmsOptions(llms);
@@ -330,6 +351,11 @@ export function hagilight({ enabled = true, rss, contentImages, llms, metadata, 
               const clickSink = fileURLToPath(import.meta.resolve('@hagicode/hagilight-core/posthog-events'));
               injectScript('page', `import { installPostHogClickTracking } from ${JSON.stringify(clickSink)};\ninstallPostHogClickTracking();`);
             }
+          }
+          // Independent of `enabled`, like PostHog above. Starlight injects its own 404 route, so it owns the page.
+          if (notFoundOptions.enabled && !hasStarlight && !hasConsumerNotFound(config)) {
+            updateConfig({ vite: { plugins: [createNotFoundPlugin(notFoundOptions.redirect)] } });
+            injectRoute({ pattern: '/404', entrypoint: routeEntrypoint('NotFound.astro'), prerender: true });
           }
           if (!enabled) return;
           resolveDiscoverySite(config.site);
@@ -661,6 +687,42 @@ function createBuildInfoPlugin(buildInfo: BuildInfo) {
     load(id: string): string | null {
       if (id !== VIRTUAL_BUILD_INFO_RESOLVED) return null;
       return `export default ${JSON.stringify(buildInfo)};`;
+    },
+  };
+}
+
+const VIRTUAL_NOT_FOUND = 'virtual:hagilight/not-found';
+const VIRTUAL_NOT_FOUND_RESOLVED = `\0${VIRTUAL_NOT_FOUND}`;
+
+function resolveNotFoundOptions(input: unknown): { enabled: boolean; redirect: ResolvedNotFoundRedirect } {
+  if (input === undefined || typeof input === 'boolean') {
+    return { enabled: input !== false, redirect: resolveNotFoundRedirect(undefined, 'notFound.redirect') };
+  }
+  if (!isRecord(input)) {
+    throw new TypeError('Hagilight notFound option must be a boolean or an options object.');
+  }
+  if (input.enabled !== undefined && typeof input.enabled !== 'boolean') {
+    throw new TypeError('Hagilight notFound.enabled must be a boolean.');
+  }
+  return { enabled: input.enabled !== false, redirect: resolveNotFoundRedirect(input.redirect, 'notFound.redirect') };
+}
+
+/** A site's own 404 page, in `src/pages` or as a static `public/404.html`, always replaces the default. */
+function hasConsumerNotFound(config: Pick<AstroConfig, 'srcDir' | 'publicDir'>): boolean {
+  const pageRoot = resolve(fileURLToPath(config.srcDir), 'pages');
+  const hasPage = existsSync(pageRoot) && readdirSync(pageRoot).some((name) =>
+    /^404\.(?:astro|html|js|jsx|md|mdx|ts|tsx)$/u.test(name));
+  return hasPage || existsSync(resolve(fileURLToPath(config.publicDir), '404.html'));
+}
+
+function createNotFoundPlugin(redirect: ResolvedNotFoundRedirect) {
+  return {
+    name: '@hagicode/hagilight:not-found',
+    resolveId(id: string): string | null {
+      return id === VIRTUAL_NOT_FOUND ? VIRTUAL_NOT_FOUND_RESOLVED : null;
+    },
+    load(id: string): string | null {
+      return id === VIRTUAL_NOT_FOUND_RESOLVED ? `export default ${JSON.stringify(redirect)};` : null;
     },
   };
 }

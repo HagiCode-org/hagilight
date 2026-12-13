@@ -118,7 +118,7 @@ function createPlugin(context: LoadContext, options: ResolvedHagilightOptions): 
       : undefined,
   };
   // The PostHog 404 wrapper lives in the theme, so PostHog alone also enables the theme path.
-  const themeEnabled = options.footer || options.seo.enabled || options.posthogApiKey !== undefined;
+  const themeEnabled = options.footer || options.seo.enabled || options.posthogApiKey !== undefined || options.notFound.enabled;
   const site: DiscoverySite = {
     title: context.siteConfig.title,
     tagline: context.siteConfig.tagline,

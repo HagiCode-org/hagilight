@@ -17,6 +17,14 @@ const sections = [
         example: "import RootTransit from '@hagicode/hagilight-core/RootTransit';\n\n<RootTransit destination=\"/en-US/\" siteName=\"Hagilight\" />",
       },
       {
+        id: 'not-found',
+        title: '404 page',
+        kind: 'Injected route · built-in presentation',
+        summary: 'hagilight() injects /404 with no configuration: @hagicode/hagilight-core/NotFoundRedirect is a tiny standalone page that counts down 5 seconds and forwards to the HagiCode index, with a Go now link that works without JavaScript and a Stay here button. @hagicode/hagilight-core/not-found holds the ten-language copy, the locale rules and the countdown, and @hagicode/hagilight-core/not-found-analytics sends the not_found_viewed event. notFound: false opts out and a site-owned src/pages/404 always wins.',
+        evidence: 'Open any missing address on this site, for example /en-US/missing, to see the countdown and the forward.',
+        example: "hagilight({\n  notFound: { redirect: { destination: 'https://index.hagicode.com/', seconds: 5 } },\n});",
+      },
+      {
         id: 'footer',
         title: 'Localized footer',
         kind: 'Live component',
