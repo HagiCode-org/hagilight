@@ -55,6 +55,12 @@ export const collections = {
 };
 ```
 
+## Image lightbox and extension points
+
+Article images open in a full-screen viewer by default. Turn it off with `hagilight({ imageLightbox: { enabled: false } })`. A site that renders `MarkdownContent` itself can mount the viewer with the `@hagicode/hagilight-starlight/ImageLightbox` component.
+
+`hagilight({ extensions })` places your own Astro components at six points: `head`, `headerEnd`, `footerBefore`, `footerAfter`, `articleBefore` and `articleAfter`. Each value is a file path or a package specifier. The Starlight README lists where each one renders and what it needs.
+
 ## Optional: plain-Astro discovery
 
 `@hagicode/hagilight/integration` exports the plain-Astro `hagilight()` integration. Add it when the site also needs `robots.txt` and `llms.txt`. The Starlight plugin already writes the sitemap and the RSS feeds, and the plain integration does not write a second sitemap when Starlight owns one.

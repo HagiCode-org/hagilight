@@ -127,6 +127,59 @@ Turn it off for the site:
 hagilight({ contentImages: { enabled: false } })
 ```
 
+### Image lightbox
+
+`hagilight()` opens article images in a full-screen viewer by default. Clicking an eligible image, or pressing Enter or Space on it, opens a native `<dialog>`. Inside the viewer:
+
+- Arrow keys and the previous and next controls move between the page's images. There is no wrap at either end. The controls and the counter appear only when the page has more than one image.
+- Zoom controls, the mouse wheel, double click and pinch zoom enlarge the image from 1x to 4x. Dragging pans a zoomed image, and a horizontal swipe moves to the next image only at 1x.
+- Escape closes the viewer and returns focus to the image that opened it. Tab stays inside the viewer while it is open, and the page does not scroll behind it.
+- The viewer shows the full-size image. Where the image has a `title`, that title is the caption; otherwise the alt text is.
+
+An image is eligible when it sits in the article body (`article`, `.sl-markdown-content` or `[role="main"]`), is not inside a link, has a non-empty `src` and non-empty alt text, and does not have `role="presentation"` or `role="none"`. Two images with the same source open one slide. The surfaces the plugin owns (the article promotion card, the footer brand, the consent popup, the not-found hero and the promotion banner) are excluded, and so is anything marked `data-hagilight-lightbox="off"`.
+
+Turn it off for the whole site:
+
+```js
+hagilight({ imageLightbox: { enabled: false } })
+```
+
+With the option off, no script, stylesheet or trigger is emitted. The option must be an object; a non-boolean `enabled` or a non-object value fails the build, naming `imageLightbox`. Enabling it while `contentComponents.markdownContent` is `false` also fails, because the lightbox mounts through the Hagilight `MarkdownContent`. A site that composes its own content component can mount it with `@hagicode/hagilight-starlight/ImageLightbox` (a component that takes no props, placed inside the article).
+
+Each open sends one `image_lightbox_opened` PostHog event with `index`, `count` and `page_type` (see the core README's event vocabulary). It sends no image address or alt text.
+
+The client script and stylesheet together are 32 KiB at most (minified, uncompressed). `IMAGE_LIGHTBOX_BYTE_CEILING` in `dist/image-lightbox.js` is that limit, and `pnpm run build:example` fails when the example build exceeds it. The measured size of the example build is recorded below.
+
+Measured on the example build (`pnpm run build:example`), the lightbox adds 15,533 bytes of script and stylesheet, under the 32,768-byte ceiling.
+
+### Extension points
+
+`hagilight()` takes an `extensions` object that places your own Astro components at six fixed points. Each value is a file path (relative to the project root, or absolute) or a package specifier. A path that does not exist fails the build, naming `extensions.<key>` and the resolved path.
+
+| Key | Renders | Notes |
+| --- | --- | --- |
+| `head` | At the end of `<head>`, after the SEO or Starlight head and the analytics tags. | Starts the Head component itself. A site that also sets `components.Head` gets an error. |
+| `headerEnd` | In the header's right group, after the language chooser. | Needs `header` enabled. |
+| `footerBefore` | Before the footer. | |
+| `footerAfter` | After the footer, before the promotion banner. | |
+| `articleBefore` | In the article, after the AI author notice and before the page body. | Needs `contentComponents.markdownContent` enabled. |
+| `articleAfter` | In the article, after the page body and before the translation notice. | Needs `contentComponents.markdownContent` enabled. |
+
+```js
+hagilight({
+  extensions: {
+    footerAfter: './src/components/FooterNote.astro',
+    articleAfter: './src/components/ArticleFeedback.astro',
+  },
+});
+```
+
+An unknown key fails the build and lists the six supported keys. A value that is not a non-empty string fails, and so does a key whose required option is off. With no `extensions`, the generated components are unchanged.
+
+### Open Graph type on splash pages
+
+Starlight writes `og:type` as `article` on every page. On a splash page (a page with `template: splash`, such as the homepage), `hagilight()` writes `website` instead. A site that sets `og:type` itself, through the `head` option or a page's frontmatter `head`, keeps its own value, and the page carries exactly one `og:type` tag. Other pages keep `article`.
+
 ### HagiCode showcase
 
 After the body (and any translation notice) of every documentation article, the plugin renders a static HagiCode showcase: a headline, lead, and tagline with calls to action to the website and the documentation, three pillars (Smart, Efficient, Fun), and a closing row with the Windows download button beside a selectable, copy-ready share sentence. The layout follows the showcase's own width: one column when narrow, a three-up pillar row, and a two-column closing row from 36rem, and the pillars beside the pitch from 56rem (for example in the wide content mode). All text is localized for the ten published locales (`en-US`, `zh-CN`, `zh-Hant`, `ja-JP`, `ko-KR`, `de-DE`, `fr-FR`, `es-ES`, `pt-BR`, `ru-RU`) and falls back to English for any other language. Links come from the same locale-aware catalog as the footer.

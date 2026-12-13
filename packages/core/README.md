@@ -638,6 +638,7 @@ Changing the vocabulary is a deliberate change: update the table in `packages/co
 | `locale_redirected` | The root transit forwards automatically to a known locale; a click does not count | `from` (`root`), `to`, `reason` (`query`, `stored`, `browser` or `default`) |
 | `theme_changed` (optional, Starlight only) | The theme picker changes | `theme` |
 | `content_width_changed` (optional, Starlight only) | The content width toggle changes | `choice` (`narrow` or `wide`) |
+| `image_lightbox_opened` (Starlight only, on by default) | An article image is opened in the image lightbox (`ImageLightbox.astro`), once per open | `index` (1-based position among the page's images), `count` (number of images on the page), `page_type` |
 
 `locale_redirected` has one emitter: the timer-driven forward of the root transit (`reportLocaleRedirect` in `root-transit.ts`). The forward fires only when the destination's first path segment after the base is a known site locale, and a visitor's own click on the transit link never counts. `reason` is the source the locale resolver reports for the transit's own inputs (`?lang=`, stored locale, browser languages, default). The page sets the destination, so `reason` explains why that locale was expected and is not a verified cause. `language-routing` holds no automatic redirect, so the Starlight language chooser never emits `locale_redirected`; it emits `locale_changed` for a choice the visitor makes.
 
