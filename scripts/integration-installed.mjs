@@ -107,7 +107,6 @@ function verifyDefaultLinksAndAnalytics() {
     'https://status.hagicode.com/',
     'https://design.hagicode.com/en-US/',
     'https://soul.hagicode.com/',
-    'https://trait.hagicode.com/',
     'https://openspec.hagicode.com/en-US/',
     'https://omniroute.hagicode.com/en-US/',
     'https://beian.miit.gov.cn/',
