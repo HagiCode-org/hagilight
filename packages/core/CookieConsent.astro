@@ -21,7 +21,7 @@ const descriptor = consentDescriptor(options);
 ---
 
 <script is:inline type="application/json" id={CONSENT_DESCRIPTOR_ID} set:html={descriptor}></script>
-<div class="hagilight-consent-host" set:html={markup}></div>
+<div class="hagilight-consent-host" data-hagilight-lightbox="off" set:html={markup}></div>
 
 <script>
   import { mountConsentPopup } from './dist/consent-popup.js';

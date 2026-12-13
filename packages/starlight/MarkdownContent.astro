@@ -41,6 +41,8 @@ if (showTranslation) {
 ---
 
 {flags.isAIAuthor && <AIDisclosureNotice kind="author" lang={route.lang} />}
+<slot name="before" />
 <DefaultMarkdownContent><slot /></DefaultMarkdownContent>
+<slot name="after" />
 {showTranslation && <AIDisclosureNotice kind="translation" lang={route.lang} sourceHref={sourceHref} />}
 {showHagicodePromotion && <ArticlePromotion lang={route.lang} randomAvatar={hagicodePromotionRandomAvatar} siteId={siteId} />}

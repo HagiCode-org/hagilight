@@ -12,6 +12,7 @@ const { fallback, locale = Astro.currentLocale ?? 'en', siteId } = Astro.props;
 ---
 
 <hagilight-promoto-banner
+  data-hagilight-lightbox="off"
   class="hagilight-promoto"
   data-locale={locale}
   data-site-id={siteId?.trim() || undefined}

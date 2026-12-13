@@ -21,6 +21,7 @@ function configure(options = {}) {
     config: { components: {}, logo: undefined },
     updateConfig: (value) => { updated = value; },
     addIntegration: (integration) => integrations.push(integration),
+    addRouteMiddleware: () => {},
   });
   return { updated, integrations };
 }

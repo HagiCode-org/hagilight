@@ -29,6 +29,7 @@ function starlightIntegrations(options) {
     config: { components: {}, logo: undefined },
     updateConfig: () => {},
     addIntegration: (integration) => integrations.push(integration),
+    addRouteMiddleware: () => {},
   });
   return integrations;
 }

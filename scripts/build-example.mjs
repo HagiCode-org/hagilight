@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveSiteLinks, withCampaignUtm } from '@hagicode/hagilight-core/links';
 import { COPY } from '../packages/starlight/dist/article-promotion.js';
+import { IMAGE_LIGHTBOX_BYTE_CEILING } from '../packages/starlight/dist/image-lightbox.js';
 import { resolveMicrosoftStoreBadgeLanguage } from '../packages/starlight/dist/windows-download.js';
 import { verifyBuildInfo, verifyConsentMetadata } from './build-info-assertions.mjs';
 import {
@@ -899,6 +900,77 @@ verifyShowcaseDisabled(disabledFeeds, disabledDist);
 verifyContentImagesDisabled(disabledFeeds);
 verifyMarkdownPage(disabledFeeds, false);
 verifyMdxPage(disabledFeeds, false);
+
+// The image lightbox ships its script and stylesheet on by default and none of it when opted out. Its size is the
+// minified, uncompressed size of the emitted lightbox assets, checked against IMAGE_LIGHTBOX_BYTE_CEILING.
+const LIGHTBOX_TEXT = /hagilight-lightbox-open|\.hagilight-lightbox\b/u;
+function emittedAssets(dir) {
+  return readdirSync(dir, { recursive: true })
+    .filter((file) => /\.(?:js|css)$/u.test(file))
+    .map((file) => ({ file, bytes: readFileSync(join(dir, file)), text: readFileSync(join(dir, file), 'utf8') }));
+}
+function htmlPages(dir) {
+  return readdirSync(dir, { recursive: true })
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => ({ file, text: readFileSync(join(dir, file), 'utf8') }));
+}
+function verifyImageLightbox(dir, { enabled }, label) {
+  const emitted = emittedAssets(dir).filter(({ text }) => LIGHTBOX_TEXT.test(text));
+  if (enabled) {
+    assert.ok(emitted.length > 0, `${label} emits the lightbox script and stylesheet`);
+    return;
+  }
+  assert.deepEqual(emitted.map(({ file }) => file), [], `${label} emits no lightbox code`);
+  for (const { file, text } of htmlPages(dir)) {
+    assert.ok(!text.includes('data-hagilight-lightbox-trigger'), `${label} ${file} renders no lightbox trigger`);
+    assert.ok(!text.includes('hagilight-lightbox-open'), `${label} ${file} keeps no scroll-lock marker`);
+  }
+}
+verifyImageLightbox(DEMO_DIST, { enabled: true }, 'Starlight example');
+const lightboxOff = build({ HAGILIGHT_EXAMPLE_LIGHTBOX: 'off' }, join(EXAMPLE_OUTPUT_ROOT, 'lightbox-off'));
+verifyImageLightbox(join(EXAMPLE_OUTPUT_ROOT, 'lightbox-off'), { enabled: false }, 'Starlight lightbox off');
+// The lightbox's size is what it adds: the emitted JS and CSS of the default build minus those of the build with
+// the lightbox off. The stylesheet is one shared bundle, so measuring files that mention the lightbox would count the whole site.
+const emittedBytes = (dir) => emittedAssets(dir).reduce((total, asset) => total + asset.bytes.length, 0);
+const lightboxBytes = emittedBytes(DEMO_DIST) - emittedBytes(join(EXAMPLE_OUTPUT_ROOT, 'lightbox-off'));
+assert.ok(lightboxBytes > 0, 'the lightbox adds emitted script and stylesheet');
+assert.ok(
+  lightboxBytes <= IMAGE_LIGHTBOX_BYTE_CEILING,
+  `the image lightbox adds ${lightboxBytes} bytes of script and stylesheet, above the ${IMAGE_LIGHTBOX_BYTE_CEILING}-byte ceiling`,
+);
+console.log(`image lightbox adds ${lightboxBytes} bytes of script and stylesheet (ceiling ${IMAGE_LIGHTBOX_BYTE_CEILING})`);
+assert.match(lightboxOff('index.html'), /data-hagilight-lightbox="off"/u, 'the disabled lightbox leaves its marker on the footer brand');
+
+// og:type: the homepage (a splash page) is a website; an article stays an article. One tag per page.
+function ogTypeOf(html) {
+  const tags = [...html.matchAll(/<meta\b[^>]*\bproperty="og:type"[^>]*>/gu)].map(([tag]) => tag);
+  assert.equal(tags.length, 1, 'one og:type tag per page');
+  return tags[0].match(/\bcontent="([^"]*)"/u)?.[1];
+}
+assert.equal(ogTypeOf(readFileSync(join(DEMO_DIST, 'og-type-splash/index.html'), 'utf8')), 'website', 'a splash page is website');
+assert.equal(ogTypeOf(readFileSync(join(DEMO_DIST, 'index.html'), 'utf8')), 'article', 'a non-splash homepage stays article');
+assert.equal(ogTypeOf(readFileSync(join(DEMO_DIST, 'image-lightbox/index.html'), 'utf8')), 'article', 'an article stays article');
+
+// Every extension point renders where the documentation says it does, and only when configured.
+const EXTENSION_NAMES = ['Head', 'HeaderEnd', 'FooterBefore', 'FooterAfter', 'ArticleBefore', 'ArticleAfter'];
+const extensionsDist = build({ HAGILIGHT_EXAMPLE_EXTENSIONS: 'all' }, join(EXAMPLE_OUTPUT_ROOT, 'extensions-all'));
+const extensionHome = extensionsDist('index.html');
+const extensionArticle = extensionsDist('image-lightbox/index.html');
+for (const name of EXTENSION_NAMES) {
+  assert.ok(`${extensionHome}${extensionArticle}`.includes(`data-extension="${name}"`), `extension ${name} renders`);
+}
+const headEnd = extensionHome.indexOf('</head>');
+assert.ok(extensionHome.indexOf('data-extension="Head"') < headEnd, 'the head extension renders inside <head>');
+const headerStart = extensionHome.indexOf('<header');
+const headerEnd = extensionHome.indexOf('</header>');
+assert.ok(extensionHome.indexOf('data-extension="HeaderEnd"') > headerStart && extensionHome.indexOf('data-extension="HeaderEnd"') < headerEnd, 'headerEnd renders inside the header');
+const footerStart = extensionHome.indexOf('<footer');
+assert.ok(extensionHome.indexOf('data-extension="FooterBefore"') < footerStart, 'footerBefore precedes the footer');
+assert.ok(extensionHome.indexOf('data-extension="FooterAfter"') > footerStart, 'footerAfter follows the footer start');
+const articleBefore = extensionArticle.indexOf('data-extension="ArticleBefore"');
+const articleAfter = extensionArticle.indexOf('data-extension="ArticleAfter"');
+assert.ok(articleBefore > 0 && articleAfter > articleBefore, 'article extensions bracket the article body');
+for (const { text } of htmlPages(DEMO_DIST)) assert.ok(!text.includes('hagilight-example-extension'), 'the default build renders no example extension');
 const coreFooterFeeds = buildCoreFooter();
 verifyCoreFooterOutput(coreFooterFeeds);
 buildCoreFooter(REGIONAL_VARIANT, join(EXAMPLE_OUTPUT_ROOT, 'core-footer-regional'));

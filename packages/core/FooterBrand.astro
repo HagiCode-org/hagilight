@@ -47,7 +47,7 @@ const avatarOptions = resolveFooterAvatarOptions({ avatar, randomAvatar });
 const avatarPool = avatarOptions.randomAvatar ? randomPoolFromManifest(avatarManifest.pool) : undefined;
 ---
 
-<section class="hagilight-brand" lang={brand.locale} aria-labelledby="hagilight-brand-title">
+<section class="hagilight-brand" lang={brand.locale} data-hagilight-lightbox="off" aria-labelledby="hagilight-brand-title">
   <div class="hagilight-brand__lead">
     <div class="hagilight-brand__title">
       {avatarOptions.avatar && (

@@ -69,6 +69,7 @@ function configure(options = {}, components = {}) {
     config: { components, head: [] },
     updateConfig: (value) => Object.assign(updated, value),
     addIntegration: () => {},
+    addRouteMiddleware: () => {},
   });
   return updated;
 }

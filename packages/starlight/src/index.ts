@@ -32,6 +32,9 @@ import { resolveRssOptions, type RssContentOptions } from './rss-utils.js';
 import { resolveSeoLocales, type SeoLocale, type SeoOrganization } from './seo-utils.js';
 import { createStarlightMetadataFinalizer, type StarlightSiteMetadataSetup } from './site-metadata.js';
 import { THEME_BOOTSTRAP } from './themes.js';
+import { parseExtensions, resolveExtensions, type ExtensionKey, type ParsedExtensions } from './extensions.js';
+import { resolveImageLightboxOptions, type ImageLightboxOptions } from './image-lightbox.js';
+import { hasOgTypeEntry } from './og-type.js';
 
 export interface HagilightToggleOptions {
   enabled?: boolean;
@@ -135,6 +138,23 @@ export interface HagilightContentComponentsOptions {
 
 export type HagilightAIDisclosureOptions = Partial<AIDisclosureDefaults>;
 
+export type HagilightImageLightboxOptions = ImageLightboxOptions;
+
+export interface HagilightExtensionsOptions {
+  /** A site Astro component rendered at the end of every page's `<head>`, after Hagilight's own tags. */
+  head?: string;
+  /** Rendered at the right end of the header, after the language chooser. Needs `header` enabled. */
+  headerEnd?: string;
+  /** Rendered immediately before the Hagilight footer. */
+  footerBefore?: string;
+  /** Rendered immediately after the Hagilight footer. */
+  footerAfter?: string;
+  /** Rendered between the AI author notice and the article body. Needs `contentComponents.markdownContent` enabled. */
+  articleBefore?: string;
+  /** Rendered between the article body and the AI translation notice. Needs `contentComponents.markdownContent` enabled. */
+  articleAfter?: string;
+}
+
 export interface HagilightMetadataOptions {
   /** Defaults to `true`. */
   enabled?: boolean;
@@ -171,6 +191,10 @@ export interface HagilightStarlightOptions {
   contentImages?: HagilightToggleOptions;
   /** Header and footer link customization passed to `resolveSiteLinks`. */
   links?: SiteLinksOptions;
+  /** Image lightbox for content images. Defaults to enabled; it needs `contentComponents.markdownContent`. */
+  imageLightbox?: HagilightImageLightboxOptions;
+  /** Site components rendered inside the Hagilight components at fixed positions. Paths are relative to the project root. */
+  extensions?: HagilightExtensionsOptions;
 }
 
 type ConfigSetup = HookParameters<'config:setup'>;
@@ -189,6 +213,7 @@ interface SerializedOptions {
   promotoEnabled: boolean;
   hagicodePromotionEnabled: boolean;
   hagicodePromotionRandomAvatar: boolean;
+  imageLightboxEnabled: boolean;
   footerAvatar: ResolvedFooterAvatarOptions;
   links: SiteLinksOptions;
   googleAnalyticsMeasurementId: string | undefined;
@@ -266,6 +291,8 @@ const DEFAULT_GOOGLE_ANALYTICS_ID = 'G-EN03FMT2Q4';
 const DEFAULT_51LA_ID = 'L6b88a5yK4h2Xnci';
 const contentWidthCssPath = packageFile('content-width.css');
 const themesCssPath = packageFile('themes.css');
+const imageLightboxCssPath = packageFile('image-lightbox.css');
+const imageLightboxComponentPath = packageFile('ImageLightbox.astro');
 const contentWidthHeadScript = `(() => {
   let mode = 'wide';
   try {
@@ -499,6 +526,7 @@ function createConfiguredIntegration(
   contentImagesEnabled: boolean,
   siteMetadata: StarlightSiteMetadataSetup,
   unregisterSiteMetadataOwner: () => void,
+  extensionPaths: ParsedExtensions,
 ): AstroIntegration & { readonly [RSS_OWNER]: RssOwnerClaim } {
   const optionsId = `virtual:hagilight-starlight/${instanceId}/options`;
   const rssConfigId = 'virtual:hagilight-starlight/rss-config';
@@ -506,14 +534,26 @@ function createConfiguredIntegration(
   const footerPath = packageFile('Footer.astro');
   const pageTitlePath = packageFile('PageTitle.astro');
   const markdownContentPath = packageFile('MarkdownContent.astro');
+  const ogTypeConfigId = 'virtual:hagilight-starlight/og-type';
+  // Extension fragments are empty when unset, so an unused extension leaves the generated source unchanged.
+  const extensionDeclaration = (key: ExtensionKey, name: string): string => (
+    extensionPaths[key] ? `import ${name} from ${JSON.stringify(extensionPaths[key])};` : ''
+  );
+  const extensionTag = (key: ExtensionKey, tag: string): string => (extensionPaths[key] ? `<${tag} />` : '');
+  const withLine = (text: string): string => (text ? `${text}\n` : '');
   const seoHeadPath = packageFile('SEOHead.astro');
+  const headerEndTag = extensionPaths.headerEnd
+    ? '<Fragment slot="end"><ExtHeaderEnd /></Fragment>'
+    : '';
   const headerSource = headerPath
     ? `---
 import Header from ${JSON.stringify(headerPath)};
-import options from '${optionsId}';
+${withLine(extensionDeclaration('headerEnd', 'ExtHeaderEnd'))}import options from '${optionsId}';
 ---
 
-<Header links={options.links} />
+${headerEndTag ? `<Header links={options.links}>
+  ${headerEndTag}
+</Header>` : '<Header links={options.links} />'}
 `
     : undefined;
   const promotionImport = serializedOptions.promotoEnabled
@@ -549,10 +589,10 @@ import Footer from ${JSON.stringify(footerPath)};
 ${promotionImport}
 ${analyticsImport}
 ${consentImport}
-import options from '${optionsId}';
+${withLine([extensionDeclaration('footerBefore', 'ExtFooterBefore'), extensionDeclaration('footerAfter', 'ExtFooterAfter')].filter(Boolean).join('\n'))}import options from '${optionsId}';
 ---
 
-<Footer
+${withLine(extensionTag('footerBefore', 'ExtFooterBefore'))}<Footer
   locale={Astro.locals?.starlightRoute?.locale}
   links={options.links}
   rssFeedUrl={options.rssFeedUrl}
@@ -562,7 +602,7 @@ import options from '${optionsId}';
   randomAvatar={options.footerAvatar.randomAvatar}
 ${consentAttribute ? `  consent={true}
 ` : ''}${footerRegionalAttributes}/>
-${promotionRender}
+${withLine(extensionTag('footerAfter', 'ExtFooterAfter'))}${promotionRender}
 ${analyticsRender}
 ${consentRender}
 `;
@@ -572,9 +612,15 @@ import PageTitle from ${JSON.stringify(pageTitlePath)};
 
 <PageTitle />
 `;
+  const articleBeforeTag = extensionPaths.articleBefore ? '<ExtArticleBefore slot="before" />' : '';
+  const articleAfterTag = extensionPaths.articleAfter ? '<ExtArticleAfter slot="after" />' : '';
+  // The lightbox is imported here, and only when enabled: Astro bundles a component's script whenever the component
+  // is in the import graph, so importing it from MarkdownContent.astro would ship the script even when disabled.
+  const lightboxEnabled = serializedOptions.imageLightboxEnabled;
   const markdownContentSource = `---
 import MarkdownContent from ${JSON.stringify(markdownContentPath)};
-import options from '${optionsId}';
+${withLine(extensionDeclaration('articleBefore', 'ExtArticleBefore'))}${withLine(extensionDeclaration('articleAfter', 'ExtArticleAfter'))}${lightboxEnabled ? `import ImageLightbox from ${JSON.stringify(imageLightboxComponentPath)};
+` : ''}import options from '${optionsId}';
 ---
 
 <MarkdownContent
@@ -582,7 +628,7 @@ import options from '${optionsId}';
   hagicodePromotionEnabled={options.hagicodePromotionEnabled}
   hagicodePromotionRandomAvatar={options.hagicodePromotionRandomAvatar}
   siteId={options.links?.siteId}
-><slot /></MarkdownContent>
+>${articleBeforeTag}<slot />${articleAfterTag}</MarkdownContent>${lightboxEnabled ? '\n<ImageLightbox />' : ''}
 `;
   const headSource = `---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
@@ -590,7 +636,7 @@ import SEOHead from ${JSON.stringify(seoHeadPath)};
 import GoogleAnalytics from ${JSON.stringify(coreExport('GoogleAnalytics'))};
 ${serializedOptions.posthogApiKey ? `import PostHog from ${JSON.stringify(coreExport('PostHog'))};` : ''}
 import { classifyPagePath } from ${JSON.stringify(coreExport('posthog-events'))};
-import options from '${optionsId}';
+${withLine(extensionDeclaration('head', 'ExtHead'))}import options from '${optionsId}';
 const isNotFound = /(?:^|\\/)404(?:\\.html)?\\/?$/u.test(Astro.url.pathname);
 const route = Astro.locals.starlightRoute;
 const pageType = isNotFound
@@ -606,7 +652,7 @@ ${serializedOptions.posthogApiKey ? `<PostHog apiKey={options.posthogApiKey} fra
 {!isNotFound && options.googleAnalyticsMeasurementId && (
   <GoogleAnalytics measurementId={options.googleAnalyticsMeasurementId}${serializedOptions.consentEnabled ? ' consent={true}' : ''} />
 )}
-`;
+${withLine(extensionTag('head', 'ExtHead'))}`;
   const modules = new Map<string, string>([
     ...(componentIds.header && headerSource ? [[componentIds.header, headerSource] as const] : []),
     [componentIds.footer, footerSource],
@@ -618,7 +664,7 @@ ${serializedOptions.posthogApiKey ? `<PostHog apiKey={options.posthogApiKey} fra
   const vitePlugin = {
     name: `@hagicode/hagilight-starlight:${instanceId}`,
     resolveId(id: string): string | null {
-      return modules.has(id) || id === optionsId || id === rssConfigId ? `\0${id}` : null;
+      return modules.has(id) || id === optionsId || id === rssConfigId || id === ogTypeConfigId ? `\0${id}` : null;
     },
     load(id: string): string | null {
       if (!id.startsWith('\0')) return null;
@@ -632,6 +678,9 @@ ${serializedOptions.posthogApiKey ? `<PostHog apiKey={options.posthogApiKey} fra
         })};`;
       }
       if (moduleId === rssConfigId) return `export default ${JSON.stringify(rssConfig)};`;
+      if (moduleId === ogTypeConfigId) {
+        return `export default ${JSON.stringify({ consumerOgType: hasOgTypeEntry(serializedOptions.consumerHead) })};`;
+      }
       return modules.get(moduleId) ?? null;
     },
   };
@@ -740,6 +789,19 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
   const promotoEnabled = optionalBoolean(promoto, 'enabled', 'promoto enabled') !== false;
   const contentImages = optionalRecord(input.contentImages, 'contentImages');
   const contentImagesEnabled = optionalBoolean(contentImages, 'enabled', 'contentImages enabled') !== false;
+  const imageLightboxInput = input.imageLightbox;
+  const imageLightboxOption = resolveImageLightboxOptions(imageLightboxInput);
+  if (isRecord(imageLightboxInput) && imageLightboxInput.enabled === true && !markdownContentEnabled) {
+    throw new Error('Hagilight imageLightbox cannot be enabled while contentComponents.markdownContent is false: the lightbox is mounted by the Hagilight MarkdownContent. Compose @hagicode/hagilight-starlight/ImageLightbox into your content component, or leave imageLightbox unset.');
+  }
+  const imageLightboxEnabled = imageLightboxOption.enabled && markdownContentEnabled;
+  const extensionOptions = parseExtensions(input.extensions);
+  if (extensionOptions.headerEnd !== undefined && !headerEnabled) {
+    throw new Error('Hagilight extensions.headerEnd needs the Hagilight header, but header.enabled is false. Set header: { enabled: true } or remove extensions.headerEnd.');
+  }
+  if ((extensionOptions.articleBefore !== undefined || extensionOptions.articleAfter !== undefined) && !markdownContentEnabled) {
+    throw new Error('Hagilight extensions.articleBefore and extensions.articleAfter need the Hagilight MarkdownContent, but contentComponents.markdownContent is false. Set contentComponents: { markdownContent: true } or remove them.');
+  }
   const instanceId = randomUUID();
   const componentIds: ComponentIds = {
     header: headerEnabled
@@ -753,7 +815,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
     markdownContent: markdownContentEnabled
       ? `virtual:hagilight-starlight/${instanceId}/MarkdownContent.astro`
       : undefined,
-    head: seo.enabled || googleAnalyticsMeasurementId || posthogApiKey
+    head: seo.enabled || googleAnalyticsMeasurementId || posthogApiKey || extensionOptions.head !== undefined
       ? `virtual:hagilight-starlight/${instanceId}/Head.astro`
       : undefined,
     themeSelect: themesEnabled ? packageFile('ThemeSelect.astro') : undefined,
@@ -762,6 +824,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
     promotoEnabled,
     hagicodePromotionEnabled,
     hagicodePromotionRandomAvatar,
+    imageLightboxEnabled,
     footerAvatar,
     links: options.links ?? {},
     googleAnalyticsMeasurementId,
@@ -784,7 +847,8 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
   return {
     name: '@hagicode/hagilight-starlight',
     hooks: {
-      'config:setup'({ astroConfig, config, updateConfig, addIntegration }) {
+      'config:setup'({ astroConfig, config, updateConfig, addIntegration, addRouteMiddleware }) {
+        addRouteMiddleware({ entrypoint: packageFile('dist/route-middleware.js') });
         if (headerEnabled && config.components?.Header) {
           throw new Error('Hagilight cannot replace an existing Starlight Header override. Set header: { enabled: false } to keep it, or compose @hagicode/hagilight-starlight/Header directly.');
         }
@@ -803,11 +867,14 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
         if (themesEnabled && config.components?.ThemeSelect) {
           throw new Error('Hagilight cannot replace an existing Starlight ThemeSelect override. Set themes: { enabled: false } to keep it, or compose @hagicode/hagilight-starlight/ThemeSelect into your component.');
         }
+        const headExtensionNote = extensionOptions.head === undefined
+          ? ''
+          : ' extensions.head cannot be used with a site-owned Head either: move its tags into your Head component, or remove extensions.head.';
         if (componentIds.head && config.components?.Head) {
           if (seo.enabled) {
-            throw new Error('Hagilight SEO cannot replace an existing Starlight Head override. Set seo: { enabled: false }, analytics.googleAnalytics: { enabled: false }, and analytics.posthog: { enabled: false } to keep your Head, or compose SEO, @hagicode/hagilight-core/GoogleAnalytics and @hagicode/hagilight-core/PostHog explicitly.');
+            throw new Error('Hagilight SEO cannot replace an existing Starlight Head override. Set seo: { enabled: false }, analytics.googleAnalytics: { enabled: false }, and analytics.posthog: { enabled: false } to keep your Head, or compose SEO, @hagicode/hagilight-core/GoogleAnalytics and @hagicode/hagilight-core/PostHog explicitly.' + headExtensionNote);
           }
-          throw new Error('Hagilight Google Analytics or PostHog cannot replace an existing Starlight Head override. Set analytics.googleAnalytics: { enabled: false } and analytics.posthog: { enabled: false } to keep it, or compose @hagicode/hagilight-core/GoogleAnalytics and @hagicode/hagilight-core/PostHog in your Head.');
+          throw new Error('Hagilight Google Analytics or PostHog cannot replace an existing Starlight Head override. Set analytics.googleAnalytics: { enabled: false } and analytics.posthog: { enabled: false } to keep it, or compose @hagicode/hagilight-core/GoogleAnalytics and @hagicode/hagilight-core/PostHog in your Head.' + headExtensionNote);
         }
 
         let seoSite: string | undefined;
@@ -862,6 +929,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
               new URL(`rss.${filename}.xml`, baseUrl).toString(),
             ]))
           : {};
+        const resolvedExtensions = resolveExtensions(extensionOptions, astroConfig.root);
         addIntegration(createConfiguredIntegration(
           instanceId,
           serializedOptions,
@@ -896,12 +964,14 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
             },
           },
           unregisterSiteMetadataOwner,
+          resolvedExtensions,
         ));
         updateConfig({
           customCss: [
             ...(config.customCss ?? []),
             contentWidthCssPath,
             ...(themesEnabled ? [themesCssPath] : []),
+            ...(imageLightboxEnabled ? [imageLightboxCssPath] : []),
           ],
           head: [
             ...(config.head ?? []),

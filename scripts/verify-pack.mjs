@@ -5,7 +5,7 @@ import {
   PACKAGES,
   assertPackageGraph,
   buildPackages,
-  npm,
+  pnpm,
   readManifest,
   root,
 } from './packages.mjs';
@@ -166,11 +166,24 @@ const REQUIRED_FILES = {
     'dist/showcase.js',
     'dist/windows-download.js',
     'dist/article-promotion-copy/index.js',
+    'ImageLightbox.astro',
+    'image-lightbox.css',
+    'dist/image-lightbox.js',
+    'dist/image-lightbox.d.ts',
+    'dist/image-lightbox-client.js',
+    'dist/image-lightbox-client.d.ts',
+    'dist/extensions.js',
+    'dist/extensions.d.ts',
+    'dist/og-type.js',
+    'dist/og-type.d.ts',
+    'dist/route-middleware.js',
   ],
 };
 
 // Subpaths the integrations import from and consumers may import directly; each must stay exported.
 const REQUIRED_EXPORTS = {
+  // The lightbox is the one component a site composes itself when it renders MarkdownContent on its own.
+  '@hagicode/hagilight-starlight': ['./ImageLightbox'],
   '@hagicode/hagilight-core': [
     './consent',
     './consent-copy',
@@ -233,14 +246,18 @@ const version = assertPackageGraph(manifests);
 
 for (const [index, { name, directory }] of PACKAGES.entries()) {
   const manifest = manifests[index];
-  const output = execFileSync(npm, ['pack', '--dry-run', '--json', '--ignore-scripts', '-w', name], {
+  // This check packs with pnpm. scripts/publish.mjs publishes with `npm publish`, and npm 12 leaves out file names with
+  // brackets (rss.[language].xml.ts), so the published tarball can differ from what this check verifies.
+  const output = execFileSync(pnpm, ['--filter', name, 'pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd: root,
     encoding: 'utf8',
     shell: process.platform === 'win32',
   });
-  // npm ≥ 12 returns a workspace-keyed object for `pack --json`; older versions return an array.
+  // pnpm prints one pack object for a filtered package; tolerate an array or a keyed object as well.
   const parsedPackOutput = JSON.parse(output);
-  const packs = Array.isArray(parsedPackOutput) ? parsedPackOutput : Object.values(parsedPackOutput);
+  const packs = Array.isArray(parsedPackOutput)
+    ? parsedPackOutput
+    : parsedPackOutput.files ? [parsedPackOutput] : Object.values(parsedPackOutput);
   const [pack] = packs;
   const files = new Set(pack.files.map((file) => file.path));
   if (pack.name !== name || pack.version !== manifest.version) {

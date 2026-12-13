@@ -1,0 +1,13 @@
+---
+/*
+ * Mounts the image lightbox on the page. MarkdownContent renders it when `imageLightbox` is enabled. A site that
+ * composes its own content component imports this file through `@hagicode/hagilight-starlight/ImageLightbox`
+ * and renders it once per page. The script and styles are emitted only where this component is rendered.
+ */
+---
+
+<script>
+  import { initImageLightbox } from './dist/image-lightbox-client.js';
+
+  initImageLightbox();
+</script>

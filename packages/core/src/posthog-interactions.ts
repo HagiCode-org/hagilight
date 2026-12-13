@@ -125,7 +125,8 @@ export function normalizeCodeLanguage(value: string | null | undefined): string 
   return LANGUAGE_PATTERN.test(text) ? text : 'unknown';
 }
 
-function pageTypeOf(doc: InteractionDocument, pathname: string, lang: string): PostHogPageType {
+/** The page type of a document: the declared `hagilight:page-type` meta when valid, else the path classification. */
+export function pageTypeOf(doc: InteractionDocument, pathname: string, lang: string): PostHogPageType {
   const declared = doc.querySelector(PAGE_TYPE_META)?.getAttribute('content');
   if (declared && (POSTHOG_PAGE_TYPES as readonly string[]).includes(declared)) return declared as PostHogPageType;
   return classifyPagePath(pathname, { locales: lang ? [lang] : [] });

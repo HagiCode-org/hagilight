@@ -102,6 +102,7 @@ test('the vocabulary is a deliberate snapshot: changing it fails here until this
     locale_redirected: ['from', 'to', 'reason'],
     theme_changed: ['theme'],
     content_width_changed: ['choice'],
+    image_lightbox_opened: ['index', 'count', 'page_type'],
   });
   assert.deepEqual([...POSTHOG_SUPER_PROPERTIES], ['site_id', 'site_framework', 'hagilight_version', 'locale', 'page_type']);
   assert.deepEqual([...POSTHOG_PAGE_TYPES], ['home', 'docs', 'blog', 'compare', '404', 'other']);
@@ -317,6 +318,7 @@ test('the sink is installed once per document and never cancels or stops a click
 const INTERACTION_EVENTS = [
   'not_found_viewed', 'search_used', 'search_result_clicked', 'code_copied',
   'article_promotion_impression', 'locale_changed', 'locale_redirected', 'theme_changed', 'content_width_changed',
+  'image_lightbox_opened',
 ];
 
 test('the interaction vocabulary has the reviewed closed value lists and required properties', () => {
@@ -391,4 +393,23 @@ test('enumerated and numeric properties reject free text, so no search text or c
 test('a numeric property receiving a fraction or negative number is dropped', () => {
   assert.deepEqual(sanitizePostHogProperties('search_used', { query_length: 1.5, results_count: -2, locale: 'en' }), { locale: 'en' });
   assert.deepEqual(sanitizePostHogProperties('search_result_clicked', { rank: 1, results_count: 0 }), { rank: 1, results_count: 0 });
+});
+
+test('image_lightbox_opened keeps only the position, count and page type, and never image text or URLs', () => {
+  const sent = [];
+  const sdk = { capture: (name, properties) => sent.push([name, properties]) };
+  capturePostHogEvent('image_lightbox_opened', {
+    index: 2, count: 5, page_type: 'docs', src: 'https://example.test/a.png', alt: 'secret alt', title: 'T',
+  }, sdk);
+  assert.deepEqual(sent, [['image_lightbox_opened', { index: 2, count: 5, page_type: 'docs' }]]);
+});
+
+test('image_lightbox_opened is dropped without a valid index or count', () => {
+  const sent = [];
+  const sdk = { capture: (name, properties) => sent.push([name, properties]) };
+  capturePostHogEvent('image_lightbox_opened', { index: 0, count: 5 }, sdk);
+  capturePostHogEvent('image_lightbox_opened', { index: 1, count: '5' }, sdk);
+  capturePostHogEvent('image_lightbox_opened', { index: 1.5, count: 5 }, sdk);
+  capturePostHogEvent('image_lightbox_opened', { index: 1 }, sdk);
+  assert.deepEqual(sent, []);
 });

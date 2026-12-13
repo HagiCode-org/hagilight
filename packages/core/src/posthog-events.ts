@@ -22,6 +22,8 @@ export const POSTHOG_EVENTS = Object.freeze({
   locale_redirected: ['from', 'to', 'reason'],
   theme_changed: ['theme'],
   content_width_changed: ['choice'],
+  // Lightbox open event (Starlight only). `index` is 1-based; no image URL, alt text or title is allowed.
+  image_lightbox_opened: ['index', 'count', 'page_type'],
 } as const);
 export type PostHogEventName = keyof typeof POSTHOG_EVENTS;
 export type PostHogEventProperty<E extends PostHogEventName> = (typeof POSTHOG_EVENTS)[E][number];
@@ -40,6 +42,7 @@ export const POSTHOG_REQUIRED_PROPERTIES: Readonly<Partial<Record<PostHogEventNa
   locale_redirected: ['from', 'to', 'reason'],
   theme_changed: ['theme'],
   content_width_changed: ['choice'],
+  image_lightbox_opened: ['index', 'count'],
 });
 
 /** Closed value lists for enumerated properties. */
@@ -116,7 +119,8 @@ const LANGUAGE_PATTERN = /^[a-z0-9+#._-]{1,32}$/u;
 const VARIANT_PATTERN = /^[a-z0-9._-]{1,64}$/u;
 const LOCALE_PATTERN = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{2,8})*$/u;
 const THEME_PATTERN = /^[a-z0-9-]{1,40}$/u;
-const COUNT_PROPERTIES: ReadonlySet<string> = new Set(['query_length', 'results_count']);
+const COUNT_PROPERTIES: ReadonlySet<string> = new Set(['query_length', 'results_count', 'count']);
+const POSITION_PROPERTIES: ReadonlySet<string> = new Set(['rank', 'index']);
 
 /** Returns the path with its query and fragment removed, or `undefined` unless it starts with `/`. */
 export function sanitizePath(value: unknown): string | undefined {
@@ -145,12 +149,12 @@ function sanitizeValue(property: string, value: unknown): PostHogPropertyValue |
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) return undefined;
     if (COUNT_PROPERTIES.has(property)) return Number.isInteger(value) && value >= 0 ? value : undefined;
-    if (property === 'rank') return Number.isInteger(value) && value >= 1 ? value : undefined;
+    if (POSITION_PROPERTIES.has(property)) return Number.isInteger(value) && value >= 1 ? value : undefined;
     return value;
   }
   if (typeof value !== 'string') return undefined;
   // Numeric and boolean properties never accept text, whatever it contains.
-  if (COUNT_PROPERTIES.has(property) || property === 'rank' || property === 'is_install_page') return undefined;
+  if (COUNT_PROPERTIES.has(property) || POSITION_PROPERTIES.has(property) || property === 'is_install_page') return undefined;
   if (property === 'path') return sanitizePath(value);
   if (property === 'referrer_domain') return referrerDomain(value) ?? (HOST_PATTERN.test(value.toLowerCase()) ? value.toLowerCase() : undefined);
   // A URL-valued input keeps only its host: never a path, query, hash or embedded credentials.

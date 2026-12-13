@@ -81,6 +81,7 @@ function createStarlightRssIntegration(enabled = true) {
     addIntegration(value) {
       integration = value;
     },
+    addRouteMiddleware() {},
     updateConfig() {},
   });
   return integration;

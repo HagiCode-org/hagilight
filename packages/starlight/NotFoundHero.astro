@@ -19,7 +19,7 @@ const homeLabel = getNotFoundHomeLabel(route.lang);
 
 {
   isNotFound ? (
-    <div class="not-found-hero" data-hagilight-not-found>
+    <div class="not-found-hero" data-hagilight-not-found data-hagilight-lightbox="off">
       <DefaultHero />
       <div class="recovery-action">
         <a class="sl-link-button primary" href={homeHref}>{homeLabel}</a>

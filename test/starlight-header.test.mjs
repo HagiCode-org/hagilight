@@ -13,6 +13,7 @@ function configure(options = {}, components = {}) {
     config,
     updateConfig: (value) => { updated = value; },
     addIntegration: (integration) => integrations.push(integration),
+    addRouteMiddleware: () => {},
   });
   return { updated, integrations };
 }
