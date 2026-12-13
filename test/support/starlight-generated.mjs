@@ -39,10 +39,18 @@ export function runStarlightSetup(options = {}, { config = {}, astroConfig = {} 
   };
 }
 
-/** Replaces the per-run instance id and the checkout path, so a snapshot is the same on every machine. */
-export function normalizeGenerated(text) {
+/**
+ * Replaces the per-run instance id and the checkout path, so a snapshot is the same on every machine.
+ * The checkout root is matched both as written and as it appears inside a generated JavaScript string literal,
+ * where each backslash is doubled (Windows paths). Every separator after `<ROOT>` is then written as `/`.
+ */
+export function normalizeGenerated(text, root = PROJECT_ROOT) {
+  const checkout = root.replace(/[\\/]+$/u, '');
+  const escapedCheckout = checkout.replaceAll('\\', '\\\\');
   return text
-    .replaceAll(PROJECT_ROOT.replace(/[\\/]$/u, ''), '<ROOT>')
+    .replaceAll(escapedCheckout, '<ROOT>')
+    .replaceAll(checkout, '<ROOT>')
+    .replace(/<ROOT>[^"'`\s]*/gu, (path) => path.replace(/\\+|\//gu, '/'))
     .replace(/virtual:hagilight-starlight\/[0-9a-f-]{36}\//gu, 'virtual:hagilight-starlight/<instance>/');
 }
 
