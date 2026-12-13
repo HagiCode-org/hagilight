@@ -224,7 +224,7 @@
           "title": "Codex 在 HagiCode 里能用什么",
           "content": [
             "并行会话、Agents 管理、OpenSpec 提案、AI 提交、Code Server、Monospecs、Vault 和统一工具调用视图都适用于 Codex 会话。",
-            "交互式提问目前只支持 Claude、Pi 和 OMP，Agent 工作面板只支持 Claude Code，所以 Codex 会话里没有这两项。"
+            "Codex 会话支持交互式提问;Agent 工作面板只支持 Claude Code,所以 Codex 会话里没有它。"
           ]
         }
       ]
@@ -270,6 +270,13 @@
               "title": "模型路由、工具调用视图与用量",
               "content": [
                 "Codex 的工具调用以与其他 CLI 相同的结构化形式显示，实时和历史一致。可选的 TokenMonitor 状态栏会显示今日的 Token 与费用。"
+              ]
+            },
+            {
+              "id": "codex-vs-hagicode-section-6-interactive-questions",
+              "title": "交互式提问",
+              "content": [
+                "当 Codex 提出结构化问题时,HagiCode 会把它显示在对话里,会话等待你的回复,你的回答会让同一次运行继续。如果这次运行已经结束,回答会作为同一会话里的普通消息发送。"
               ]
             }
           ]

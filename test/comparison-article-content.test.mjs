@@ -24,6 +24,11 @@ const REWRITTEN_LOCALES = ['en-US', 'zh-CN'];
 const REWRITTEN_EXTRA_PAGES = new Set(['ru-RU/qoder-vs-hagicode']);
 const REWRITTEN_UPDATED_AT = '2026-10-16T00:00:00.000Z';
 const LEGACY_UPDATED_AT = '2026-10-15T00:00:00.000Z';
+// Articles written after the 2026-10-16 rewrite carry their own date.
+const NEWER_ARTICLE_UPDATED_AT = {
+  'antigravity-vs-hagicode': '2026-12-13T00:00:00.000Z',
+  'grok-build-vs-hagicode': '2026-12-13T00:00:00.000Z',
+};
 const MAX_DESCRIPTION_LENGTH = 155;
 const MIN_TABLE_ROWS = 8;
 const MIN_FAQ = 4;
@@ -43,8 +48,20 @@ const AGENT_WORK_ITEM_SUFFIX = 'section-2-item-14';
 const REWRITTEN_INTERACTIVE_QUESTION_ITEM_SUFFIX = 'section-6-interactive-questions';
 const REWRITTEN_AGENT_WORK_ITEM_SUFFIX = 'section-6-agent-work';
 
-// Slugs whose CLI can produce structured interactive questions (InteractiveUserInputPolicy.SupportsQuestions).
+// Slugs whose CLI can produce structured interactive questions (AgentCliInteraction.IsEnabled in hagicode-core).
 const INTERACTIVE_QUESTION_SLUGS = new Set([
+  'claude-vs-hagicode',
+  'pi-vs-hagicode',
+  'omp-vs-hagicode',
+  'codex-vs-hagicode',
+  'opencode-vs-hagicode',
+  'copilot-vs-hagicode',
+  'antigravity-vs-hagicode',
+  'grok-build-vs-hagicode',
+]);
+
+// The legacy template locales were not extended when more CLIs gained interactive questions, so they keep the original three.
+const LEGACY_INTERACTIVE_QUESTION_SLUGS = new Set([
   'claude-vs-hagicode',
   'pi-vs-hagicode',
   'omp-vs-hagicode',
@@ -70,6 +87,8 @@ const PROVIDER_SLUG_MAP = {
   OmpCli: 'omp',
   JunieCli: 'junie',
   DshCli: 'dsh',
+  AntigravityCli: 'antigravity',
+  GrokCli: 'grok-build',
 };
 
 // Core rejects these providers as no longer supported, so they intentionally have no article.
@@ -176,7 +195,7 @@ test('legacy locales: item 13 (interactive questions) appears only for Claude, P
   for (const { locale, slug, detail } of articles) {
     const items = getCapabilityItems(detail, locale, slug);
     const hasItem = hasItemSuffix(items, INTERACTIVE_QUESTION_ITEM_SUFFIX);
-    const expected = INTERACTIVE_QUESTION_SLUGS.has(slug);
+    const expected = LEGACY_INTERACTIVE_QUESTION_SLUGS.has(slug);
 
     if (expected) {
       assert.ok(hasItem, `${slug} [${locale}]: missing interactive-question item "${INTERACTIVE_QUESTION_ITEM_SUFFIX}"`);
@@ -237,7 +256,7 @@ test('every comparison article carries the updatedAt timestamp of its contract g
   const articles = await articlesPromise;
   for (const article of articles) {
     const { locale, slug, detail } = article;
-    const expected = isRewritten(article) ? REWRITTEN_UPDATED_AT : LEGACY_UPDATED_AT;
+    const expected = NEWER_ARTICLE_UPDATED_AT[slug] ?? (isRewritten(article) ? REWRITTEN_UPDATED_AT : LEGACY_UPDATED_AT);
     assert.equal(
       detail.updatedAt,
       expected,

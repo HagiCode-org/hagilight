@@ -226,7 +226,7 @@
           "title": "Hermes 在 HagiCode 里能用什么",
           "content": [
             "并行会话、Agents 管理、OpenSpec 提案、AI 提交、Code Server、Monospecs、Vault 和统一工具调用视图都适用于 Hermes 会话。",
-            "交互式提问只支持 Claude、Pi 和 OMP,Agent 工作面板只支持 Claude,所以这两项在 Hermes 下不可用。"
+            "交互式提问只支持 Claude、Codex、OpenCode、Copilot、Pi、OMP、Antigravity 和 Grok Build,Agent 工作面板只支持 Claude,所以这两项在 Hermes 下不可用。"
           ]
         }
       ]

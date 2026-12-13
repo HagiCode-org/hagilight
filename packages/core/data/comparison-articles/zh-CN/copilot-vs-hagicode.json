@@ -224,8 +224,8 @@
           "tone": "info",
           "title": "GitHub Copilot 在 HagiCode 里能用什么",
           "content": [
-            "与 Copilot 搭配时可用:并行会话、OpenSpec 提案、AI 提交、Code Server、Vault、Monospecs,以及统一的工具调用视图。",
-            "不适用于 Copilot:交互式提问(仅 Claude、Pi、OMP)和 Agent 工作面板(仅 Claude)。",
+            "与 Copilot 搭配时可用:并行会话、OpenSpec 提案、AI 提交、Code Server、Vault、Monospecs、交互式提问,以及统一的工具调用视图。",
+            "不适用于 Copilot:Agent 工作面板(仅 Claude)。",
             "HagiCode 只会向 CLI 传递经过验证的那部分 Copilot 启动参数;如果你的组织已禁用 Copilot,HagiCode 也无法使用它。"
           ]
         }
@@ -272,6 +272,13 @@
               "title": "统一工具调用视图与可选 TokenMonitor",
               "content": [
                 "Copilot 与其他 Agent 的工具调用用同一种布局显示,可选的 TokenMonitor 能在状态栏显示用量。HagiCode 不会改变 Copilot 的计费方式。"
+              ]
+            },
+            {
+              "id": "copilot-vs-hagicode-section-6-interactive-questions",
+              "title": "交互式提问",
+              "content": [
+                "当 Copilot 通过 `ask_user` 工具提问时,HagiCode 会把问题显示在对话里,你的回答会回到同一次运行。HagiCode 不会传递 `--no-ask-user` 参数,所以提问不会被关掉。"
               ]
             }
           ]

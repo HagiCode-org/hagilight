@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "grok-build-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "seo": {
+    "title": "Grok Build 对比 HagiCode:功能与差异",
+    "description": "Grok Build 是用 `grok` 命令启动的终端编程 Agent;HagiCode 是运行它的工作台。对比功能、访问方式与适用场景。"
+  },
+  "summary": "Grok Build 是 `grok` 命令背后的终端编程 Agent;HagiCode 是可以把它当执行器运行的工作台。本文对比功能、访问方式和费用,以及什么时候只用 CLI 就够。",
+  "sections": [
+    {
+      "id": "grok-build-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Grok Build 是用 `grok` 命令启动的终端编程 Agent,提供交互式终端界面、面向脚本的无界面模式,以及供其他客户端接入的 ACP 模式。HagiCode 是桌面与 Web 端的工作台,把 `grok` 作为其中一种 Agent CLI 来运行,并在外围提供并行会话、提案和提交。它不会取代 Grok Build,也不出售 Grok 的使用额度。",
+            "如果你想要终端里一个可以自己配置插件、技能和子 Agent 的 Agent,单用 Grok Build 就够了。当你要同时推进多个任务,或想在同一登录之上让每次改动都有书面计划和记录时,再加上 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-2",
+      "title": "Grok Build 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Grok Build",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "用 `grok` 启动的终端编程 Agent;可交互使用、无界面运行或通过 ACP 接入",
+                "桌面/Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "终端界面;支持 macOS 和 Linux(glibc 2.28 及以上,不支持 Alpine),Windows 通过 PowerShell 或 WSL",
+                "桌面版支持 Windows、macOS、Linux;另有 Docker Compose 容器版和 Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与授权",
+                "用账号登录或使用 `XAI_API_KEY`;文档未写明套餐价格和授权协议",
+                "桌面版与容器版免费;Store 版基础免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-4",
+              "cells": [
+                "模型与服务商",
+                "Grok 系列模型,可配置兼容 OpenAI 或 Anthropic 接口的自定义端点",
+                "不托管模型,沿用 `grok` 已登录的账号,费用仍归服务商"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-5",
+              "cells": [
+                "并行工作",
+                "在同一个 `grok` 环境内提供子 Agent、后台任务和 worktree",
+                "多个会话跨仓库同时运行,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-6",
+              "cells": [
+                "规范与规划流程",
+                "计划模式在你批准前只允许编辑 Markdown;没有提案生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个提案,TurboEngine 提升到 32 个"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Git 与提交",
+                "在会话里运行 shell 和 Git 命令;没有专门的提交流程",
+                "AI 生成提交信息、Git 管理、GitHub 集成、内置 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-8",
+              "cells": [
+                "上手成本",
+                "一条安装脚本,然后浏览器登录或 `grok login --device-auth`",
+                "安装 HagiCode Desktop,且机器上已有能登录的 `grok`"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-9",
+              "cells": [
+                "最适合",
+                "想要可脚本化、带插件、技能和钩子的终端 Agent 的开发者",
+                "同时处理多个任务或仓库、想要图形界面和规范流程的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-3",
+      "title": "Grok Build 的强项",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-1",
+              "title": "能读取你的 Claude Code 配置",
+              "content": [
+                "官方文档称 Grok Build 可以直接沿用 Claude Code 的配置:读取 `CLAUDE.md`、`.claude/rules/`、插件、技能、MCP 服务器、Agent 和钩子,同时也读 `AGENTS.md`。从 Claude Code 迁移过来,基本只需要重新登录。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-2",
+              "title": "技能、插件与钩子",
+              "content": [
+                "技能是 `SKILL.md` 目录,会成为斜杠命令;插件可以打包技能、Agent、钩子、MCP 服务器和 LSP 服务器,并带有市场页。钩子在工具和会话事件上运行,项目级钩子需要先显式信任。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-3",
+              "title": "沙箱与权限模式",
+              "content": [
+                "沙箱档位从 `off`、`workspace`、`read-only` 到 `strict`,权限模式包括询问、自动和始终批准。规则按拒绝、询问、允许的顺序判定,管理员还可以锁定始终批准模式。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-4",
+              "title": "无界面运行与 ACP",
+              "content": [
+                "`grok -p` 不开界面直接执行提示词,可输出纯文本、JSON 或流式 JSON,适合脚本。`grok agent stdio` 把它作为 ACP Agent 运行,让其他程序驱动同一个 Agent。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-4",
+      "title": "什么时候选 Grok Build,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你想要一个能直接沿用现有 Claude Code 规则、技能和 MCP 服务器的终端 Agent。",
+            "你习惯用文件配置插件、钩子和沙箱档位,并随仓库一起保存。",
+            "你用 `grok -p` 跑脚本化的无界面任务,并解析 JSON 输出。",
+            "你一次只做一件事,不想多装一个应用。",
+            "所在组织已经统一管理 Grok Build 的登录和数据保留策略。"
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你要跨多个仓库同时跑多个 Grok 任务,并想并排看这些会话。",
+            "你希望在 Agent 改代码之前先有一份 OpenSpec 提案、校验和归档。",
+            "你更愿意在图形界面里查看工具调用和差异,并配合 AI 提交与 Code Server。",
+            "你想用 Vault 笔记和 Monospecs 在 Grok 会话与仓库之间传递上下文。",
+            "你同时使用多种 Agent CLI(Grok Build、Claude Code、Codex 等),想要一个统一工作区。"
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "无界面的 CI 和脚本化一次性运行:直接调用 `grok -p`。",
+            "你只想要终端,不需要外面再套一层图形界面。",
+            "不想引入提案和规范流程的团队;免费版同时最多 3 个提案。",
+            "需要先装好并登录 `grok`,因为 HagiCode 不负责安装或更新它。",
+            "登录的账号必须有权使用 Grok Build;在 HagiCode 里依赖它之前,先在 `grok` 里发一条提示词确认。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-5",
+      "title": "把 Grok Build 和 HagiCode 一起用",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "HagiCode 会以 ACP 模式(`grok agent stdio`)启动你已安装的 `grok`,并在自己的界面里展示会话。你的安装、登录和计费都保持原样。",
+            "没有绑定:你的仓库仍是普通 Git 仓库,随时可以在终端里直接运行 `grok`。"
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 安装 Grok Build(macOS 或 Linux 执行 `curl -fsSL https://x.ai/cli/unified/install.sh | bash`,Windows PowerShell 执行 `irm https://x.ai/cli/unified/install.ps1 | iex`)并登录。",
+            "2. 安装 HagiCode Desktop(免费),支持 Windows、macOS、Linux。",
+            "3. 在 HagiCode 中为会话选择 Grok Build 作为 Agent CLI。",
+            "4. 打开一个仓库,开始会话或创建 OpenSpec 提案。",
+            "5. Grok 的登录与计费照旧;HagiCode 只在外围增加流程。",
+            "6. 想回到纯 Grok Build,在同一仓库打开终端运行 `grok` 即可。"
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "Grok Build 在 HagiCode 里能用什么",
+          "content": [
+            "与 Grok Build 搭配时可用:并行会话、OpenSpec 提案、AI 提交、Code Server、Vault、Monospecs、统一的工具调用视图、图片附件、会话恢复、对运行中的回合进行引导,以及交互式提问。",
+            "不适用于 Grok Build:Agent 工作面板(仅 Claude)。",
+            "HagiCode 只负责检测 `grok`、读取版本并调用它。插件市场等只存在于终端界面的功能仍留在终端里。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-6",
+      "title": "HagiCode 在 Agent 之上增加了什么",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-1",
+              "title": "并行会话与 Agents 管理",
+              "content": [
+                "Grok Build 的子 Agent 都在同一个环境内。HagiCode 可以跨仓库同时运行多个 Grok 会话,并在一个 Agents 视图里逐个显示状态。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec 提案",
+              "content": [
+                "计划模式在会话内部有帮助,OpenSpec 提案则在它之上:写好、校验、应用、归档,让改动的原因比聊天记录活得更久。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-3",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "HagiCode 会根据 Grok 的改动生成提交信息,内置的 Code Server 让你不离开工作台就能检查这些改动。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-4",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个 Grok 会话可以跨多个仓库;Vault 保存比任何单次会话都长久的笔记和参考项目。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-5",
+              "title": "统一工具调用视图与可选 TokenMonitor",
+              "content": [
+                "Grok 的工具调用与其他 Agent 使用同样的版式,可选的 TokenMonitor 能在状态栏显示用量。访问与费用仍归你的 Grok 账号。"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-interactive-questions",
+              "title": "交互式提问",
+              "content": [
+                "当 Grok 提出结构化问题时,HagiCode 会把它显示在对话里,会话等待你的回复,你的回答会让同一次运行继续。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Grok Build 是一个可配置的终端 Agent,能读取 Claude Code 的配置,也能无界面运行或通过 ACP 接入;一个终端、一个任务就够用的话,单用它即可。",
+            "HagiCode 是在 `grok` 之上的工作台层,增加的是会话、提案和提交,而不是模型。",
+            "加入 HagiCode 之前,先确认你的账号能在终端里运行 Grok Build。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Grok Build 免费吗?",
+      "answer": "Grok Build 文档没有写明套餐、价格和授权协议,请在 grok.com 查看你的账号。你可以用账号登录,也可以使用 `XAI_API_KEY`,模型访问都由服务商计费,与 HagiCode 无关。"
+    },
+    {
+      "question": "Grok Build 怎么安装?",
+      "answer": "macOS 或 Linux 执行 `curl -fsSL https://x.ai/cli/unified/install.sh | bash`,Windows PowerShell 执行 `irm https://x.ai/cli/unified/install.ps1 | iex`,然后运行 `grok` 并登录。`grok update` 用来更新。"
+    },
+    {
+      "question": "Grok Build 能和 HagiCode 一起用吗?",
+      "answer": "可以。先安装 Grok Build 并登录,然后在 HagiCode 里选择 Grok Build 作为 Agent CLI,HagiCode 会启动 `grok agent stdio`。HagiCode 不会安装或更新它。"
+    },
+    {
+      "question": "Grok Build 能沿用 Claude Code 的设置吗?",
+      "answer": "Grok Build 文档称它可以直接读取 Claude Code 的 `CLAUDE.md`、`.claude/rules/`、插件、技能、MCP 服务器、Agent 和钩子。在 HagiCode 里,Grok Build 和 Claude Code 仍是两个独立的 Agent CLI。"
+    },
+    {
+      "question": "Grok Build 和 HagiCode 该选哪个?",
+      "answer": "终端或脚本化的 Agent 单用 Grok Build 即可。需要并行会话、OpenSpec 提案和同一 CLI 之上的图形界面时,再加上 HagiCode。"
+    }
+  ]
+}

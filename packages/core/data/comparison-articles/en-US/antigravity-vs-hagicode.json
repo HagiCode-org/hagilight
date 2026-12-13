@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "antigravity-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "seo": {
+    "title": "Antigravity vs HagiCode: Features and Comparison",
+    "description": "Antigravity CLI is Google's terminal coding agent, run with `agy`; HagiCode is a workbench that runs it. Compare features, plans and when each fits."
+  },
+  "summary": "Antigravity CLI is Google's terminal coding agent behind the `agy` command; HagiCode is a workbench that can run it as an executor. This page compares features, plans and cost, and when the CLI alone is enough.",
+  "sections": [
+    {
+      "id": "antigravity-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Antigravity CLI is a keyboard-first terminal coding agent from Google, started with the `agy` command. It signs in with a Google account, bills through your Antigravity plan or a Gemini API key, and offers background subagents, skills, MCP, hooks, a plan mode, a headless mode and an ACP server. HagiCode is a desktop and web workbench that launches `agy` as one of its Agent CLIs and adds parallel sessions, proposals and commits around it. It does not replace Antigravity and it does not sell Antigravity access.",
+            "If you want a single agent in your terminal on Google's models, stay with `agy` alone. Add HagiCode when several tasks run at once, or when you want a written plan and a record for each change on top of the same sign-in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-2",
+      "title": "Antigravity vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Antigravity",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Google's terminal coding agent started with `agy`; interactive, headless (`-p`) or over ACP",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Terminal UI; installer for macOS, Linux and Windows (PowerShell or CMD)",
+                "Desktop app for Windows, macOS, Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Included in Antigravity plans (Free, Google AI Plus, Pro, Ultra) with weekly and five-hour limits; prices and licence are not stated in the docs",
+                "Desktop and Container free; Store edition free with optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Model and provider access",
+                "Gemini models and, depending on plan, Claude models; a personal Gemini API key can pay for usage",
+                "Hosts no models; uses whatever `agy` is signed in with, so cost stays with Google"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Parallel work",
+                "Background subagents managed with `/agents`, described as running in isolated Git worktrees",
+                "Several concurrent sessions across repos, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Spec and planning workflow",
+                "Plan mode (`/plan`, `--mode plan`) and `/goal`; no proposal lifecycle",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Git and commit handling",
+                "Runs shell and Git commands in the session; no dedicated commit workflow",
+                "AI-composed commits, Git management, GitHub integration, embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Setup effort",
+                "One install command, then a Google sign-in in the browser",
+                "Install HagiCode Desktop, with a working, signed-in `agy` already on the machine"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Best for",
+                "Developers who want a terminal agent on Google's models with skills, MCP and sandboxing",
+                "Developers running several tasks or repos who want a GUI and a spec discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-3",
+      "title": "What Antigravity does well",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-1",
+              "title": "Google sign-in and flexible billing",
+              "content": [
+                "A personal Google account signs in through the browser and keeps credentials in the OS keyring. Business setups can use a Google Cloud project, and a Gemini API key or Application Default Credentials is an alternative when you would rather pay per use."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-2",
+              "title": "Background subagents and skills",
+              "content": [
+                "Subagents run in the background and are managed with `/agents`, with approvals handled from the keyboard. Agent Skills are `SKILL.md` folders loaded with `/skills`, and `agy mcp` adds, lists and toggles MCP servers."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-3",
+              "title": "Execution modes and sandbox",
+              "content": [
+                "Shift+Tab cycles `default`, `accept-edits`, `auto` and `plan`. A terminal sandbox (`--sandbox`) contains commands at the OS level, and `auto` mode needs it; `auto` is not offered to business or enterprise accounts."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-4",
+              "title": "Headless runs and editor access",
+              "content": [
+                "`agy -p` prints text, JSON or streaming JSON for scripts, and `agy acp` starts an ACP server that JetBrains and Android Studio can use, so the same agent works in terminal and editor."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-4",
+      "title": "When to choose Antigravity, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want one terminal agent on Google's models and already have an Antigravity plan or a Gemini API key.",
+            "You like keyboard-driven background subagents and a sandboxed terminal.",
+            "You run scripted, headless jobs with `agy -p` and parse JSON output.",
+            "You use JetBrains or Android Studio and want the same agent over ACP.",
+            "You are happy with a single terminal session and have no need for another application."
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You run several Antigravity tasks across repositories and want to watch the sessions side by side.",
+            "You want each Antigravity change to start from an OpenSpec proposal that is validated and archived afterwards.",
+            "You would rather review Antigravity's tool calls and diffs in a GUI, with commit messages composed for you and Code Server beside it.",
+            "You want Vault notes and Monospecs to carry context between Antigravity sessions and repositories.",
+            "You mix Agent CLIs (Antigravity, Claude Code, Codex and others) and want one workspace."
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "Headless CI and scripted one-shot runs: call `agy -p` directly.",
+            "You only want a terminal, or a quick question in an IDE that already speaks ACP.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "It needs `agy` installed and signed in first, because HagiCode does not install or sign in for you.",
+            "Interactive questions are only partly supported for Antigravity: a structured question is answered, but a question that arrives as plain text is not handed to the question dialog."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-5",
+      "title": "Using Antigravity together with HagiCode",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "HagiCode starts the `agy` executable you already installed, in its ACP mode (`agy acp --stdio`), and shows the session in its own interface. Your install, Google sign-in and plan limits stay as they were.",
+            "Nothing is locked in: your repositories stay ordinary Git repositories and you can run `agy` in a terminal at any time."
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Antigravity CLI (`curl -fsSL https://antigravity.google/cli/install.sh | bash` on macOS or Linux, `irm https://antigravity.google/cli/install.ps1 | iex` in Windows PowerShell), then run `agy` and sign in.",
+            "2. Install HagiCode Desktop (free) for Windows, macOS or Linux.",
+            "3. In HagiCode, choose Antigravity as the Agent CLI for a session.",
+            "4. Open a repository and start a session or an OpenSpec proposal.",
+            "5. Expect your Google sign-in and plan limits as before; HagiCode adds workflow around them.",
+            "6. To go back to plain Antigravity, open a terminal in the same repository and run `agy`."
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "What works for Antigravity inside HagiCode",
+          "content": [
+            "Works: parallel sessions, OpenSpec proposals, AI commits, Code Server, Vault, Monospecs, the unified tool-call view, image attachments, resume, steering a running turn and built-in skills.",
+            "Partly: interactive questions, which work for structured questions only. Does not apply: the agent work panel (Claude only).",
+            "HagiCode relies on the `agy acp` interface; terminal-only features such as `/swarm` or `/schedule` stay in the terminal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-6",
+      "title": "What HagiCode adds on top of any agent",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-1",
+              "title": "Parallel sessions and Agents management",
+              "content": [
+                "Antigravity keeps its subagents inside one setup. HagiCode can run several Antigravity sessions across repositories and list them in one Agents view, each with its own status."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec proposals",
+              "content": [
+                "Plan mode helps within a session. An OpenSpec proposal sits above it: written, validated, applied and archived, so the reason for a change outlives the chat."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-3",
+              "title": "AI commits and Code Server",
+              "content": [
+                "HagiCode composes the commit message from what Antigravity changed, and the embedded Code Server lets you check the edits without leaving the workbench."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-4",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets an Antigravity session span several repositories; Vault holds notes and reference projects that outlast any one session."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-5",
+              "title": "One tool-call view and optional TokenMonitor",
+              "content": [
+                "Antigravity's tool calls show in the same layout as other agents' calls, and an optional TokenMonitor can show usage in the status bar. Plan limits and cost remain Google's."
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-interactive-questions",
+              "title": "Interactive questions",
+              "content": [
+                "When Antigravity asks a structured question, HagiCode shows it in the conversation and your answer continues the run. A question that only arrives as plain message text is not turned into a dialog."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Antigravity CLI is Google's keyboard-first terminal agent with subagents, skills, a sandbox and ACP; if one terminal and one task fits you, it is enough on its own.",
+            "HagiCode is a workbench layer that runs `agy` underneath, adding sessions, proposals and commits rather than models.",
+            "Check your plan's weekly and five-hour limits first, since HagiCode does not add to them."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Antigravity free?",
+      "answer": "Antigravity has a Free plan, and the CLI is available on every plan, but Free and Plus get a weekly quota while Pro and Ultra add five-hour limits. The docs do not state prices or a licence for the CLI, so check Google's plan pages."
+    },
+    {
+      "question": "How do I install Antigravity CLI?",
+      "answer": "Run `curl -fsSL https://antigravity.google/cli/install.sh | bash` on macOS or Linux, or `irm https://antigravity.google/cli/install.ps1 | iex` in Windows PowerShell. Check it with `agy --version` and update with `agy update`."
+    },
+    {
+      "question": "Can I use Antigravity with HagiCode?",
+      "answer": "Yes. Install `agy` and sign in, then choose Antigravity as the Agent CLI in HagiCode, which launches `agy acp --stdio`. Plan limits and billing stay with Google."
+    },
+    {
+      "question": "Can Antigravity run without a Google account?",
+      "answer": "Yes, partly: set `modelProvider` to `gemini` in `~/.gemini/antigravity-cli/settings.json` and export `GEMINI_API_KEY`. The docs say this is not available for Workspace, enterprise or managed accounts."
+    },
+    {
+      "question": "Antigravity vs HagiCode: which should I pick?",
+      "answer": "Use Antigravity alone for a terminal or scripted agent on Google's models. Add HagiCode for parallel sessions, OpenSpec proposals and a GUI over the same CLI."
+    }
+  ]
+}

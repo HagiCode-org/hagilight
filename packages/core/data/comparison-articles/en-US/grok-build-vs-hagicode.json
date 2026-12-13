@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "grok-build-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "seo": {
+    "title": "Grok Build vs HagiCode: Features and Comparison",
+    "description": "Grok Build is a terminal coding agent run with the `grok` command; HagiCode is a workbench that runs it. Compare features, access and when each fits."
+  },
+  "summary": "Grok Build is the terminal coding agent behind the `grok` command; HagiCode is a workbench that can run it as an executor. This page compares features, access and cost, and when the CLI alone is enough.",
+  "sections": [
+    {
+      "id": "grok-build-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Grok Build is a terminal coding agent you start with the `grok` command. It has an interactive terminal UI, a headless mode for scripts and an ACP mode for other clients. HagiCode is a desktop and web workbench that launches `grok` as one of its Agent CLIs and adds parallel sessions, proposals and commits around it. It does not replace Grok Build and it does not sell Grok access.",
+            "If you want one fast agent in a terminal, with plugins, skills and subagents configured there, stay with Grok Build alone. Add HagiCode when several tasks run at once, or when you want a written plan and a record for each change on top of the same sign-in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-2",
+      "title": "Grok Build vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Grok Build",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "A terminal coding agent started with `grok`; usable interactively, headless or over ACP",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Terminal UI; macOS and Linux (glibc 2.28 or later, no Alpine), Windows through PowerShell or WSL",
+                "Desktop app for Windows, macOS, Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Sign in with an account or use an `XAI_API_KEY`; plan prices and licence are not stated in the docs",
+                "Desktop and Container free; Store edition free with optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Model and provider access",
+                "Grok models, with custom OpenAI-compatible or Anthropic endpoints configurable",
+                "Hosts no models; uses whatever `grok` is signed in with, so cost stays with the provider"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Parallel work",
+                "Subagents, background tasks and worktrees inside one `grok` setup",
+                "Several concurrent sessions across repos, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Spec and planning workflow",
+                "Plan mode that limits edits to Markdown until you approve; no proposal lifecycle",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Git and commit handling",
+                "Runs shell and Git commands in the session; no dedicated commit workflow",
+                "AI-composed commits, Git management, GitHub integration, embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Setup effort",
+                "One install script, then a browser sign-in or `grok login --device-auth`",
+                "Install HagiCode Desktop, with a working, signed-in `grok` already on the machine"
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Best for",
+                "Developers who want a scriptable terminal agent with plugins, skills and hooks",
+                "Developers running several tasks or repos who want a GUI and a spec discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-3",
+      "title": "What Grok Build does well",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-1",
+              "title": "Reads your Claude Code setup",
+              "content": [
+                "The docs say Grok Build works with Claude Code configuration without changes: it picks up `CLAUDE.md`, `.claude/rules/`, plugins, skills, MCP servers, agents and hooks, along with `AGENTS.md`. Moving over from Claude Code is mostly a sign-in."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-2",
+              "title": "Skills, plugins and hooks",
+              "content": [
+                "Skills are `SKILL.md` folders that show up as slash commands, and plugins can bundle skills, agents, hooks, MCP servers and LSP servers, with a marketplace tab. Hooks run on tool and session events, and project hooks need an explicit trust step."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-3",
+              "title": "Sandbox and permission modes",
+              "content": [
+                "Sandbox profiles range from `off` through `workspace` and `read-only` to `strict`, and permission modes include ask, auto and always-approve. Rules are checked deny first, then ask, then allow, and always-approve can be locked by an administrator."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-3-item-4",
+              "title": "Headless runs and ACP",
+              "content": [
+                "`grok -p` runs a prompt without the UI and can print plain, JSON or streaming JSON, which suits scripts. `grok agent stdio` runs it as an ACP agent, so another program can drive the same agent."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-4",
+      "title": "When to choose Grok Build, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want a terminal agent that reuses your existing Claude Code rules, skills and MCP servers.",
+            "You like to configure plugins, hooks and sandbox profiles in files and keep them with the repository.",
+            "You run scripted, headless jobs with `grok -p` and parse JSON output.",
+            "Your work is one task at a time and a terminal is all the interface you need.",
+            "Your organisation already manages Grok Build sign-in and data retention centrally."
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You run several Grok tasks across repositories and want to watch the sessions side by side.",
+            "You want each Grok change to start from an OpenSpec proposal that is validated and archived afterwards.",
+            "You would rather review Grok's tool calls and diffs in a GUI, with commit messages composed for you and Code Server beside it.",
+            "You want Vault notes and Monospecs to carry context between Grok sessions and repositories.",
+            "You mix Agent CLIs (Grok Build, Claude Code, Codex and others) and want one workspace."
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "Headless CI and scripted one-shot runs: call `grok -p` directly.",
+            "You only want a terminal and have no need for a GUI around it.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "It needs `grok` installed and signed in first, because HagiCode does not install or update it.",
+            "The sign-in has to be allowed to use Grok Build; check that with a prompt in `grok` before you rely on it in HagiCode."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-5",
+      "title": "Using Grok Build together with HagiCode",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "HagiCode starts the `grok` executable you already installed, in its ACP mode (`grok agent stdio`), and shows the session in its own interface. Your install, sign-in and billing stay as they were.",
+            "Nothing is locked in: your repositories stay ordinary Git repositories and you can run `grok` in a terminal at any time."
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Grok Build (`curl -fsSL https://x.ai/cli/unified/install.sh | bash` on macOS or Linux, `irm https://x.ai/cli/unified/install.ps1 | iex` in Windows PowerShell) and sign in.",
+            "2. Install HagiCode Desktop (free) for Windows, macOS or Linux.",
+            "3. In HagiCode, choose Grok Build as the Agent CLI for a session.",
+            "4. Open a repository and start a session or an OpenSpec proposal.",
+            "5. Expect your Grok sign-in and billing as before; HagiCode adds workflow around them.",
+            "6. To go back to plain Grok Build, open a terminal in the same repository and run `grok`."
+          ]
+        },
+        {
+          "id": "grok-build-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "What works for Grok Build inside HagiCode",
+          "content": [
+            "Works: parallel sessions, OpenSpec proposals, AI commits, Code Server, Vault, Monospecs, the unified tool-call view, image attachments, resume, steering a running turn and interactive questions.",
+            "Does not apply to Grok Build: the agent work panel (Claude only).",
+            "HagiCode only detects `grok`, reads its version and calls it. Terminal-only features such as the plugin marketplace stay in the terminal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-6",
+      "title": "What HagiCode adds on top of any agent",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-1",
+              "title": "Parallel sessions and Agents management",
+              "content": [
+                "Grok Build keeps its subagents inside one setup. HagiCode can run several Grok sessions across repositories and list them in one Agents view, each with its own status."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec proposals",
+              "content": [
+                "Plan mode helps within a session. An OpenSpec proposal sits above it: written, validated, applied and archived, so the reason for a change outlives the chat."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-3",
+              "title": "AI commits and Code Server",
+              "content": [
+                "HagiCode composes the commit message from what Grok changed, and the embedded Code Server lets you check the edits without leaving the workbench."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-4",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets a Grok session span several repositories; Vault holds notes and reference projects that outlast any one session."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-item-5",
+              "title": "One tool-call view and optional TokenMonitor",
+              "content": [
+                "Grok tool calls show in the same layout as other agents' calls, and an optional TokenMonitor can show usage in the status bar. Access and cost remain with your Grok account."
+              ]
+            },
+            {
+              "id": "grok-build-vs-hagicode-section-6-interactive-questions",
+              "title": "Interactive questions",
+              "content": [
+                "When Grok asks a structured question, HagiCode shows it in the conversation, the session waits for a reply, and your answer continues the same run."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grok-build-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "grok-build-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Grok Build is a configurable terminal agent that reads Claude Code setups and also runs headless or over ACP; if one terminal and one task fits you, it is enough on its own.",
+            "HagiCode is a workbench layer that runs `grok` underneath, adding sessions, proposals and commits rather than models.",
+            "Confirm your account can run Grok Build in a terminal before adding HagiCode."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Grok Build free?",
+      "answer": "The plans, prices and licence are not stated in the Grok Build docs, so check your account on grok.com. You sign in with an account or use an `XAI_API_KEY`, and either way model access is billed by the provider, not by HagiCode."
+    },
+    {
+      "question": "How do I install Grok Build?",
+      "answer": "Run `curl -fsSL https://x.ai/cli/unified/install.sh | bash` on macOS or Linux, or `irm https://x.ai/cli/unified/install.ps1 | iex` in Windows PowerShell, then start `grok` and sign in. `grok update` updates it."
+    },
+    {
+      "question": "Can I use Grok Build with HagiCode?",
+      "answer": "Yes. Install Grok Build and sign in, then choose Grok Build as the Agent CLI in HagiCode, which launches `grok agent stdio`. HagiCode does not install or update it."
+    },
+    {
+      "question": "Does Grok Build work with Claude Code settings?",
+      "answer": "The Grok Build docs say it reads `CLAUDE.md`, `.claude/rules/`, plugins, skills, MCP servers, agents and hooks from Claude Code without extra setup. HagiCode runs Grok Build and Claude Code as separate Agent CLIs."
+    },
+    {
+      "question": "Grok Build vs HagiCode: which should I pick?",
+      "answer": "Use Grok Build alone for a terminal or scripted agent. Add HagiCode for parallel sessions, OpenSpec proposals and a GUI over the same CLI."
+    }
+  ]
+}

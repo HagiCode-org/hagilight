@@ -234,8 +234,8 @@
           "tone": "info",
           "title": "What works with OpenCode inside HagiCode",
           "content": [
-            "Works: parallel sessions, proposals, AI commits, the tool-call view, version detection and runtime health status.",
-            "Does not apply: interactive questions are available only for Claude, Pi and OMP, and the agent work panel is Claude-only."
+            "Works: parallel sessions, proposals, AI commits, the tool-call view, interactive questions, version detection and runtime health status.",
+            "Does not apply: the agent work panel, which is Claude-only."
           ]
         }
       ]
@@ -281,6 +281,13 @@
               "title": "Tool-call view and TokenMonitor",
               "content": [
                 "OpenCode already supports many providers. OpenCode's tool calls use the same format as other agents, and an optional TokenMonitor status-bar item shows today's tokens and cost."
+              ]
+            },
+            {
+              "id": "opencode-vs-hagicode-section-6-interactive-questions",
+              "title": "Interactive questions",
+              "content": [
+                "When OpenCode asks through its built-in `question` tool, HagiCode shows the question and its options in the conversation, the run waits, and your choice goes back to the same run. A question can allow more than one option."
               ]
             }
           ]

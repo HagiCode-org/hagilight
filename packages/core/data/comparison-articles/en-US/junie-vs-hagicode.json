@@ -226,7 +226,7 @@
           "title": "What works for Junie inside HagiCode",
           "content": [
             "Parallel sessions, Agents management, OpenSpec proposals, AI commit, Code Server, Monospecs, Vault and the unified tool-call view apply to Junie sessions.",
-            "Interactive questions are limited to Claude, Pi and OMP, and the agent work panel is Claude only, so neither is available with Junie."
+            "Interactive questions are limited to Claude, Codex, OpenCode, Copilot, Pi, OMP, Antigravity and Grok Build, and the agent work panel is Claude only, so neither is available with Junie."
           ]
         }
       ]

@@ -224,7 +224,7 @@
           "title": "What works with Codex inside HagiCode",
           "content": [
             "Parallel sessions, Agents management, OpenSpec proposals, AI commits, Code Server, Monospecs, Vault and the unified tool-call view work with Codex sessions.",
-            "Interactive questions are available only for Claude, Pi and OMP, and the agent work panel only for Claude Code, so neither appears for Codex."
+            "Interactive questions work with Codex, while the agent work panel is only for Claude Code, so it does not appear for Codex."
           ]
         }
       ]
@@ -270,6 +270,13 @@
               "title": "Model routing, tool-call view and usage",
               "content": [
                 "Codex's tool calls are shown in the same typed shape as every other CLI, live and in history. An optional TokenMonitor readout in the status bar shows today's tokens and cost."
+              ]
+            },
+            {
+              "id": "codex-vs-hagicode-section-6-interactive-questions",
+              "title": "Interactive questions",
+              "content": [
+                "When Codex asks a structured question, HagiCode shows it in the conversation, the session waits for a reply, and your answer continues the same run. If the run already ended, the answer goes in as a normal message in the same session."
               ]
             }
           ]

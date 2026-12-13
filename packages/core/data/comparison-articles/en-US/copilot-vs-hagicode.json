@@ -224,8 +224,8 @@
           "tone": "info",
           "title": "What works for GitHub Copilot inside HagiCode",
           "content": [
-            "Works: parallel sessions, OpenSpec proposals, AI commits, Code Server, Vault, Monospecs and the unified tool-call view with Copilot.",
-            "Does not apply to Copilot: interactive questions (Claude, Pi and OMP only) and the agent work panel (Claude only).",
+            "Works: parallel sessions, OpenSpec proposals, AI commits, Code Server, Vault, Monospecs, interactive questions and the unified tool-call view with Copilot.",
+            "Does not apply to Copilot: the agent work panel (Claude only).",
             "HagiCode passes only a verified subset of Copilot startup flags to the CLI, and if your organisation has disabled Copilot, HagiCode cannot use it either."
           ]
         }
@@ -272,6 +272,13 @@
               "title": "One tool-call view and optional TokenMonitor",
               "content": [
                 "Tool calls from Copilot and other agents are shown in the same layout, and an optional TokenMonitor can show usage in the status bar. HagiCode does not change how Copilot is billed."
+              ]
+            },
+            {
+              "id": "copilot-vs-hagicode-section-6-interactive-questions",
+              "title": "Interactive questions",
+              "content": [
+                "When Copilot asks through its `ask_user` tool, HagiCode shows the question in the conversation and your answer goes back to the same run. HagiCode never passes the `--no-ask-user` flag, so the question is not switched off."
               ]
             }
           ]

@@ -63,12 +63,14 @@ test('structured article source exposes expected locale folders and baseline slu
   assert.equal(zhSlugs.includes('junie-vs-hagicode'), true);
   assert.equal(zhSlugs.includes('dsh-vs-hagicode'), true);
   assert.deepEqual(enSlugs, [
+    'antigravity-vs-hagicode',
     'claude-vs-hagicode',
     'codebuddy-vs-hagicode',
     'codex-vs-hagicode',
     'copilot-vs-hagicode',
     'deepagents-vs-hagicode',
     'dsh-vs-hagicode',
+    'grok-build-vs-hagicode',
     'hermes-vs-hagicode',
     'junie-vs-hagicode',
     'kimi-vs-hagicode',
@@ -103,7 +105,7 @@ test('structured article manifests keep canonical locale and detail paths', asyn
   assert.equal(zhManifest.locale, 'zh-CN');
   assert.equal(englishManifest.locale, 'en-US');
   assert.equal(zhManifest.articles.find((entry) => entry.slug === 'claude-vs-hagicode')?.path, '/articles/zh-CN/claude-vs-hagicode.json');
-  assert.equal(englishManifest.articles[0]?.path, '/articles/en-US/claude-vs-hagicode.json');
+  assert.equal(englishManifest.articles[0]?.path, '/articles/en-US/antigravity-vs-hagicode.json');
   assert.equal(chineseClaude.sections.some((section) => section.blocks.some((block) => block.type === 'capability-list')), true);
   assert.equal(englishClaude.sections.at(-1)?.blocks.at(-1)?.type, 'bullet-list');
 });
@@ -283,7 +285,7 @@ test('a packaged data file that is not a documented export stays private', async
   );
 });
 
-test('the data set holds 116 article files in 10 locales', async () => {
+test('the data set holds 120 article files in 10 locales', async () => {
   const locales = await listStructuredArticleLocales();
   let total = 0;
   for (const locale of locales) {
@@ -291,7 +293,7 @@ test('the data set holds 116 article files in 10 locales', async () => {
   }
 
   assert.equal(locales.length, 10);
-  assert.equal(total, 116);
+  assert.equal(total, 120);
 });
 
 test('a comparison-table block is validated with its headers and rows', async () => {

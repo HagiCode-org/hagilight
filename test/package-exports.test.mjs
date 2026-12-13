@@ -227,7 +227,7 @@ test('the comparison article raw JSON pattern export resolves every packaged art
     articles += readdirSync(join(root, 'packages', 'core', 'data', 'comparison-articles', locale.name))
       .filter((file) => file.endsWith('.json')).length;
   }
-  assert.equal(articles, 116);
+  assert.equal(articles, 120);
   assert.ok(core.files.includes('data/**/*.json'), 'core ships the comparison article data');
 });
 

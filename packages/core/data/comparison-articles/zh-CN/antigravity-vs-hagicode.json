@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "antigravity-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "seo": {
+    "title": "Antigravity 对比 HagiCode:功能与差异",
+    "description": "Antigravity CLI 是 Google 用 `agy` 命令启动的终端编程 Agent;HagiCode 是运行它的工作台。对比功能、套餐与适用场景。"
+  },
+  "summary": "Antigravity CLI 是 Google 推出、以 `agy` 命令启动的终端编程 Agent;HagiCode 是可以把它当执行器运行的工作台。本文对比功能、套餐和费用,以及什么时候只用 CLI 就够。",
+  "sections": [
+    {
+      "id": "antigravity-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Antigravity CLI 是 Google 推出的、以键盘操作为主的终端编程 Agent,用 `agy` 命令启动。它用 Google 账号登录,按你的 Antigravity 套餐或 Gemini API Key 计费,提供后台子 Agent、技能、MCP、钩子、计划模式、无界面模式和 ACP 服务。HagiCode 是桌面与 Web 端的工作台,把 `agy` 作为其中一种 Agent CLI 来运行,并在外围提供并行会话、提案和提交。它不会取代 Antigravity,也不出售 Antigravity 的使用额度。",
+            "如果你想要终端里一个跑在 Google 模型上的 Agent,单用 `agy` 就够了。当你要同时推进多个任务,或想在同一登录之上让每次改动都有书面计划和记录时,再加上 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-2",
+      "title": "Antigravity 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Antigravity",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "Google 用 `agy` 启动的终端编程 Agent;可交互使用、无界面(`-p`)运行或通过 ACP 接入",
+                "桌面/Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "终端界面;提供 macOS、Linux 和 Windows(PowerShell 或 CMD)的安装命令",
+                "桌面版支持 Windows、macOS、Linux;另有 Docker Compose 容器版和 Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与授权",
+                "包含在 Antigravity 套餐(Free、Google AI Plus、Pro、Ultra)内,有每周和每五小时额度;文档未写明价格和授权协议",
+                "桌面版与容器版免费;Store 版基础免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-4",
+              "cells": [
+                "模型与服务商",
+                "Gemini 模型,按套餐还提供 Claude 模型;也可以改用个人 Gemini API Key 付费",
+                "不托管模型,沿用 `agy` 已登录的账号,费用仍归 Google"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-5",
+              "cells": [
+                "并行工作",
+                "用 `/agents` 管理的后台子 Agent,文档称它们在隔离的 Git worktree 中运行",
+                "多个会话跨仓库同时运行,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-6",
+              "cells": [
+                "规范与规划流程",
+                "计划模式(`/plan`、`--mode plan`)和 `/goal`;没有提案生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个提案,TurboEngine 提升到 32 个"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Git 与提交",
+                "在会话里运行 shell 和 Git 命令;没有专门的提交流程",
+                "AI 生成提交信息、Git 管理、GitHub 集成、内置 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-8",
+              "cells": [
+                "上手成本",
+                "一条安装命令,然后在浏览器里用 Google 账号登录",
+                "安装 HagiCode Desktop,且机器上已有能登录的 `agy`"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-2-row-9",
+              "cells": [
+                "最适合",
+                "想要跑在 Google 模型上、带技能、MCP 和沙箱的终端 Agent 的开发者",
+                "同时处理多个任务或仓库、想要图形界面和规范流程的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-3",
+      "title": "Antigravity 的强项",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-1",
+              "title": "Google 账号登录与灵活计费",
+              "content": [
+                "个人 Google 账号在浏览器里登录,凭据保存在系统钥匙串。企业场景可以用 Google Cloud 项目;想按量付费时,也可以改用 Gemini API Key 或 Application Default Credentials。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-2",
+              "title": "后台子 Agent 与技能",
+              "content": [
+                "子 Agent 在后台运行,用 `/agents` 管理,审批可以直接用键盘处理。Agent Skills 是 `SKILL.md` 目录,用 `/skills` 加载;`agy mcp` 可以添加、列出和启停 MCP 服务器。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-3",
+              "title": "执行模式与沙箱",
+              "content": [
+                "Shift+Tab 在 `default`、`accept-edits`、`auto` 和 `plan` 之间切换。终端沙箱(`--sandbox`)在系统层面限制命令,`auto` 模式依赖它;`auto` 不向企业或商业账号开放。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-3-item-4",
+              "title": "无界面运行与编辑器接入",
+              "content": [
+                "`agy -p` 可输出文本、JSON 或流式 JSON,适合脚本;`agy acp` 启动 ACP 服务,JetBrains 和 Android Studio 可以接入,同一个 Agent 既能在终端也能在编辑器里用。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-4",
+      "title": "什么时候选 Antigravity,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你想要一个跑在 Google 模型上的终端 Agent,并且已经有 Antigravity 套餐或 Gemini API Key。",
+            "你喜欢用键盘操作后台子 Agent,以及带沙箱的终端。",
+            "你用 `agy -p` 跑脚本化的无界面任务,并解析 JSON 输出。",
+            "你使用 JetBrains 或 Android Studio,想通过 ACP 用同一个 Agent。",
+            "你一次只做一件事,不想多装一个应用。"
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你要跨多个仓库同时跑多个 Antigravity 任务,并想并排看这些会话。",
+            "你希望在 Agent 改代码之前先有一份 OpenSpec 提案、校验和归档。",
+            "你更愿意在图形界面里查看工具调用和差异,并配合 AI 提交与 Code Server。",
+            "你想用 Vault 笔记和 Monospecs 在 Antigravity 会话与仓库之间传递上下文。",
+            "你同时使用多种 Agent CLI(Antigravity、Claude Code、Codex 等),想要一个统一工作区。"
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "无界面的 CI 和脚本化一次性运行:直接调用 `agy -p`。",
+            "你只想要终端,或只想在已支持 ACP 的 IDE 里问个小问题。",
+            "不想引入提案和规范流程的团队;免费版同时最多 3 个提案。",
+            "需要先装好并登录 `agy`,因为 HagiCode 不会替你安装或登录。",
+            "交互式提问对 Antigravity 只是部分支持:结构化问题会得到回答,但只以普通文本出现的问题不会转成提问对话框。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-5",
+      "title": "把 Antigravity 和 HagiCode 一起用",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "HagiCode 会以 ACP 模式(`agy acp --stdio`)启动你已安装的 `agy`,并在自己的界面里展示会话。你的安装、Google 登录和套餐额度都保持原样。",
+            "没有绑定:你的仓库仍是普通 Git 仓库,随时可以在终端里直接运行 `agy`。"
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 安装 Antigravity CLI(macOS 或 Linux 执行 `curl -fsSL https://antigravity.google/cli/install.sh | bash`,Windows PowerShell 执行 `irm https://antigravity.google/cli/install.ps1 | iex`),然后运行 `agy` 并登录。",
+            "2. 安装 HagiCode Desktop(免费),支持 Windows、macOS、Linux。",
+            "3. 在 HagiCode 中为会话选择 Antigravity 作为 Agent CLI。",
+            "4. 打开一个仓库,开始会话或创建 OpenSpec 提案。",
+            "5. Google 登录与套餐额度照旧;HagiCode 只在外围增加流程。",
+            "6. 想回到纯 Antigravity,在同一仓库打开终端运行 `agy` 即可。"
+          ]
+        },
+        {
+          "id": "antigravity-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "Antigravity 在 HagiCode 里能用什么",
+          "content": [
+            "与 Antigravity 搭配时可用:并行会话、OpenSpec 提案、AI 提交、Code Server、Vault、Monospecs、统一的工具调用视图、图片附件、会话恢复、对运行中的回合进行引导,以及内置技能。",
+            "部分支持:交互式提问,仅限结构化问题。不适用:Agent 工作面板(仅 Claude)。",
+            "HagiCode 依赖 `agy acp` 接口;`/swarm`、`/schedule` 等只存在于终端界面的功能仍留在终端里。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-6",
+      "title": "HagiCode 在 Agent 之上增加了什么",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-1",
+              "title": "并行会话与 Agents 管理",
+              "content": [
+                "Antigravity 的子 Agent 都在同一个环境内。HagiCode 可以跨仓库同时运行多个 Antigravity 会话,并在一个 Agents 视图里逐个显示状态。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec 提案",
+              "content": [
+                "计划模式在会话内部有帮助,OpenSpec 提案则在它之上:写好、校验、应用、归档,让改动的原因比聊天记录活得更久。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-3",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "HagiCode 会根据 Antigravity 的改动生成提交信息,内置的 Code Server 让你不离开工作台就能检查这些改动。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-4",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个 Antigravity 会话可以跨多个仓库;Vault 保存比任何单次会话都长久的笔记和参考项目。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-item-5",
+              "title": "统一工具调用视图与可选 TokenMonitor",
+              "content": [
+                "Antigravity 的工具调用与其他 Agent 使用同样的版式,可选的 TokenMonitor 能在状态栏显示用量。套餐额度与费用仍归 Google。"
+              ]
+            },
+            {
+              "id": "antigravity-vs-hagicode-section-6-interactive-questions",
+              "title": "交互式提问",
+              "content": [
+                "当 Antigravity 提出结构化问题时,HagiCode 会把它显示在对话里,你的回答会让运行继续。只以普通消息文本出现的问题不会被转成对话框。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antigravity-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "antigravity-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Antigravity CLI 是 Google 以键盘操作为主的终端 Agent,带子 Agent、技能、沙箱和 ACP;一个终端、一个任务就够用的话,单用它即可。",
+            "HagiCode 是在 `agy` 之上的工作台层,增加的是会话、提案和提交,而不是模型。",
+            "先查看你套餐的每周和每五小时额度,因为 HagiCode 不会增加这些额度。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Antigravity 免费吗?",
+      "answer": "Antigravity 有 Free 套餐,所有套餐都能用 CLI,但 Free 和 Plus 只有每周额度,Pro 和 Ultra 另有每五小时额度。文档没有写明 CLI 的价格和授权协议,请以 Google 的套餐页面为准。"
+    },
+    {
+      "question": "Antigravity CLI 怎么安装?",
+      "answer": "macOS 或 Linux 执行 `curl -fsSL https://antigravity.google/cli/install.sh | bash`,Windows PowerShell 执行 `irm https://antigravity.google/cli/install.ps1 | iex`。用 `agy --version` 检查,用 `agy update` 更新。"
+    },
+    {
+      "question": "Antigravity 能和 HagiCode 一起用吗?",
+      "answer": "可以。先安装 `agy` 并登录,然后在 HagiCode 里选择 Antigravity 作为 Agent CLI,HagiCode 会启动 `agy acp --stdio`。套餐额度和计费仍归 Google。"
+    },
+    {
+      "question": "不用 Google 账号能运行 Antigravity 吗?",
+      "answer": "部分可以:在 `~/.gemini/antigravity-cli/settings.json` 里把 `modelProvider` 设为 `gemini`,并导出 `GEMINI_API_KEY`。文档说明这对 Workspace、企业或受管账号不可用。"
+    },
+    {
+      "question": "Antigravity 和 HagiCode 该选哪个?",
+      "answer": "终端或脚本化的、跑在 Google 模型上的 Agent 单用 Antigravity 即可。需要并行会话、OpenSpec 提案和同一 CLI 之上的图形界面时,再加上 HagiCode。"
+    }
+  ]
+}
