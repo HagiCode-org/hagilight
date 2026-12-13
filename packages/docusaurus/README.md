@@ -58,6 +58,7 @@ Every option is optional. Feature toggles take an object with `enabled`, which d
 | `sitemap` | `{ enabled: true }` | Writes a fallback `sitemap.xml` in production builds (see below). |
 | `robots` | `{ enabled: true }` | Writes `robots.txt` in the default-locale build (see below). |
 | `rss` | `{ enabled: true, includeDocs: true, includeBlog: true }` | Writes `rss.xml` for each locale that has feed items. `includeDocs` and `includeBlog` choose the sources. |
+| `notFound` | `{ enabled: true }` | Replaces the Docusaurus 404 page with a tiny redirect page (see "404 page"). |
 | `noIndex` | `false` | Stops this plugin from writing `sitemap.xml` and `robots.txt`. |
 
 ### Footer avatar
@@ -148,6 +149,21 @@ Google Consent Mode and cookieless pings stay off, and no `gtag` consent default
 - `seo.image` is an absolute HTTP(S) URL or a site-root path. When it is unset, `themeConfig.image` is the fallback sharing image.
 - `seo.organization.url` and `seo.organization.logo` must be absolute HTTP(S) URLs.
 - The Organization and WebSite JSON-LD is still emitted when a site replaces `SiteMetadata`.
+
+## 404 page
+
+By default the plugin replaces the Docusaurus 404 page with a page that has no navbar or footer: it counts down 5 seconds and forwards the visitor to the HagiCode index, `https://index.hagicode.com/`. A "Go now" link is in the static HTML and a "Stay here" button cancels the countdown. Copy is localized in ten languages and follows the Docusaurus locale. The page reports `not_found_viewed` when PostHog is on.
+
+```ts
+hagilightDocusaurus({
+  notFound: { redirect: { destination: 'https://example.com/hub/', seconds: 8 } },
+});
+```
+
+- `notFound: false` (or `{ enabled: false }`, or `{ redirect: false }`) keeps the Docusaurus 404 page.
+- `redirect.destination` is an absolute HTTP(S) URL or a path starting with `/`; `redirect.seconds` is a whole number from 1 to 60.
+- The page replaces `@theme/NotFound`, so a site that swizzles that component keeps its own.
+- Docusaurus still ships its application bundle with every page, so this page is lighter than the stock 404 (no layout) but not as small as the Astro and Starlight ones.
 
 ## Build line
 

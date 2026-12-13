@@ -10,6 +10,22 @@ npm install @hagicode/hagilight-starlight @astrojs/starlight astro
 
 Use Starlight `^0.42.4` and Astro `^7.3.5`. The matching `@hagicode/hagilight-core` version is installed as a dependency.
 
+## 404 page
+
+By default the plugin replaces Starlight's own `404` route with a tiny standalone page (no header, sidebar or footer): it counts down 5 seconds and forwards the visitor to the HagiCode index, `https://index.hagicode.com/`. A "Go now" link works without JavaScript, and a "Stay here" button cancels the countdown. Copy is localized in ten languages and follows the locale in the missing URL.
+
+```js
+hagilight({
+  notFoundPage: { redirect: { destination: 'https://example.com/hub/', seconds: 8 } },
+});
+```
+
+- `notFoundPage: { redirect: false }` keeps Starlight's full 404 page with the Hagilight hero and home button (`NotFoundHero`).
+- `notFoundPage: { enabled: false }` leaves the 404 entirely to Starlight and to your own components.
+- `redirect.destination` is an absolute HTTP(S) URL or a path starting with `/`; `redirect.seconds` is a whole number from 1 to 60.
+- The plugin sets Starlight's `disable404Route` and injects the page at `/404`. A site-owned `src/pages/404.*` keeps both its page and Starlight's route. A `404.md` in your docs content is no longer rendered by default, so set `redirect: false` to keep it.
+- The page loads no analytics and no consent popup, so the redirect page does not send `not_found_viewed`; the Starlight 404 with `redirect: false` still does.
+
 ## Use
 
 ```js

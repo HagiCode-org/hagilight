@@ -107,6 +107,22 @@ A failed conversion fails the build. The unconverted image is never declared in 
 
 The build warning reads `Hagilight SEO image <address> was kept as declared: its format was not checked for crawler compatibility.`, or, for a site-root convertible image, `... site-root images are not converted, so its format was not checked for crawler compatibility.`
 
+## 404 page
+
+`hagilight()` injects a default `/404` page, so a site gets a not-found page with no configuration. It is a tiny standalone page (no site layout): it counts down 5 seconds and forwards the visitor to the HagiCode index, `https://index.hagicode.com/`. It carries a "Go now" link that works without JavaScript and a "Stay here" button that cancels the countdown and shows a link to the site home. The copy is localized in ten languages: the server renders the Astro default locale, and a small script switches it to the locale named in the missing URL (`/zh-CN/missing`).
+
+```js
+hagilight({
+  notFound: { redirect: { destination: 'https://example.com/hub/', seconds: 8 } },
+});
+```
+
+- `notFound: false` (or `{ enabled: false }`) injects no page.
+- `notFound: { redirect: false }` keeps the page and drops the countdown, leaving a link to the site home.
+- `redirect.destination` is an absolute HTTP(S) URL or a path starting with `/`; `redirect.seconds` is a whole number from 1 to 60.
+- A site's own `src/pages/404.*` or `public/404.html` always wins, and a Starlight site gets its 404 from the Starlight plugin instead.
+- It is independent of `enabled`, which controls only sitemap and robots. The page is `noindex`, stays out of the sitemap and `llms.txt`, and reports `not_found_viewed` when PostHog is on.
+
 ## llms.txt
 
 `hagilight()` writes `/llms.txt` after the build, following the [llms.txt](https://llmstxt.org/) layout: the site name as the H1, the home page description as a blockquote summary, and one H2 section of links per top-level path segment. It is generated from the built HTML, so it works for plain Astro and Starlight sites alike and needs no content collection.
