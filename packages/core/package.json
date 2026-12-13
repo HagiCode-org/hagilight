@@ -47,6 +47,15 @@
       "default": "./dist/consent-mount.js"
     },
     "./RootTransit": "./RootTransit.astro",
+    "./NotFoundRedirect": "./NotFoundRedirect.astro",
+    "./not-found": {
+      "types": "./dist/not-found.d.ts",
+      "default": "./dist/not-found.js"
+    },
+    "./not-found-analytics": {
+      "types": "./dist/not-found-analytics.d.ts",
+      "default": "./dist/not-found-analytics.js"
+    },
     "./root-transit": {
       "types": "./dist/root-transit.d.ts",
       "default": "./dist/root-transit.js"

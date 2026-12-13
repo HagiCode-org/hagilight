@@ -34,6 +34,7 @@
     "styles.css",
     "promoto.css",
     "consent.css",
+    "not-found.css",
     "dist/**/*.js",
     "dist/**/*.d.ts"
   ],
