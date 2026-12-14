@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { resolveSiteLinks } from '@hagicode/hagilight-core/links';
 import { FOOTER_ICON_COLUMNS, FOOTER_ICON_ROWS, footerIconIndex, footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';
@@ -45,7 +46,7 @@ test('an id without an icon shows none, and the lookup is not fooled by object p
 });
 
 test('the sprite is an AVIF with alpha whose size matches the grid', async () => {
-  const meta = await sharp(spriteFile.pathname).metadata();
+  const meta = await sharp(fileURLToPath(spriteFile)).metadata();
   assert.equal(meta.format, 'heif');
   assert.equal(meta.compression, 'av1');
   assert.equal(meta.hasAlpha, true);
@@ -55,7 +56,7 @@ test('the sprite is an AVIF with alpha whose size matches the grid', async () =>
 });
 
 test('every drawn cell holds a glyph and the spare cells are empty', async () => {
-  const { data, info } = await sharp(spriteFile.pathname).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(fileURLToPath(spriteFile)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const cellInk = (index) => {
     const x0 = (index % recipe.columns) * recipe.cell;
     const y0 = Math.floor(index / recipe.columns) * recipe.cell;
