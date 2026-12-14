@@ -305,7 +305,7 @@ function verifySeoOutput(read, basePath = '/') {
     sitemap: `${base}/sitemap-index.xml` || '/sitemap-index.xml',
     image: imageUrl,
   });
-  assert.match(home.html, new RegExp(`<a href="${base}/sitemap-index\\.xml"[^>]*>Sitemap</a>`, 'u'));
+  assert.match(home.html, new RegExp(`<a href="${base}/sitemap-index\\.xml"[^>]*>(?:<span[^>]*></span>)?Sitemap</a>`, 'u'));
   assert.ok(home.head.includes('Hagilight example'));
   assert.ok(home.head.includes('Explore reusable Astro components'));
   assert.match(home.html, /<h1\b[^>]*>Hagilight example<\/h1>/u);
@@ -317,7 +317,7 @@ function verifySeoOutput(read, basePath = '/') {
     sitemap: `${base}/sitemap-index.xml` || '/sitemap-index.xml',
     image: imageUrl,
   });
-  assert.match(chineseHome.html, new RegExp(`<a href="${base}/sitemap-index\\.xml"[^>]*>站点地图</a>`, 'u'));
+  assert.match(chineseHome.html, new RegExp(`<a href="${base}/sitemap-index\\.xml"[^>]*>(?:<span[^>]*></span>)?站点地图</a>`, 'u'));
   assert.match(chineseHome.html, /<html lang="zh-CN"/u);
   assert.match(chineseHome.html, /<h1\b[^>]*>Hagilight 示例<\/h1>/u);
   assert.ok(chineseHome.head.includes('了解可复用的 Astro 组件'));
@@ -399,13 +399,13 @@ function verifyCoreFooterOutput(read) {
     const canonicals = headAttributeValues(head, 'link', 'href', '\\brel="canonical"');
     assert.equal(canonicals.length, 1, `${filename} has one core canonical`);
     assert.equal(canonicals[0], expectedCanonical);
-    assert.match(html, new RegExp(`<a href="/sitemap-index\\.xml"[^>]*>${sitemapLabel}</a>`, 'u'));
+    assert.match(html, new RegExp(`<a href="/sitemap-index\\.xml"[^>]*>(?:<span[^>]*></span>)?${sitemapLabel}</a>`, 'u'));
     assert.ok(head.includes('property="og:title"'), `${filename} has core sharing metadata`);
     assert.ok(head.includes('name="twitter:title"'), `${filename} has Twitter metadata`);
     assert.equal(headAttributeValues(head, 'link', 'href', 'application/rss\\+xml').length, 1);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/u)?.[0];
     assert.ok(footer, `${filename} has a core Footer`);
-    const rssLinks = [...footer.matchAll(/<a\b[^>]*href="([^"]*rss[^"]*)"[^>]*>([^<]*)<\/a>/giu)]
+    const rssLinks = [...footer.matchAll(/<a\b[^>]*href="([^"]*rss[^"]*)"[^>]*>(?:<span[^>]*><\/span>)?([^<]*)<\/a>/giu)]
       .map(([, href, label]) => [href, label]);
     assert.deepEqual(rssLinks, filename === 'en-US/index.html'
       ? [['https://hagilight.hagicode.com/rss.xml', 'RSS Feed']]
