@@ -41,6 +41,14 @@ const sections = [
         example: "import avatarAvif from '@hagicode/hagilight-core/assets/footer/avatar.avif';\nimport avatarWebp from '@hagicode/hagilight-core/assets/footer/avatar.webp';\nimport avatarManifest from '@hagicode/hagilight-core/assets/footer/manifest.json';\nimport { resolveFooterAvatarOptions } from '@hagicode/hagilight-core/footer-avatar';\nimport { mountRandomImages } from '@hagicode/hagilight-core/random-image';\n\n{/* avatar and randomAvatar default to true; false removes the element or the random pool. */}\n<Footer avatar={true} randomAvatar={false} />",
       },
       {
+        id: 'footer-icons',
+        title: 'Footer link icons',
+        kind: 'Live component',
+        summary: "Every footer link starts with an icon from one AVIF sprite (54 px cells with an alpha channel), drawn with Codex and laid over currentColor as a CSS mask, so the icons follow the link color, the color mode and forced colors. @hagicode/hagilight-core/footer-icons provides footerIconIndex, footerIconStyle and footerIconSpriteStyle; an id with no icon, such as a consumer's own link, shows none.",
+        evidence: "Scroll to the footer: each link has a small icon in the text color. Switch to dark mode and the icons change with the text.",
+        example: "import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';\nimport iconsManifest from '@hagicode/hagilight-core/assets/footer/icons.manifest.json';\nimport { footerIconIndex, footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';\n\nconst cell = footerIconIndex('github');\n{/* iconsManifest records the layout, the recipe and the encoder settings. */}\n\n<footer style={footerIconSpriteStyle(iconsAvif.src)}>\n  <a href=\"https://github.com/HagiCode-org\" data-icon={cell}>\n    {cell !== undefined && <span class=\"hagilight-icon\" style={footerIconStyle(cell)} aria-hidden=\"true\"></span>}GitHub\n  </a>\n</footer>",
+      },
+      {
         id: 'copyright',
         title: 'Copyright',
         kind: 'Live in footer · direct export',

@@ -152,7 +152,8 @@ test('tracked quick and community links carry GA attributes; other links do not'
   for (const link of [byId(resolved.quick, 'sitemap'), byId(resolved.quick, 'about'), byId(resolved.community, 'contactEmail')]) {
     assert.doesNotMatch(tagOf(link.href), /data-ga-/u, `${link.id} is untagged`);
   }
-  for (const link of [...resolved.relatedSites, ...resolved.filings]) {
+  // Product Docs covers the docs site entry, so it is not rendered and has no anchor to check.
+  for (const link of [...resolved.relatedSites.filter(({ id }) => id !== 'hagicode-docs'), ...resolved.filings]) {
     assert.doesNotMatch(tagOf(link.href), /data-ga-/u, `${link.id} is untagged`);
   }
 });

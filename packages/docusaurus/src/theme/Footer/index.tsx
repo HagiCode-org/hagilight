@@ -7,6 +7,7 @@ import { PLUGIN_NAME, type HagilightGlobalData } from '../../global-data.js';
 import { FooterView, type FooterAvatar } from './FooterView.js';
 import avatarAvif from '@hagicode/hagilight-core/assets/footer/avatar.avif';
 import avatarWebp from '@hagicode/hagilight-core/assets/footer/avatar.webp';
+import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';
 
 export default function Footer(): ReactElement {
   const { i18n, siteConfig } = useDocusaurusContext();
@@ -29,6 +30,7 @@ export default function Footer(): ReactElement {
       year={new Date().getFullYear()}
       buildInfo={buildInfo}
       avatar={avatar}
+      icons={iconsAvif}
       siteId={options.links.siteId}
       siteUrl={options.links.siteUrl ?? siteConfig.url}
       consentLabel={consent.consentLabel}

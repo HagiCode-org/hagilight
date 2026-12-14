@@ -123,6 +123,13 @@ const expectedExports = {
     'pickFooterBrandLinks',
     'resolveFooterBrand',
   ],
+  '@hagicode/hagilight-core/footer-icons': [
+    'FOOTER_ICON_COLUMNS',
+    'FOOTER_ICON_ROWS',
+    'footerIconIndex',
+    'footerIconSpriteStyle',
+    'footerIconStyle',
+  ],
   '@hagicode/hagilight-core/footer-avatar': [
     'FOOTER_AVATAR_DISPLAY_PX',
     'footerAvatarImageAttributes',

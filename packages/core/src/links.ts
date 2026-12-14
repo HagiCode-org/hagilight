@@ -2,9 +2,9 @@ import docsRelatedSites from './related-sites.json' with { type: 'json' };
 import { classifyLink, getLinkRel, withCampaignUtm } from './link-policy.js';
 import type { LinkRel } from './link-policy.js';
 import { groupFooterColumns } from './footer-columns.js';
-import type { FooterColumnId } from './footer-columns.js';
+import type { FooterColumnId, FooterGroupId } from './footer-columns.js';
 
-export type { FooterColumn, FooterColumnEntry, FooterColumnId } from './footer-columns.js';
+export type { FooterColumn, FooterColumnEntry, FooterColumnId, FooterGroup, FooterGroupId } from './footer-columns.js';
 
 export { classifyLink, getLinkRel, withCampaignUtm } from './link-policy.js';
 export type {
@@ -478,7 +478,7 @@ export function resolveSiteLinks(localeInput?: string | null, options: SiteLinks
   const taggedQuick = resolvedGroups.quick.map(tag);
   const taggedCommunity = resolvedGroups.community.map(tag);
   const taggedRelated = relatedSites.map(tag);
-  const { columns, feeds } = groupFooterColumns({
+  const { columns, groups: footerGroups, feeds } = groupFooterColumns({
     quick: taggedQuick,
     community: taggedCommunity,
     relatedSites: taggedRelated,
@@ -531,6 +531,20 @@ export function resolveSiteLinks(localeInput?: string | null, options: SiteLinks
           'pt-BR': 'Comunidade e suporte', 'ru-RU': 'Сообщество и поддержка',
         }, locale, 'Community & Support'),
       } satisfies Record<FooterColumnId, string>,
+      groups: {
+        games: resolveLocalized({
+          'zh-CN': '游戏模组', 'zh-Hant': '遊戲模組', 'en-US': 'Game Mods',
+          'ja-JP': 'ゲームMod', 'ko-KR': '게임 모드', 'de-DE': 'Spiele-Mods',
+          'fr-FR': 'Mods de jeux', 'es-ES': 'Mods de juegos', 'pt-BR': 'Mods de jogos',
+          'ru-RU': 'Моды для игр',
+        }, locale, 'Game Mods'),
+        builders: resolveLocalized({
+          'zh-CN': '站点搭建者', 'zh-Hant': '站點建置者', 'en-US': 'For Site Builders',
+          'ja-JP': 'サイト構築者向け', 'ko-KR': '사이트 제작자용', 'de-DE': 'Für Website-Entwickler',
+          'fr-FR': 'Pour les créateurs de sites', 'es-ES': 'Para creadores de sitios',
+          'pt-BR': 'Para criadores de sites', 'ru-RU': 'Для создателей сайтов',
+        }, locale, 'For Site Builders'),
+      } satisfies Record<FooterGroupId, string>,
       navigation: {
         feeds: resolveLocalized({
           'zh-CN': '订阅与站点地图', 'zh-Hant': '訂閱與網站地圖', 'en-US': 'Feeds and sitemap',
@@ -572,8 +586,10 @@ export function resolveSiteLinks(localeInput?: string | null, options: SiteLinks
     community: taggedCommunity,
     filings: resolvedGroups.filings,
     relatedSites: taggedRelated,
-    /** The same entries as `quick`, `community` and `relatedSites`, regrouped into balanced columns by purpose. */
+    /** The same entries as `quick`, `community` and `relatedSites`, regrouped into columns by what a reader came to do. */
     columns,
+    /** Quiet groups under the columns for another audience or product family (game mods, site builders). */
+    groups: footerGroups,
     /** RSS and sitemap links, shown in the footer's bottom row instead of a column. */
     feeds,
   };

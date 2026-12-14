@@ -201,8 +201,8 @@ test('real Astro builds keep Starlight as the sole owner', () => {
   const outputDir = join(repositoryRoot, 'examples/demo-starlight-web/dist');
   const english = readFileSync(join(outputDir, 'index.html'), 'utf8');
   const chinese = readFileSync(join(outputDir, 'zh-CN/index.html'), 'utf8');
-  const englishLinks = english.match(/<div class="hagilight-site-links[^"]*">([\s\S]*?)<p class="hagilight-copyright[^"]*">/u)?.[1];
-  const chineseLinks = chinese.match(/<div class="hagilight-site-links[^"]*">([\s\S]*?)<p class="hagilight-copyright[^"]*">/u)?.[1];
+  const englishLinks = english.match(/<div class="hagilight-site-links[^"]*"[^>]*>([\s\S]*?)<p class="hagilight-copyright[^"]*">/u)?.[1];
+  const chineseLinks = chinese.match(/<div class="hagilight-site-links[^"]*"[^>]*>([\s\S]*?)<p class="hagilight-copyright[^"]*">/u)?.[1];
   assert.ok(englishLinks);
   assert.ok(chineseLinks);
   assert.deepEqual(

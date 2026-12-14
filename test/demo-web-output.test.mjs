@@ -89,7 +89,7 @@ test('both locale pages cover every plain-Astro and shared-core export with loca
     assert.ok(html.includes('href="/en-US/" lang="en-US"'), `${page.file} links to English`);
     assert.ok(html.includes('href="/zh-CN/"'), `${page.file} links to Simplified Chinese`);
     assert.match(html, /<a class="feed-link" href="\/rss\.xml">[^<]+<\/a>/u);
-    assert.match(html, new RegExp(`<a href="/sitemap-index\\.xml"[^>]*>${page.locale === 'zh-CN' ? '站点地图' : 'Sitemap'}</a>`, 'u'));
+    assert.match(html, new RegExp(`<a href="/sitemap-index\\.xml"[^>]*>(?:<span class="hagilight-icon"[^>]*></span>)?${page.locale === 'zh-CN' ? '站点地图' : 'Sitemap'}</a>`, 'u'));
     for (const label of page.labels) assert.ok(html.includes(label), `${page.file} labels ${label}`);
     assert.match(html, /<footer\b/u, `${page.file} renders the package footer`);
     assert.match(html, /hagilight-footer__copyright[^>]*>[\s\S]*?© \d{4} HagiCode/u);
@@ -278,7 +278,7 @@ test('generated Footer shows one English feed and default plus current-language 
     const html = readFileSync(join(outputDir, page), 'utf8');
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/u)?.[0];
     assert.ok(footer, `${page} has a Footer`);
-    const actual = [...footer.matchAll(/<a\b[^>]*href="([^"]*rss[^"]*)"[^>]*>([^<]*)<\/a>/giu)]
+    const actual = [...footer.matchAll(/<a\b[^>]*href="([^"]*rss[^"]*)"[^>]*>(?:<span class="hagilight-icon"[^>]*><\/span>)?([^<]*)<\/a>/giu)]
       .map(([, href, label]) => [href, label]);
     assert.deepEqual(actual, expected, `${page} has the expected generated RSS links`);
   }
@@ -396,7 +396,7 @@ test('sitemap and robots output use the configured base path', () => {
     const sitemapUrl = `https://hagilight.hagicode.com${baseUrl}/sitemap-index.xml`;
     const home = readFileSync(join(buildRoot, 'en-US/index.html'), 'utf8');
     assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${sitemapUrl}\n`);
-    assert.match(home, new RegExp(`<a href="${baseUrl}/sitemap-index\\.xml"[^>]*>Sitemap</a>`, 'u'));
+    assert.match(home, new RegExp(`<a href="${baseUrl}/sitemap-index\\.xml"[^>]*>(?:<span class="hagilight-icon"[^>]*></span>)?Sitemap</a>`, 'u'));
     assert.match(sitemapIndex, /<sitemapindex\b/u);
 
     const sitemapFile = sitemapIndex.match(/<loc>[^<]*\/([^/<]+\.xml)<\/loc>/u)?.[1];

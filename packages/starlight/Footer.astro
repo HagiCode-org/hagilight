@@ -2,7 +2,9 @@
 import Copyright from '@hagicode/hagilight-core/Copyright';
 import FooterBrand from '@hagicode/hagilight-core/FooterBrand';
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';
 import { siteLinkGaAttributes } from '@hagicode/hagilight-core/analytics-events';
+import { footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';
 import { resolveSiteLinks, type SiteLinksOptions } from '@hagicode/hagilight-core/links';
 import { buildInfoItems, type BuildInfo } from '@hagicode/hagilight-core/build-info';
 import { resolveConsentCopy } from '@hagicode/hagilight-core/consent-copy';
@@ -63,7 +65,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
 <div class="hagilight-brand-host">
   <FooterBrand locale={resolvedLinks.locale} links={resolvedLinks.quick} avatar={avatar} randomAvatar={randomAvatar} siteId={links?.siteId} siteUrl={links?.siteUrl ?? Astro.site?.href} />
 </div>
-<div class="hagilight-site-links">
+<div class="hagilight-site-links" style={footerIconSpriteStyle(iconsAvif.src)}>
   <div class="hagilight-cols">
     {resolvedLinks.columns.map((column, index) => (
       <nav
@@ -80,14 +82,37 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
                 href={entry.href}
                 target={entry.target}
                 rel={entry.rel}
+                data-icon={entry.icon}
                 {...(entry.source === 'link' ? siteLinkGaAttributes(entry, 'footer') : {})}
-              >{entry.label}</a>
+              >{entry.icon !== undefined && <span class="hagilight-icon" style={footerIconStyle(entry.icon)} aria-hidden="true"></span>}{entry.label}</a>
             </li>
           ))}
         </ul>
       </nav>
     ))}
   </div>
+  {resolvedLinks.groups.length > 0 && (
+    <div class="hagilight-more">
+      {resolvedLinks.groups.map((group) => (
+        <nav class="hagilight-more__group" data-group={group.id} aria-labelledby={`hagilight-group-${group.id}`}>
+          <h2 id={`hagilight-group-${group.id}`}>{resolvedLinks.labels.groups[group.id]}</h2>
+          <ul>
+            {group.entries.map((entry) => (
+              <li>
+                <a
+                  href={entry.href}
+                  target={entry.target}
+                  rel={entry.rel}
+                  data-icon={entry.icon}
+                  {...(entry.source === 'link' ? siteLinkGaAttributes(entry, 'footer') : {})}
+                >{entry.icon !== undefined && <span class="hagilight-icon" style={footerIconStyle(entry.icon)} aria-hidden="true"></span>}{entry.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  )}
   <div class="hagilight-footer__base">
     {resolvedLinks.feeds.length > 0 && (
       <nav class="hagilight-footer__feeds" aria-label={resolvedLinks.labels.navigation.feeds}>
@@ -96,8 +121,9 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
             href={link.href}
             target={link.target}
             rel={link.rel}
+            data-icon={link.icon}
             {...siteLinkGaAttributes(link, 'footer')}
-          >{link.label}</a>
+          >{link.icon !== undefined && <span class="hagilight-icon" style={footerIconStyle(link.icon)} aria-hidden="true"></span>}{link.label}</a>
         ))}
       </nav>
     )}
@@ -217,6 +243,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
      draws in as it scrolls into view and runs the full width while the column is
      used; the other columns' headings step back. */
   .hagilight-cols,
+  .hagilight-more,
   .hagilight-footer__base {
     --_accent: var(--hagilight-footer-accent, var(--sl-color-accent, var(--ifm-color-primary, currentColor)));
     --_track: var(--hagilight-footer-border, var(--sl-color-gray-5, color-mix(in srgb, currentColor 26%, transparent)));
@@ -272,7 +299,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
 
   .hagilight-col ul { gap: 0.4rem; }
 
-  .hagilight-col a {
+  :is(.hagilight-col, .hagilight-more__group) a {
     position: relative;
     display: inline-block;
     padding-block: 0.125rem;
@@ -285,7 +312,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
   }
 
   /* The link's own rule draws in the gutter, so a hover never reflows the label. */
-  .hagilight-col a::before {
+  :is(.hagilight-col, .hagilight-more__group) a::before {
     content: '';
     position: absolute;
     top: 0.82em;
@@ -298,7 +325,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
     transition: scale 0.35s var(--_ease);
   }
 
-  .hagilight-col a[target='_blank']::after {
+  :is(.hagilight-col, .hagilight-more__group) a[target='_blank']::after {
     /* Joined to the last word by no-break spaces, so the arrow never wraps onto a line of its own. */
     content: '\00a0\00a0\00a0';
     background: currentColor;
@@ -308,9 +335,9 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
     transition: mask-position 0.3s var(--_ease), opacity 0.3s ease-out;
   }
 
-  .hagilight-col a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-  .hagilight-col a:is(:hover, :focus-visible)::before { scale: 1 1; }
-  .hagilight-col a[target='_blank']:is(:hover, :focus-visible)::after {
+  :is(.hagilight-col, .hagilight-more__group) a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  :is(.hagilight-col, .hagilight-more__group) a:is(:hover, :focus-visible)::before { scale: 1 1; }
+  :is(.hagilight-col, .hagilight-more__group) a[target='_blank']:is(:hover, :focus-visible)::after {
     opacity: 0.9;
     -webkit-mask-position: calc(100% + 0.1em) calc(50% - 0.1em);
     mask-position: calc(100% + 0.1em) calc(50% - 0.1em);
@@ -325,6 +352,7 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
   }
 
   .hagilight-cols ::selection,
+  .hagilight-more ::selection,
   .hagilight-footer__base ::selection {
     background: color-mix(in srgb, var(--_accent) 34%, transparent);
     color: inherit;
@@ -360,6 +388,64 @@ const resolvedLinks = resolveSiteLinks(currentLanguage ?? locale, {
   @keyframes hagilight-col-rule {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Quiet groups under the columns: another audience or product family, set as one inline row each. */
+  .hagilight-more {
+    display: grid;
+    gap: 1.25rem 2.25rem;
+    margin-block-end: 1.75rem;
+    border-top: 1px solid var(--_track);
+    padding-top: 1.125rem;
+  }
+
+  @container hagilight-cols (min-width: 40rem) {
+    .hagilight-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .hagilight-more__group { min-width: 0; }
+
+  .hagilight-more__group h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  .hagilight-more__group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.25rem;
+  }
+
+  /* Link icons: a sprite cell drawn as a mask over currentColor, so each icon follows the link's color in every theme
+     and mode. The icon hangs in the link's left padding, so a label that wraps keeps its text edge. */
+  :is(.hagilight-col, .hagilight-more__group, .hagilight-footer__feeds) a[data-icon] {
+    position: relative;
+    display: inline-block;
+    padding-inline-start: 1.625rem;
+  }
+
+  .hagilight-icon {
+    --_s: 1.125rem;
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.125rem + (1lh - var(--_s)) / 2);
+    inline-size: var(--_s);
+    block-size: var(--_s);
+    background: currentColor;
+    opacity: 0.74;
+    pointer-events: none;
+    -webkit-mask: var(--hagilight-icons) 0 0 / calc(var(--_s) * var(--hagilight-icon-cols, 8)) calc(var(--_s) * var(--hagilight-icon-rows, 5)) no-repeat;
+    mask: var(--hagilight-icons) 0 0 / calc(var(--_s) * var(--hagilight-icon-cols, 8)) calc(var(--_s) * var(--hagilight-icon-rows, 5)) no-repeat;
+    -webkit-mask-position: calc(var(--_s) * var(--hagilight-icon-x, 0) * -1) calc(var(--_s) * var(--hagilight-icon-y, 0) * -1);
+    mask-position: calc(var(--_s) * var(--hagilight-icon-x, 0) * -1) calc(var(--_s) * var(--hagilight-icon-y, 0) * -1);
+    transition: opacity 0.25s ease-out;
+  }
+
+  a:is(:hover, :focus-visible) > .hagilight-icon { opacity: 1; }
+
+  @media (forced-colors: active) {
+    .hagilight-icon { background: CanvasText; }
   }
 
   /* The bottom row: feeds on the start side, filings on the end side. */

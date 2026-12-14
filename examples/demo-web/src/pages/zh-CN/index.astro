@@ -41,6 +41,14 @@ const sections = [
         example: "import avatarAvif from '@hagicode/hagilight-core/assets/footer/avatar.avif';\nimport avatarWebp from '@hagicode/hagilight-core/assets/footer/avatar.webp';\nimport avatarManifest from '@hagicode/hagilight-core/assets/footer/manifest.json';\nimport { resolveFooterAvatarOptions } from '@hagicode/hagilight-core/footer-avatar';\nimport { mountRandomImages } from '@hagicode/hagilight-core/random-image';\n\n{/* avatar 与 randomAvatar 默认为 true；设为 false 时分别移除头像元素或随机池。 */}\n<Footer avatar={true} randomAvatar={false} />",
       },
       {
+        id: 'footer-icons',
+        title: '页脚链接图标',
+        kind: '在线组件',
+        summary: "页脚的每个链接前都有一个图标，全部来自同一张 AVIF 雪碧图（带透明通道的 54 px 单元），由 Codex 绘制，并作为 CSS 蒙版叠在 currentColor 上，所以图标会跟随链接颜色、明暗模式与强制颜色。@hagicode/hagilight-core/footer-icons 提供 footerIconIndex、footerIconStyle 与 footerIconSpriteStyle；没有图标的 id（例如使用方自己加的链接）不会显示图标。",
+        evidence: "滚动到页脚，每个链接前都有一个与文字同色的小图标；切换到深色模式，图标随之变色。",
+        example: "import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';\nimport iconsManifest from '@hagicode/hagilight-core/assets/footer/icons.manifest.json';\nimport { footerIconIndex, footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';\n\nconst cell = footerIconIndex('github');\n{/* iconsManifest 记录布局、配方与编码设置。 */}\n\n<footer style={footerIconSpriteStyle(iconsAvif.src)}>\n  <a href=\"https://github.com/HagiCode-org\" data-icon={cell}>\n    {cell !== undefined && <span class=\"hagilight-icon\" style={footerIconStyle(cell)} aria-hidden=\"true\"></span>}GitHub\n  </a>\n</footer>",
+      },
+      {
         id: 'copyright',
         title: '版权信息',
         kind: '页脚内实时呈现 · 可单独导入',

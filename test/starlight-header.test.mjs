@@ -111,7 +111,7 @@ test('header, footer, and showcase tag only the tracked links for GA click event
   assert.doesNotMatch(analytics, /define:vars/, 'an IIFE-wrapped init script leaves window.gtag undefined');
   assert.match(analytics, /window\.gtag = function/);
   assert.equal(header.match(/siteLinkGaAttributes\(link, 'header'\)/g)?.length, 1);
-  assert.equal(footer.match(/siteLinkGaAttributes\(entry, 'footer'\)/g)?.length, 1, 'column entries');
+  assert.equal(footer.match(/siteLinkGaAttributes\(entry, 'footer'\)/g)?.length, 2, 'column entries and group entries');
   assert.match(footer, /entry\.source === 'link' \? siteLinkGaAttributes/, 'ecosystem sites in a column stay untagged');
   assert.equal(footer.match(/siteLinkGaAttributes\(link, 'footer'\)/g)?.length, 1, 'feed links');
   const filings = footer.match(/<nav class="hagilight-filings"[\s\S]*?<\/nav>/)?.[0] ?? '';

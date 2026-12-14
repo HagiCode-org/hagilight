@@ -3,6 +3,7 @@ import { siteLinkGaAttributes } from '@hagicode/hagilight-core/analytics-events'
 import { buildInfoItems, type BuildInfo } from '@hagicode/hagilight-core/build-info';
 import { pickFooterBrandLinks, resolveFooterBrand } from '@hagicode/hagilight-core/footer-brand';
 import { footerAvatarImageAttributes } from '@hagicode/hagilight-core/footer-avatar';
+import { footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';
 import { randomPoolAttribute } from '@hagicode/hagilight-core/random-image';
 import { withCampaignUtm, type SiteLink } from '@hagicode/hagilight-core/links';
 import type { FooterColumnEntry } from '@hagicode/hagilight-core/links';
@@ -21,6 +22,8 @@ export interface FooterViewProps {
   year: number;
   buildInfo?: BuildInfo;
   avatar?: FooterAvatar;
+  /** URL of the footer icon sprite (`assets/footer/icons.avif`); without it the links show no icons. */
+  icons?: string;
   /** Identifies the hosting site in campaign tags; without it the brand links stay untagged. */
   siteId?: string;
   /** The hosting site's URL, used only to recognise same-origin destinations that must stay untagged. */
@@ -33,6 +36,16 @@ export interface FooterViewProps {
   replayLabel?: string;
 }
 
+/** Custom properties given as one CSS string (the core helpers' shape) as a React style object. */
+function cssVars(css: string): CSSProperties {
+  return Object.fromEntries(
+    css.split(/;\s*(?=--)/u).map((declaration) => {
+      const split = declaration.indexOf(':');
+      return [declaration.slice(0, split).trim(), declaration.slice(split + 1).trim()];
+    }),
+  ) as CSSProperties;
+}
+
 function ColumnLink({ entry }: { entry: FooterColumnEntry }): ReactElement {
   return (
     <a
@@ -40,8 +53,10 @@ function ColumnLink({ entry }: { entry: FooterColumnEntry }): ReactElement {
       target={entry.target}
       rel={entry.rel}
       aria-label={entry.ariaLabel}
+      data-icon={entry.icon}
       {...(entry.source === 'link' ? siteLinkGaAttributes(entry, 'footer') : {})}
     >
+      {entry.icon !== undefined && <span className="hagilight-icon" style={cssVars(footerIconStyle(entry.icon))} aria-hidden="true" />}
       {entry.label}
     </a>
   );
@@ -136,11 +151,11 @@ function FooterBrand({ locale, links, avatar, siteId, siteUrl }: {
   );
 }
 
-export function FooterView({ links, version, year, buildInfo, avatar, siteId, siteUrl, consentLabel, regional, replayLabel }: FooterViewProps): ReactElement {
+export function FooterView({ links, version, year, buildInfo, avatar, icons, siteId, siteUrl, consentLabel, regional, replayLabel }: FooterViewProps): ReactElement {
   const { labels } = links;
   const buildItems = buildInfoItems(buildInfo);
   return (
-    <footer className="hagilight-footer">
+    <footer className="hagilight-footer" style={icons ? cssVars(footerIconSpriteStyle(icons)) : undefined}>
       <FooterBrand locale={links.locale} links={links.quick} avatar={avatar} siteId={siteId} siteUrl={siteUrl} />
       <div className="hagilight-footer__sections">
         <div className="hagilight-cols">
@@ -163,6 +178,27 @@ export function FooterView({ links, version, year, buildInfo, avatar, siteId, si
             </nav>
           ))}
         </div>
+        {links.groups.length > 0 && (
+          <div className="hagilight-more">
+            {links.groups.map((group) => (
+              <nav
+                key={group.id}
+                className="hagilight-more__group"
+                data-group={group.id}
+                aria-labelledby={`hagilight-group-${group.id}`}
+              >
+                <h2 id={`hagilight-group-${group.id}`}>{labels.groups[group.id]}</h2>
+                <ul>
+                  {group.entries.map((entry) => (
+                    <li key={entry.id}>
+                      <ColumnLink entry={entry} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        )}
       </div>
       <div className="hagilight-footer__base">
         {links.feeds.length > 0 && (

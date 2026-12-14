@@ -187,12 +187,13 @@ test('ModSift Docs links to its root in every locale and is excluded from its ow
     'zh-CN', 'zh-Hant', 'en-US', 'ja-JP', 'ko-KR',
     'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU',
   ]) {
-    const entry = resolveSiteLinks(locale).columns.flatMap(({ entries }) => entries)
+    const links = resolveSiteLinks(locale);
+    const entry = [...links.columns, ...links.groups].flatMap(({ entries }) => entries)
       .find(({ id }) => id === 'modsift-docs');
     assert.equal(entry?.href, siteUrl, locale);
   }
   const ownFooter = resolveSiteLinks('en-US', { siteId: 'modsift-docs', siteUrl });
-  assert.ok(!ownFooter.columns.some(({ entries }) => entries.some(({ id }) => id === 'modsift-docs')));
+  assert.ok(![...ownFooter.columns, ...ownFooter.groups].some(({ entries }) => entries.some(({ id }) => id === 'modsift-docs')));
 });
 
 test('the Fullstack entry can be removed, replaced, or excluded on its own site', () => {

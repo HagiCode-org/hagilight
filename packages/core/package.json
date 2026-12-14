@@ -72,6 +72,10 @@
       "types": "./dist/random-image.d.ts",
       "default": "./dist/random-image.js"
     },
+    "./footer-icons": {
+      "types": "./dist/footer-icons.d.ts",
+      "default": "./dist/footer-icons.js"
+    },
     "./footer-avatar": {
       "types": "./dist/footer-avatar.d.ts",
       "default": "./dist/footer-avatar.js"
@@ -184,7 +188,9 @@
     "./favicon.ico": "./favicon.ico",
     "./assets/footer/avatar.avif": "./assets/footer/avatar.avif",
     "./assets/footer/avatar.webp": "./assets/footer/avatar.webp",
-    "./assets/footer/manifest.json": "./assets/footer/manifest.json"
+    "./assets/footer/manifest.json": "./assets/footer/manifest.json",
+    "./assets/footer/icons.avif": "./assets/footer/icons.avif",
+    "./assets/footer/icons.manifest.json": "./assets/footer/icons.manifest.json"
   },
   "files": [
     "README.md",

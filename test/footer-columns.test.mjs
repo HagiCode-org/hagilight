@@ -5,24 +5,51 @@ import { resolveSiteLinks } from '@hagicode/hagilight-core/links';
 const FEEDS = { rssFeedUrl: 'https://docs.example.com/feed.xml', rssLocaleFeedUrl: 'https://docs.example.com/en/feed.xml' };
 
 function entryIds(links) {
-  return links.columns.flatMap((column) => column.entries.map(({ id }) => id));
+  return [...links.columns, ...links.groups].flatMap((bucket) => bucket.entries.map(({ id }) => id));
 }
 
-test('the default footer lists four purpose-based columns that stay level', () => {
+function columnIds(links, id) {
+  return links.columns.find((column) => column.id === id).entries.map(({ id: entryId }) => entryId);
+}
+
+test('the default footer lists four reader-intent columns, none of them a long list or a stub', () => {
   const links = resolveSiteLinks('en-US', FEEDS);
   assert.deepEqual(links.columns.map(({ id }) => id), ['start', 'learn', 'build', 'community']);
   const sizes = links.columns.map((column) => column.entries.length);
-  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, `column sizes ${sizes} differ by more than one`);
-  assert.ok(Math.max(...sizes) <= 9, 'no column grows into a long list');
+  assert.ok(Math.min(...sizes) >= 4, `column sizes ${sizes}: a column is too thin to be a column`);
+  assert.ok(Math.max(...sizes) <= 8, `column sizes ${sizes}: a column grew into a long list`);
 });
 
-test('every quick link, community link and ecosystem site appears exactly once; feeds leave the columns', () => {
+test('game-mod products and site-builder demos sit in quiet groups, not in the reader columns', () => {
+  const links = resolveSiteLinks('en-US', FEEDS);
+  assert.deepEqual(links.groups.map(({ id }) => id), ['games', 'builders']);
+  const group = (id) => links.groups.find((entry) => entry.id === id).entries.map(({ id: entryId }) => entryId);
+  assert.deepEqual(group('games'), ['superducky-store', 'superducky-release', 'superducky-docs', 'modsift-docs', 'steamworks']);
+  assert.deepEqual(group('builders'), ['hagilight-demo', 'hagilight-starlight-demo', 'hagilight-docusaurus-demo']);
+  const inColumns = links.columns.flatMap((column) => column.entries.map(({ id }) => id));
+  for (const id of [...group('games'), ...group('builders')]) assert.ok(!inColumns.includes(id), `${id} leaked into a column`);
+});
+
+test('each column keeps its reader job', () => {
+  const links = resolveSiteLinks('en-US', FEEDS);
+  assert.deepEqual(columnIds(links, 'start'), ['downloadClient', 'microsoftStore', 'dockerCompose', 'productDocs', 'about', 'hagicode-main']);
+  assert.ok(!columnIds(links, 'start').includes('hagicode-docs'), 'Product Docs already covers the docs site');
+  assert.deepEqual(columnIds(links, 'learn'), ['blogPosts', 'openspec-docs', 'omniroute-docs', 'impeccable-site', 'fullstack-tutorial', 'newbe-blog']);
+  assert.deepEqual(columnIds(links, 'community'), ['github', 'discord', 'issueFeedback', 'contactEmail', 'qqGroup', 'status-page']);
+});
+
+test('the docs site entry returns when the Product Docs link is removed', () => {
+  const links = resolveSiteLinks('en-US', { ...FEEDS, removeLinks: { quick: ['productDocs'] } });
+  assert.ok(columnIds(links, 'start').includes('hagicode-docs'));
+});
+
+test('every quick link, community link and ecosystem site appears exactly once, bar the covered ones; feeds leave the columns', () => {
   const links = resolveSiteLinks('en-US', FEEDS);
   assert.deepEqual(links.feeds.map(({ id }) => id), ['rss', 'rssLocale', 'sitemap']);
   const expected = [
     ...links.quick.filter(({ id }) => !['rss', 'rssLocale', 'sitemap'].includes(id)).map(({ id }) => id),
     ...links.community.map(({ id }) => id),
-    ...links.relatedSites.map(({ id }) => id),
+    ...links.relatedSites.map(({ id }) => id).filter((id) => id !== 'hagicode-docs'),
   ];
   const placed = entryIds(links);
   assert.equal(new Set(placed).size, placed.length, 'no entry is shown twice');
@@ -48,10 +75,13 @@ test('column headings are localized in every supported locale', () => {
     for (const id of ['start', 'learn', 'build', 'community']) {
       assert.ok(labels.columns[id].trim(), `${locale} ${id} heading`);
     }
+    for (const id of ['games', 'builders']) assert.ok(labels.groups[id].trim(), `${locale} ${id} group heading`);
     assert.ok(labels.navigation.feeds.trim(), `${locale} feeds label`);
   }
   assert.equal(resolveSiteLinks('zh-CN').labels.columns.start, '开始使用');
   assert.equal(resolveSiteLinks('xx-YY').labels.columns.build, 'Tools & Resources');
+  assert.equal(resolveSiteLinks('zh-CN').labels.groups.games, '游戏模组');
+  assert.equal(resolveSiteLinks('xx-YY').labels.groups.builders, 'For Site Builders');
 });
 
 test('removed links and the current site leave their column without emptying the footer', () => {
@@ -74,6 +104,15 @@ test('a column with no entries is dropped', () => {
   });
   assert.ok(!links.columns.some(({ id }) => id === 'community'));
   assert.ok(!links.columns.some(({ id }) => id === 'build'));
+  assert.deepEqual(links.groups, [], 'a group with no entries is dropped too');
+});
+
+test('a group whose entries are all removed is dropped, the other stays', () => {
+  const links = resolveSiteLinks('en-US', {
+    ...FEEDS,
+    removeLinks: { relatedSites: ['hagilight-demo', 'hagilight-starlight-demo', 'hagilight-docusaurus-demo'] },
+  });
+  assert.deepEqual(links.groups.map(({ id }) => id), ['games']);
 });
 
 test('unknown entries still render: extra links join their natural column, other sites the shortest', () => {
@@ -89,6 +128,7 @@ test('unknown entries still render: extra links join their natural column, other
   assert.ok(column('start').includes('pricing'));
   assert.ok(column('community').includes('forum'));
   assert.ok(entryIds(links).includes('lab'));
+  assert.ok(links.columns.some((column) => column.entries.some(({ id }) => id === 'lab')), 'an unknown site joins a column, never a group');
   const sizes = links.columns.map((entry) => entry.entries.length);
   assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 2, `fallback keeps columns level: ${sizes}`);
 });

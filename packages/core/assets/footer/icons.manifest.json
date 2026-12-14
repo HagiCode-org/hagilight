@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "footer-icons",
+  "surface": "hagilight-footer-links",
+  "decorative": true,
+  "source": {
+    "tool": "codex image_gen",
+    "recipe": "scripts/footer-icons/icons.json",
+    "size": "1024x1024 black line icons on white"
+  },
+  "transforms": [
+    "darkness to alpha (white 236 -> 0, black 60 -> 255), glyph is solid black",
+    "strokes grown by 7 source pixels on every side (square max filter), so they survive the 18 px display size",
+    "trim to the glyph, fit inside 46px, centre in a 54px cell",
+    "avif: sharp (libaom) quality 80, effort 9, 4:4:4, with alpha"
+  ],
+  "display": {
+    "cssPx": 18,
+    "sourcePx": 54,
+    "use": "mask-image over currentColor"
+  },
+  "layout": {
+    "cell": 54,
+    "columns": 8,
+    "rows": 5,
+    "count": 37
+  },
+  "files": [
+    {
+      "file": "icons.avif",
+      "type": "image/avif",
+      "width": 432,
+      "height": 270,
+      "bytes": 19420
+    }
+  ]
+}
