@@ -46,7 +46,7 @@ test('matches Docs footer destinations, order, and localized link copy', () => {
     'hagitask', 'costCalculator',
     'hagicode-main', 'hagicode-docs', 'newbe-blog', 'index-data', 'compose-builder', 'status-page',
     'awesome-sites', 'awesome-design-gallery', 'soul-builder', 'openspec-docs', 'omniroute-docs',
-    'fullstack-tutorial', 'gallery', 'impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store',
+    'imagewidget-docs', 'fullstack-tutorial', 'gallery', 'impeccable-site', 'steamworks', 'superducky-docs', 'superducky-store',
     'modsift-docs', 'superducky-release', 'hagilight-demo', 'hagilight-starlight-demo', 'hagilight-docusaurus-demo',
   ]);
   assert.equal(links.quick[0].label, 'Download HagiCode');
@@ -194,6 +194,22 @@ test('ModSift Docs links to its root in every locale and is excluded from its ow
   }
   const ownFooter = resolveSiteLinks('en-US', { siteId: 'modsift-docs', siteUrl });
   assert.ok(![...ownFooter.columns, ...ownFooter.groups].some(({ entries }) => entries.some(({ id }) => id === 'modsift-docs')));
+});
+
+test('Image Widget Docs links to its root in every locale and is excluded from its own footer', () => {
+  const siteUrl = 'https://imagewidget.hagicode.com/';
+  for (const locale of [
+    'zh-CN', 'zh-Hant', 'en-US', 'ja-JP', 'ko-KR',
+    'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU',
+  ]) {
+    const links = resolveSiteLinks(locale);
+    const entry = [...links.columns, ...links.groups].flatMap(({ entries }) => entries)
+      .find(({ id }) => id === 'imagewidget-docs');
+    assert.equal(entry?.href, siteUrl, locale);
+    assert.equal(entry?.label, links.relatedSites.find(({ id }) => id === 'imagewidget-docs').name, locale);
+  }
+  const ownFooter = resolveSiteLinks('en-US', { siteId: 'imagewidget-docs', siteUrl });
+  assert.ok(![...ownFooter.columns, ...ownFooter.groups].some(({ entries }) => entries.some(({ id }) => id === 'imagewidget-docs')));
 });
 
 test('the Fullstack entry can be removed, replaced, or excluded on its own site', () => {

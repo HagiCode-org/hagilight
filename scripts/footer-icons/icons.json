@@ -40,7 +40,8 @@
     "modsift-docs": "a magnifying glass over a puzzle piece",
     "hagilight-demo": "a light bulb with a few short rays",
     "hagilight-starlight-demo": "a light bulb with a small star inside it",
-    "hagilight-docusaurus-demo": "a light bulb with a small open book at its base"
+    "hagilight-docusaurus-demo": "a light bulb with a small open book at its base",
+    "imagewidget-docs": "a smartphone outline with a small square picture on its screen and a left and a right chevron arrow beneath it"
   },
   "aliases": {
     "rssLocale": "rss"

@@ -368,6 +368,34 @@
     "supportsLocalePath": true
   },
   {
+    "id": "imagewidget-docs",
+    "name": {
+      "zh-CN": "Image Widget 文档",
+      "zh-Hant": "Image Widget 文件",
+      "en-US": "Image Widget Docs",
+      "ja-JP": "Image Widget ドキュメント",
+      "ko-KR": "Image Widget 문서",
+      "de-DE": "Image-Widget-Dokumentation",
+      "fr-FR": "Documentation Image Widget",
+      "es-ES": "Documentación de Image Widget",
+      "pt-BR": "Documentação do Image Widget",
+      "ru-RU": "Документация Image Widget"
+    },
+    "description": {
+      "zh-CN": "Android 桌面图片小组件 Image Widget 的使用指南。",
+      "zh-Hant": "Android 桌面圖片小工具 Image Widget 的使用指南。",
+      "en-US": "User guide for Image Widget, an Android home-screen image widget.",
+      "ja-JP": "Android のホーム画面に置く画像ウィジェット Image Widget の使い方です。",
+      "ko-KR": "Android 홈 화면 이미지 위젯 Image Widget의 사용 안내입니다.",
+      "de-DE": "Anleitung zu Image Widget, einem Bild-Widget für den Android-Startbildschirm.",
+      "fr-FR": "Guide de Image Widget, un widget d’images pour l’écran d’accueil Android.",
+      "es-ES": "Guía de Image Widget, un widget de imágenes para la pantalla de inicio de Android.",
+      "pt-BR": "Guia do Image Widget, um widget de imagens para a tela inicial do Android.",
+      "ru-RU": "Руководство по Image Widget, виджету изображений для главного экрана Android."
+    },
+    "url": "https://imagewidget.hagicode.com/"
+  },
+  {
     "id": "fullstack-tutorial",
     "name": {
       "zh-CN": "HagiCode Fullstack",

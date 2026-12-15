@@ -40,7 +40,7 @@ const COVERED_BY: Readonly<Record<string, string>> = {
  */
 const ASSIGNMENT: Readonly<Record<FooterColumnId | FooterGroupId, readonly string[]>> = {
   start: ['downloadClient', 'microsoftStore', 'dockerCompose', 'productDocs', 'about', 'hagicode-main', 'hagicode-docs'],
-  learn: ['blogPosts', 'openspec-docs', 'omniroute-docs', 'impeccable-site', 'fullstack-tutorial', 'newbe-blog'],
+  learn: ['blogPosts', 'openspec-docs', 'omniroute-docs', 'imagewidget-docs', 'impeccable-site', 'fullstack-tutorial', 'newbe-blog'],
   build: [
     'hagitask', 'compose-builder', 'soul-builder', 'gallery',
     'awesome-sites', 'awesome-design-gallery', 'index-data', 'costCalculator',

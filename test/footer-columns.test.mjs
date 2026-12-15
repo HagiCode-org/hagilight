@@ -34,7 +34,7 @@ test('each column keeps its reader job', () => {
   const links = resolveSiteLinks('en-US', FEEDS);
   assert.deepEqual(columnIds(links, 'start'), ['downloadClient', 'microsoftStore', 'dockerCompose', 'productDocs', 'about', 'hagicode-main']);
   assert.ok(!columnIds(links, 'start').includes('hagicode-docs'), 'Product Docs already covers the docs site');
-  assert.deepEqual(columnIds(links, 'learn'), ['blogPosts', 'openspec-docs', 'omniroute-docs', 'impeccable-site', 'fullstack-tutorial', 'newbe-blog']);
+  assert.deepEqual(columnIds(links, 'learn'), ['blogPosts', 'openspec-docs', 'omniroute-docs', 'imagewidget-docs', 'impeccable-site', 'fullstack-tutorial', 'newbe-blog']);
   assert.deepEqual(columnIds(links, 'community'), ['github', 'discord', 'issueFeedback', 'contactEmail', 'qqGroup', 'status-page']);
 });
 
