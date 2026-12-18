@@ -64,21 +64,30 @@ test('structured article source exposes expected locale folders and baseline slu
   assert.equal(zhSlugs.includes('dsh-vs-hagicode'), true);
   assert.deepEqual(enSlugs, [
     'antigravity-vs-hagicode',
+    'aq-vs-hagicode',
+    'claude-squad-vs-hagicode',
     'claude-vs-hagicode',
     'codebuddy-vs-hagicode',
     'codex-vs-hagicode',
+    'conductor-vs-hagicode',
     'copilot-vs-hagicode',
     'deepagents-vs-hagicode',
     'dsh-vs-hagicode',
+    'emdash-vs-hagicode',
     'grok-build-vs-hagicode',
+    'herdr-vs-hagicode',
     'hermes-vs-hagicode',
     'junie-vs-hagicode',
     'kimi-vs-hagicode',
     'kiro-vs-hagicode',
+    'lody-vs-hagicode',
     'omp-vs-hagicode',
     'opencode-vs-hagicode',
+    'orca-vs-hagicode',
     'pi-vs-hagicode',
     'qoder-vs-hagicode',
+    't3-code-vs-hagicode',
+    'vibe-kanban-vs-hagicode',
   ]);
 });
 
@@ -285,7 +294,7 @@ test('a packaged data file that is not a documented export stays private', async
   );
 });
 
-test('the data set holds 120 article files in 10 locales', async () => {
+test('the data set holds 138 article files in 10 locales', async () => {
   const locales = await listStructuredArticleLocales();
   let total = 0;
   for (const locale of locales) {
@@ -293,7 +302,7 @@ test('the data set holds 120 article files in 10 locales', async () => {
   }
 
   assert.equal(locales.length, 10);
-  assert.equal(total, 120);
+  assert.equal(total, 138);
 });
 
 test('a comparison-table block is validated with its headers and rows', async () => {

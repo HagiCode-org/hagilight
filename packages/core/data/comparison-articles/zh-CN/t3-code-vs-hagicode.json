@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "t3-code-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "T3 Code 对比 HagiCode:功能与差异",
+    "description": "T3 Code 是开源的编程 Agent 控制面,可从桌面、网页或手机操控已安装的 Agent。对比功能、平台与适用场景。"
+  },
+  "summary": "T3 Code 是一个 MIT 许可的控制面,运行你电脑上已有的编程 Agent,并让你从桌面、浏览器或手机上驱动它们。HagiCode 是同一层级的工作台。本文对比两者的功能与差异,并说明两者如何在同一台机器上配合使用。",
+  "sections": [
+    {
+      "id": "t3-code-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "T3 Code 是开源的编程 Agent 控制面。它运行你电脑上已经安装并登录的 Agent,例如 Claude Code、Codex 或 OpenCode,并在桌面、网页、iOS 和 Android 上提供统一的界面。HagiCode 同样是面向 Agent CLI 的桌面与 Web 工作台,两者处在同一层,谁也不运行在对方内部。",
+            "想要一个对远程和手机都友好、能统一控制多种 Agent 的入口,并且代码库免费、采用 MIT 许可时,选 T3 Code。每次改动都要先有书面提案、最后落成经过审阅的提交,并且需要跨仓库的笔记与上下文时,选 HagiCode。两者都可以驱动同一台机器上已安装的 Agent CLI。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-2",
+      "title": "T3 Code 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "T3 Code",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "开源的控制面,可从桌面、网页或手机驱动已安装的编程 Agent",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "桌面应用支持 macOS、Windows、Linux;另有网页版、iOS 和 Android 应用,以及启动服务端的 t3 命令",
+                "桌面版支持 Windows、macOS、Linux;另有网页客户端、Docker Compose 容器版和 Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与授权",
+                "源代码为 MIT 许可;常见问题称产品本身免费,费用由你的 Agent 服务商收取;T3 Connect 对最多 3 台主机免费",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx,以及任意 ACP Agent",
+                "你安装的 Agent CLI,会话中逐个选择,例如 Claude Code、Codex、Grok Build"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-5",
+              "cells": [
+                "模型与服务商",
+                "不转售 Token,直接驱动你已有的订阅或 API 配置",
+                "不托管模型,沿用 Agent CLI 已登录的账号,费用仍归服务商"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-6",
+              "cells": [
+                "并行与隔离",
+                "多个线程可以同时运行,每个线程都可以使用自己的 git worktree",
+                "多个会话跨仓库同时运行,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-7",
+              "cells": [
+                "远程与手机",
+                "由一台主机运行 Agent,手机和浏览器通过 T3 Connect、局域网或 Tailscale 连接,主机必须保持唤醒",
+                "桌面与 Web 客户端;顶栏有一个手机二维码按钮,可用手机打开;用户文档中没有介绍原生手机应用"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-8",
+              "cells": [
+                "审批与规划",
+                "按线程设置权限模式(询问、自动接受编辑、自动、完全访问);未描述提案的生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个提案,TurboEngine 提升到 32 个"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Git 与提交",
+                "在应用内审阅差异,然后提交、推送并创建拉取请求;集成 GitHub、GitLab、Gitea 等托管平台",
+                "AI 生成提交信息、Git 管理、GitHub 集成,并内置 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-10",
+              "cells": [
+                "上手成本",
+                "安装应用,或运行 npx t3@latest,并先登录至少一个 Agent",
+                "安装 HagiCode Desktop,机器上已有能正常登录的 Agent CLI"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-11",
+              "cells": [
+                "最适合",
+                "想用一个快速、可远程使用的界面统一管理多种 Agent,并支持手机审批的开发者",
+                "想在已有的 Agent CLI 之上获得图形界面、规范流程和提交工作流的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-3",
+      "title": "T3 Code 的强项",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-1",
+              "title": "一个界面统一多种 Agent",
+              "content": [
+                "README 称你可以在线程中途切换模型,也可以让一个 Agent 把任务交给另一个。它列出了 Claude Code、Codex、OpenCode 等,任何兼容 ACP 的 Agent 都能接入。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-2",
+              "title": "手机与远程控制",
+              "content": [
+                "主机电脑负责运行 Agent,iOS 与 Android 应用用来批准步骤、操控线程。T3 Connect 无需在路由器上做端口转发即可连接机器,常见问题把手机描述为主机的遥控器。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-3",
+              "title": "工作树与托管平台的源代码管理",
+              "content": [
+                "每个线程都可以在自己的 worktree 中工作。源代码管理文档支持连接 GitHub、GitLab、Forgejo、Gitea、Bitbucket、Azure DevOps,以及 Linear 或 Jira,用来克隆仓库、审阅拉取请求并查看 CI。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-4",
+              "title": "可由管理员限制的权限模式",
+              "content": [
+                "权限模式可以按线程设置,从询问到完全访问。管理员可以通过托管策略限制可用的模式,子 Agent 的审批请求也会显示在父对话中。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-4",
+      "title": "什么时候选 T3 Code,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你想用一个控制界面管理多种 Agent,包括 HagiCode 没有列出的 Kiro 或任意 ACP Agent。",
+            "你想在家里的机器或服务器上运行 Agent,同时用手机批准步骤、操控线程。",
+            "你想要一个 MIT 许可的代码库,可以用自己的名字进行分支。",
+            "你在多台远程机器上运行 Agent,并希望通过 T3 Connect、局域网或 Tailscale 在同一处看到它们。",
+            "对每次改动都写提案并走提交流程,对你来说流程偏重。"
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望每次改动都从 OpenSpec 提案开始,事后再校验并归档。",
+            "你希望 Agent 改动旁边就有 AI 生成的提交信息和内嵌的 Code Server。",
+            "你想用 Vault 笔记和 Monospecs 在多个仓库之间保留上下文。",
+            "你希望在桌面版之外,还有 Docker Compose 或 Microsoft Store 版本可选。",
+            "你希望在一个 Agents 视图里看到跨仓库的并发会话,并掌握每个会话的状态。"
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "你想以手机应用作为主要操控入口;T3 Code 提供原生 iOS 和 Android 应用,HagiCode 的文档中没有对应的应用。",
+            "你希望以远程主机为核心来搭建环境;T3 Connect 正是为此设计的。",
+            "不想引入提案和规范流程的团队;免费版同时最多 3 个提案。",
+            "需要先装好并登录至少一个 Agent CLI,因为 HagiCode 不负责安装或更新它。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-5",
+      "title": "把 T3 Code 和 HagiCode 一起用",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "两者都会启动你电脑上已经安装的 Agent CLI,因此同一个 Agent 的登录可以同时服务于两者。两者都不会安装对方,官方文档也都没有描述两者之间的内置联动。",
+            "仓库仍是普通的 Git 仓库,两个工具都可以在同一个工作目录中工作。仓库的提交历史是共同的记录,而两者各自的会话列表是分开的。"
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 安装一个 Agent CLI 并登录,例如用 `claude auth login` 登录 Claude Code。",
+            "2. 安装 HagiCode Desktop(免费),支持 Windows、macOS 或 Linux。",
+            "3. 安装 T3 Code,或运行一次 `npx t3@latest` 试用,然后打开同一个仓库。",
+            "4. 用 HagiCode 做 OpenSpec 提案和 AI 提交,想用手机操控某个线程时再用 T3 Code。",
+            "5. 切换工具前先在 Git 中检查分支,因为两者都不会把会话交给对方。",
+            "6. 随时可以卸载任一应用;Agent CLI 和仓库都保持原样。"
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "并排使用时需要注意",
+          "content": [
+            "模型用量由各 Agent 背后的服务商计费,与这两个应用无关。",
+            "T3 Code 的手机遥控需要主机电脑保持唤醒,这一点其远程访问文档中有说明。",
+            "T3 Code 默认会发送基础的使用事件;设置 T3CODE_TELEMETRY_ENABLED=false 或 DO_NOT_TRACK=1 可以关闭。本页不涉及 HagiCode 的遥测。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-6",
+      "title": "HagiCode 在 T3 Code 之外增加了什么",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-1",
+              "title": "差异之前先有 OpenSpec 提案",
+              "content": [
+                "权限模式决定 Agent 何时可以动手,OpenSpec 提案则说明改动为什么发生:它被编写、校验、应用并归档,线程关闭之后,这些理由仍然留有记录。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-2",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "HagiCode 会根据 Agent 的改动起草提交信息,内嵌的 Code Server 则让你不离开工作台就能在编辑器中打开项目。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-3",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个会话可以同时覆盖多个仓库。Vault 保存笔记和参考项目,供之后的会话读取。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-4",
+              "title": "版本形态与免费额度",
+              "content": [
+                "HagiCode 提供桌面应用、Docker Compose 容器和 Microsoft Store 三种版本。桌面版和容器版免费,TurboEngine 可以把并发提案上限从 3 个提高到 32 个。"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-5",
+              "title": "跨仓库的统一 Agents 视图",
+              "content": [
+                "来自多个仓库的会话都会出现在同一个 Agents 视图中,每个会话都有自己的状态,并行工作的进度一眼就能看清。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "T3 Code 是免费的 MIT 许可控制面,把你已安装的 Agent 放到桌面、网页和手机上,并支持工作树与远程主机。",
+            "HagiCode 是同一层级的工作台,在你运行的 Agent 之外增加 OpenSpec 提案、AI 提交和跨仓库上下文。",
+            "按你需要的入口来选:以手机为主的远程控制选 T3 Code,规范与提交流程选 HagiCode。两者可以在同一台机器上运行。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "T3 Code 是什么?",
+      "answer": "T3 Code 是开源的编程 Agent 控制面。它运行你电脑上已经安装的 Agent,例如 Claude Code 或 Codex,并提供统一的桌面、网页和手机界面。其常见问题称它本身不是 Agent,没有至少一个已安装的 Agent 就无法工作。"
+    },
+    {
+      "question": "T3 Code 免费吗?",
+      "answer": "常见问题称 T3 Code 本身免费,费用由你自己的 Agent 服务商收取。T3 Connect 对每个账号最多 3 台已连接的主机免费,关联付费的 T3 Chat 账号后可以提高这一上限。"
+    },
+    {
+      "question": "HagiCode 和 T3 Code 能用同一个 Agent 吗?",
+      "answer": "可以,前提是该 Agent CLI 已经在这台机器上安装并登录。两者都会启动本地的 CLI,而且两者都没有文档描述与对方的集成。"
+    },
+    {
+      "question": "T3 Code 会把我的代码发到它的服务器吗?",
+      "answer": "常见问题称,代码和提示词会从你的机器直接发送到你选择的服务商。使用 T3 Connect 时,流量经由 Cloudflare 隧道传输,T3 的中继只负责协调连接。"
+    },
+    {
+      "question": "应该先装哪一个?",
+      "answer": "先从你已经在用的 Agent 开始。主要需要远程或手机控制,就选 T3 Code;希望每次改动先有 OpenSpec 提案、最后落成 AI 生成提交信息的提交,就选 HagiCode。"
+    }
+  ]
+}

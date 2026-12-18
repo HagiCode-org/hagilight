@@ -28,6 +28,16 @@ const LEGACY_UPDATED_AT = '2026-10-15T00:00:00.000Z';
 const NEWER_ARTICLE_UPDATED_AT = {
   'antigravity-vs-hagicode': '2026-12-13T00:00:00.000Z',
   'grok-build-vs-hagicode': '2026-12-13T00:00:00.000Z',
+  // Peer platforms (agent control surfaces) added on 2026-12-17.
+  'claude-squad-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'vibe-kanban-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'herdr-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  't3-code-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'orca-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'conductor-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'lody-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'emdash-vs-hagicode': '2026-12-17T00:00:00.000Z',
+  'aq-vs-hagicode': '2026-12-17T00:00:00.000Z',
 };
 const MAX_DESCRIPTION_LENGTH = 155;
 const MIN_TABLE_ROWS = 8;

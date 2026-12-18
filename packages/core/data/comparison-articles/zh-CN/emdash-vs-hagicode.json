@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "emdash-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Emdash 对比 HagiCode:功能与差异",
+    "description": "Emdash 是开源桌面应用,为每个编程 Agent 使用独立 Git worktree 并行运行;HagiCode 是驱动同类 Agent 的桌面端与网页端工作台。对比功能与适用场景。"
+  },
+  "summary": "Emdash 是采用 Apache-2.0 许可的桌面应用,让已安装的编程 Agent 各自在独立的 Git worktree 与分支中并行运行。本文与同层的 HagiCode 对比,说明两者各自适合的场景。",
+  "sections": [
+    {
+      "id": "emdash-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Emdash 是用于并行运行编程 Agent 的开源桌面应用。它会检测你本机已安装的 Agent CLI,为每个 Agent 分配独立的 Git worktree 和分支,还能把 Linear、GitHub、Jira 等工单系统中的任务派给 Agent。HagiCode 同样是驱动已安装 Agent CLI 的桌面端与网页端工作台,因此两者在并行 Agent 工作上重叠最多。区别在于各自围绕 Agent 构建的内容:Emdash 以 worktree、工单和拉取请求为中心,HagiCode 以 OpenSpec 提案、会话、Vault 和提交为中心。",
+            "最需要每个 Agent 有隔离分支、以工单为触发、并能在 SSH 主机上运行 Agent 时,先看 Emdash。希望每个改动先写清规格、并在同一处看到多个仓库的会话时,先看 HagiCode。两者都能启动同一批 Agent CLI,但彼此不交接任务。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-2",
+      "title": "Emdash 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Emdash",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "emdash-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "开源桌面应用,并行运行编程 Agent,每个 Agent 使用独立 worktree 与分支",
+                "驱动你已安装 Agent CLI 的桌面端与网页端工作台"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "macOS、Windows、Linux 桌面应用;未说明网页访问",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与许可",
+                "Apache-2.0 许可;未说明价格;遥测可选",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "自动检测 Claude Code、Codex、Cursor、OpenCode、Amp、Devin、Qwen Code、Droid 与 GitHub Copilot",
+                "它检测并调用的 Agent CLI,例如 Claude Code、Codex 与 Grok Build"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-5",
+              "cells": [
+                "隔离方式",
+                "每个 Agent 在独立的 Git worktree 与分支中运行",
+                "跨项目的并行会话;用户指南未描述每个会话的 worktree"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-6",
+              "cells": [
+                "远程工作",
+                "Agent 可通过 SSH 或 SFTP 在远程机器上运行;密钥与密码保存在系统钥匙串中",
+                "在本地项目文件夹上工作;用户指南未描述远程执行"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-7",
+              "cells": [
+                "工单与审阅",
+                "Linear、GitHub、Jira、GitLab 等工单可派给 Agent;差异、拉取请求与 CI 检查在应用内完成",
+                "项目带 Git 状态、OpenSpec 提案与 AI 生成的提交说明"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-8",
+              "cells": [
+                "规格流程",
+                "README 未描述规格生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版最多 3 个并发提案,TurboEngine 版为 32 个"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-9",
+              "cells": [
+                "数据处理",
+                "本地优先:状态存于本地 SQLite 数据库;代码与对话不会发送到 Emdash 服务器",
+                "不提供模型;模型访问与费用归你登录的服务商"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-10",
+              "cells": [
+                "适合谁",
+                "希望每个 Agent 使用隔离分支、由工单触发运行的开发者",
+                "需要跨仓库推进任务,并希望留下规格与提交记录的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-3",
+      "title": "Emdash 的强项",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "emdash-vs-hagicode-section-3-item-1",
+              "title": "每个 Agent 一个 worktree",
+              "content": [
+                "每个 Agent 都在自己的 Git worktree 与分支中工作,并行运行的改动不会混在一起,运行结束后分支即可用于拉取请求。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-2",
+              "title": "以工单为触发",
+              "content": [
+                "Linear、GitHub、Jira、GitLab、Asana 等工单系统中的问题都可以派给 Agent,适合已经在工单里规划工作的团队。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-3",
+              "title": "经 SSH 运行远程 Agent",
+              "content": [
+                "Agent 可以通过 SSH 或 SFTP 在远程机器上运行,支持 SSH 代理、密钥或密码认证,凭据保存在系统钥匙串中。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-4",
+              "title": "本地状态与可选遥测",
+              "content": [
+                "状态保存在本地 SQLite 数据库中。遥测可选,可在设置中关闭,也可以通过环境变量关闭。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-4",
+      "title": "什么时候选 Emdash,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你希望默认让每个 Agent 都在独立的 worktree 与分支中运行。",
+            "你的工作从 Linear、GitHub、Jira 等工单系统开始。",
+            "你需要通过 SSH 在远程机器上运行 Agent,并希望这一能力开箱即用。",
+            "你希望在同一个应用里完成差异审阅、拉取请求和 CI 检查。",
+            "你不需要为每个改动编写规格说明。"
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望每个改动都从经过校验并会归档的 OpenSpec 提案开始。",
+            "你管理多个仓库,希望用 Monospecs 让一个会话跨越它们。",
+            "你希望用 Vault 笔记和参考文件夹,供会话读取或写入。",
+            "你需要 Microsoft Store 版或 Docker Compose 容器,与桌面版并用。",
+            "你希望由 AI 生成提交说明,并使用内嵌的 Code Server。"
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "以工单驱动、每个 Agent 一个分支作为主要工作方式,这正是 Emdash 的核心设计。",
+            "通过 SSH 连接远程 Agent 主机;用户指南没有把它描述为 HagiCode 的功能。",
+            "无界面的 CI 或一次性脚本任务,这种情况下直接调用 Agent CLI 更合适。",
+            "不接受提案纪律的团队;免费版把并发提案上限定为 3 个。",
+            "机器上还没有安装并登录 Agent CLI,HagiCode 不会替你完成这一步。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-5",
+      "title": "在同一台机器上运行 Emdash 与 HagiCode",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Emdash 与 HagiCode 可以在同一台电脑上运行,因为两者都启动你已安装的 Agent CLI。两者都不管理对方的会话,一方创建的 worktree 也不会被另一方跟踪。",
+            "较清楚的分工是:把工单驱动、每个 Agent 一个分支的运行交给 Emdash,把需要规格的改动交给 HagiCode,并让每个仓库同一时间只由一个工具处理。"
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 从 Emdash 的发布页、Homebrew cask 或对应平台的安装包安装 Emdash。",
+            "2. 安装免费的 HagiCode 桌面版,支持 Windows、macOS 或 Linux。",
+            "3. 安装并登录你使用的 Agent CLI;两个应用都会调用它们,费用照旧。",
+            "4. 每次只把一个仓库交给一个工具处理,确保同一分支不会被两处同时修改。",
+            "5. 在 HagiCode 中把仓库作为项目打开,并为每个会话选择 Agent CLI。",
+            "6. 合并前,分别在各自的界面里检查分支与 worktree。"
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "同时使用前需要确认",
+          "content": [
+            "Emdash 的 Agent 钩子只作用于它自己启动的会话,因此 HagiCode 中的会话不会出现在 Emdash 的状态里。",
+            "HagiCode 不管理 Emdash 的 worktree 与分支,Emdash 也不管理 HagiCode 的提案。",
+            "在 Emdash 中配置的远程 SSH 主机不会共享给 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-6",
+      "title": "HagiCode 在 Emdash 之外增加了什么",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "emdash-vs-hagicode-section-6-item-1",
+              "title": "分支之前的规格",
+              "content": [
+                "Emdash 隔离了分支,但没有描述规格生命周期。HagiCode 的 OpenSpec 提案会被提出、校验、应用并归档,分支合并之后,改动背后的理由仍有记录。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-2",
+              "title": "Agents 工作台与指挥视图",
+              "content": [
+                "Agents 工作台列出你创建的 Agent,包括它们所用的 CLI、模型与健康状态。指挥视图用磁贴展示多个运行中的会话,并可以直接在磁贴上回答它们的提问。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-3",
+              "title": "项目、Monospecs 与 Vault",
+              "content": [
+                "HagiCode 项目可以通过 Monospecs 覆盖多个仓库。Vault 把一个文件夹登记为 Folder、CodeRef 或 Obsidian 类型,供会话读取或写入。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-4",
+              "title": "提交说明与 Code Server",
+              "content": [
+                "HagiCode 根据 Agent 的改动撰写提交说明,并内嵌 Code Server,让你无需离开工作台就能检查编辑内容。"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-5",
+              "title": "按安装方式选择形态",
+              "content": [
+                "你可以按习惯选择:桌面下载包、适合服务器的容器,或 Windows 上的 Store 包。桌面版与容器版免费,Store 包可选一次性购买 TurboEngine。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Emdash 是采用 Apache-2.0 许可的桌面应用,核心是每个 Agent 一个 worktree 与分支,并支持工单与 SSH;HagiCode 是以 OpenSpec 提案和会话为核心的工作台。",
+            "只需要工单驱动、每个 Agent 一个分支的运行方式时,单独使用 Emdash 即可;当每个改动还需要书面提案和提交记录时,再加上 HagiCode。",
+            "Emdash 的价格、托管选项与发布阶段在其 README 中均未说明,决定使用前请查看仓库与发布页。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Emdash 是开源的吗?",
+      "answer": "是。其 README 标明 generalaction/emdash 仓库采用 Apache-2.0 许可。网上存在以其他名称发布的非官方分支,请以上游仓库为准。"
+    },
+    {
+      "question": "Emdash 就是 Conductor 吗?",
+      "answer": "不是。Emdash 常被列为 Conductor 的替代品,但它的 README 描述的是它自己的开源桌面应用。本文没有将它与 Conductor 比较。"
+    },
+    {
+      "question": "Emdash 支持哪些 Agent?",
+      "answer": "README 说明,当 Claude Code、Codex、Cursor、OpenCode、Amp、Devin、Qwen Code、Droid 或 GitHub Copilot 安装在本机时,它会自动检测到。"
+    },
+    {
+      "question": "Emdash 能在远程服务器上运行 Agent 吗?",
+      "answer": "可以。README 描述了经 SSH 与 SFTP 的远程工作,支持 SSH 代理、密钥或密码认证。"
+    },
+    {
+      "question": "Emdash 与 HagiCode 能一起用吗?",
+      "answer": "可以,在同一台电脑上即可,因为两者都启动已安装的 Agent CLI。两者互不读取对方的会话,请让每个仓库同一时间只交给一个工具。"
+    }
+  ]
+}

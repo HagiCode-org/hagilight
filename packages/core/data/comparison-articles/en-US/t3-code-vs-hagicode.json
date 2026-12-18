@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "t3-code-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "T3 Code vs HagiCode: Features and Comparison",
+    "description": "T3 Code is an open-source control plane for installed coding agents, reached from desktop, web or phone. Compare features, platforms and fit with HagiCode."
+  },
+  "summary": "T3 Code is an MIT-licensed control plane that runs the coding agents already on your computer and lets you steer them from a desktop, browser or phone. HagiCode is a workbench at the same layer. This page compares the two and shows how both can run on one machine.",
+  "sections": [
+    {
+      "id": "t3-code-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "T3 Code is an open-source control plane for coding agents. It runs the agents already installed and signed in on your machine, such as Claude Code, Codex or OpenCode, and gives them one interface on desktop, web, iOS and Android. HagiCode is also a desktop and web workbench for agent CLIs, so the two sit at the same layer and neither one runs inside the other.",
+            "Pick T3 Code when you want one remote-friendly control surface across many agents, with phone approvals and a free, MIT-licensed codebase. Pick HagiCode when each change should begin as a written proposal and end as a reviewed commit, with notes and multi-repository context kept alongside. Both can drive the same installed agent CLIs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-2",
+      "title": "T3 Code vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "T3 Code",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Open-source control plane that drives installed coding agents from desktop, web and phone",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Desktop app for macOS, Windows and Linux, a web app, iOS and Android apps, and a t3 command that starts the server",
+                "Desktop app for Windows, macOS and Linux, a web client, a Docker Compose container and a Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Source is MIT licensed; the FAQ says the product costs nothing and you pay your agent providers; T3 Connect is free for up to 3 host machines",
+                "Desktop and Container editions are free; the Store edition is free with an optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx and any ACP agent",
+                "Agent CLIs you install and select per session, such as Claude Code, Codex and Grok Build"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Model and provider access",
+                "Does not resell tokens; drives the subscriptions and API setups you already have",
+                "Hosts no models; uses whatever agent CLI is signed in, so cost stays with the provider"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Parallel work and isolation",
+                "Several threads run side by side, and each thread can use its own git worktree",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Remote and mobile use",
+                "A host computer runs the agents; phone and browser connect over T3 Connect, LAN or Tailscale, and the host must stay awake",
+                "Desktop and web clients; the workbench header has a button that shows a QR code for opening it on a phone, and the user docs describe no native phone app"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Approval and planning",
+                "Permission modes (Supervised, Auto-accept edits, Auto, Full access) set per thread; no proposal lifecycle is described",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Git and commit handling",
+                "Review the diff, then commit, push and open a pull request from the app; integrates with GitHub, GitLab, Gitea and other hosts",
+                "AI-composed commits, Git management, GitHub integration and an embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Setup effort",
+                "Install the app or run npx t3@latest, then sign in to at least one agent first",
+                "Install HagiCode Desktop, with a working, signed-in agent CLI already on the machine"
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-2-row-11",
+              "cells": [
+                "Best for",
+                "Developers who want one fast, remote-capable interface across many agents, with phone approvals",
+                "Developers who want a GUI, a spec discipline and a commit workflow over the agent CLIs they already use"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-3",
+      "title": "What T3 Code does well",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-1",
+              "title": "One interface across many agents",
+              "content": [
+                "The README says you can change models in the middle of a thread and let one agent hand a task to another. It lists Claude Code, Codex, OpenCode and several more, and any ACP-compatible agent can be added."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-2",
+              "title": "Phone and remote control",
+              "content": [
+                "A host computer runs the agents while the iOS and Android apps approve steps and steer threads. T3 Connect links machines without router port-forwarding, and the FAQ calls the phone a remote control for the host."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-3",
+              "title": "Worktrees and hosted source control",
+              "content": [
+                "Each thread can work in its own worktree. The source control docs connect GitHub, GitLab, Forgejo, Gitea, Bitbucket, Azure DevOps and Linear or Jira to clone repositories, review pull requests and watch CI."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-3-item-4",
+              "title": "Permission modes that an administrator can cap",
+              "content": [
+                "Permission modes can be set per thread, from Supervised to Full access. An administrator can cap the modes available through a managed policy, and subagent approval requests appear in the parent conversation."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-4",
+      "title": "When to choose T3 Code, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want one control surface across many agents, including ones HagiCode does not list, such as Kiro or any ACP agent.",
+            "You want to approve steps and steer threads from a phone while the agents run on a home machine or a server.",
+            "You want an MIT-licensed codebase that you can fork under your own name.",
+            "You run agents on several remote machines and want them to appear in one place through T3 Connect, LAN or Tailscale.",
+            "A written proposal and a commit workflow for each change are more process than you need."
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want each change to start from an OpenSpec proposal that is validated and archived afterwards.",
+            "You want AI-composed commit messages and an embedded Code Server beside the agent's edits.",
+            "You want Vault notes that later sessions reuse, and Monospecs for work that spans repositories.",
+            "You want a Docker Compose or Microsoft Store edition next to the desktop app.",
+            "You want an Agents view that lists concurrent sessions across repositories, each with its status."
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "You want a phone app as the main control surface; T3 Code ships native iOS and Android apps, and HagiCode's docs describe none.",
+            "You want remote hosts to be the centre of the setup; T3 Connect is built for exactly that.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "It needs at least one agent CLI installed and signed in first, because HagiCode does not install or update it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-5",
+      "title": "Using T3 Code together with HagiCode",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Both products start the agent CLIs already installed on your machine, so one sign-in per agent can serve either of them. Neither product installs the other, and the docs of both describe no built-in link between them.",
+            "Repositories stay ordinary Git repositories, so either tool can work in the same checkout. The repository history is the shared record; the two session lists are separate."
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install and sign in to one agent CLI, for example Claude Code with `claude auth login`.",
+            "2. Install HagiCode Desktop (free) for Windows, macOS or Linux.",
+            "3. Install T3 Code, or run `npx t3@latest` once to try it, and open the same repository.",
+            "4. Use HagiCode for OpenSpec proposals and AI commits, and T3 Code when you want to steer a thread from a phone.",
+            "5. Check the branch in Git before you switch tools, since neither tool hands its session to the other.",
+            "6. Remove either app at any time; the agent CLI and the repository stay as they were."
+          ]
+        },
+        {
+          "id": "t3-code-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "What to expect side by side",
+          "content": [
+            "Model usage is billed by the provider behind each agent, not by either app.",
+            "T3 Code's phone control needs its host computer to stay awake, as its remote access docs say.",
+            "T3 Code sends basic usage events unless you set T3CODE_TELEMETRY_ENABLED=false or DO_NOT_TRACK=1; HagiCode's telemetry is not covered by this page."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond T3 Code",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-1",
+              "title": "OpenSpec proposals before the diff",
+              "content": [
+                "Permission modes decide when an agent may act. An OpenSpec proposal decides why a change is made: it is written, validated, applied and archived, so the reasoning stays on record after the thread is closed."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-2",
+              "title": "AI-composed commits and Code Server",
+              "content": [
+                "HagiCode drafts the commit message from the agent's changes, and the embedded Code Server opens the project in an editor without leaving the workbench."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-3",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets one session cover several repositories at once. Vault keeps notes and reference projects that later sessions can read."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-4",
+              "title": "Editions and the free limits",
+              "content": [
+                "HagiCode ships as a desktop app, a Docker Compose container and a Microsoft Store edition. The desktop and container editions are free, and TurboEngine raises the concurrent proposal limit from 3 to 32."
+              ]
+            },
+            {
+              "id": "t3-code-vs-hagicode-section-6-item-5",
+              "title": "One Agents view across repositories",
+              "content": [
+                "Sessions from several repositories appear in one Agents view, each with its own status, so a batch of parallel work can be checked at a glance."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3-code-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "t3-code-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "T3 Code is a free, MIT-licensed control plane that puts your installed agents on desktop, web and phone, with worktrees and remote hosts.",
+            "HagiCode is a workbench at the same layer that adds OpenSpec proposals, AI-composed commits and cross-repository context around the agents you run.",
+            "Choose by the surface you need: phone-first remote control points to T3 Code, and a spec and commit workflow points to HagiCode. Both can run on one machine."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is T3 Code?",
+      "answer": "T3 Code is an open-source control plane for coding agents. It runs the agents already installed on your computer, such as Claude Code or Codex, and gives you one interface for desktop, web and phone. Its FAQ says it is not an agent itself and does not work without at least one installed agent."
+    },
+    {
+      "question": "Is T3 Code free?",
+      "answer": "The FAQ says T3 Code costs nothing, and you pay your own agent providers. T3 Connect is free for up to 3 connected host machines per account, and a linked paid T3 Chat account raises that limit."
+    },
+    {
+      "question": "Can HagiCode and T3 Code use the same agent?",
+      "answer": "Yes, if the agent CLI is installed and signed in on the machine. Both start the local CLI, and neither product documents an integration with the other."
+    },
+    {
+      "question": "Does T3 Code send my code to its servers?",
+      "answer": "The T3 Code FAQ says code and prompts go directly from your machine to the provider you chose. With T3 Connect, traffic runs over a Cloudflare tunnel, and T3's relay only coordinates the link."
+    },
+    {
+      "question": "Which should I install first?",
+      "answer": "Start with the agent you already use. Choose T3 Code if you mainly want remote or phone control; choose HagiCode if each change should begin as an OpenSpec proposal and end in an AI-composed commit."
+    }
+  ]
+}

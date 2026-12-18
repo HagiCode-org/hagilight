@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "orca-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Orca 对比 HagiCode:功能与差异",
+    "description": "Orca 是免费的 MIT 许可桌面 IDE,在 git worktree 中运行命令行编程 Agent,并支持机器人与远程运行。对比功能与适用场景。"
+  },
+  "summary": "Orca 是开源的桌面 IDE,可以并排运行多个命令行编程 Agent,每个任务各占一个 git worktree,并支持机器人和远程运行时。HagiCode 是同一层级的工作台。本文对比两者的功能,并说明各自适合的场景。",
+  "sections": [
+    {
+      "id": "orca-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Orca 是开源的桌面 IDE,用来同时运行 Claude Code、Codex、Grok 等编程 Agent。每个任务都有自己的 git worktree、终端和浏览器标签页,项目方称该应用在 macOS、Windows 和 Linux 上免费。HagiCode 是同一层级的桌面与 Web 工作台,两者互不依赖。",
+            "当你希望 Slack、Linear 或 GitHub 的事件直接启动 Agent 工作,并且需要在 SSH 主机或云虚拟机上远程运行时,选 Orca。当工作应当先写成 OpenSpec 提案、最后落成 AI 生成提交信息的改动时,选 HagiCode。两者都可以驱动同一台机器上已安装的 Agent CLI。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-2",
+      "title": "Orca 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Orca",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "orca-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "开源桌面 IDE,可并排运行多个编程 Agent,支持聊天视图或终端视图",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "桌面应用支持 macOS、Windows、Linux;另有 Remote Orca Server,以及 iOS 和 Android 配套应用",
+                "桌面版支持 Windows、macOS、Linux;另有 Docker Compose 容器版和 Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与授权",
+                "免费开源,采用 MIT 许可;需自备 Agent 订阅;页面链接了企业版页面,其他付费档位未说明",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "任何能在终端运行的 CLI Agent;README 列出 Claude Code、Codex、Grok、Cursor、GitHub Copilot、OpenCode 等",
+                "你安装的 Agent CLI,会话中逐个选择,例如 Claude Code、Codex、Grok Build"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-5",
+              "cells": [
+                "模型与服务商",
+                "不托管模型,需自备 Claude Code、Codex 或 OpenCode 的订阅",
+                "不托管模型,沿用 Agent CLI 已登录的账号,费用仍归服务商"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-6",
+              "cells": [
+                "并行与隔离",
+                "每个任务都有自己的 git worktree、终端和浏览器标签页;工作 Agent 各自在独立工作区中运行",
+                "多个会话跨仓库同时运行,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-7",
+              "cells": [
+                "自动化与触发",
+                "由 Slack、Linear 或 GitHub 启动的机器人,以及按计划或在拉取请求、检查失败、Webhook 时触发",
+                "用户指南中有计划任务;本文对照的用户文档中未描述由聊天触发的机器人"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-8",
+              "cells": [
+                "远程与手机",
+                "Remote Orca Server、SSH 主机和按工作区分配的云虚拟机;手机应用用于提醒和聊天回复",
+                "桌面与 Web 客户端;顶栏有一个手机二维码按钮,可用手机打开;用户文档中没有介绍原生手机应用"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-9",
+              "cells": [
+                "规范与规划流程",
+                "可审阅差异、在具体改动行上添加备注并回传给 Agent;未描述提案的生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个提案,TurboEngine 提升到 32 个"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Git 与提交",
+                "根据差异起草提交信息和拉取请求,并把失败的检查或审阅评论回传给 Agent 修复",
+                "AI 生成提交信息、Git 管理、GitHub 集成,并内置 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-11",
+              "cells": [
+                "最适合",
+                "在多台机器上运行大量 Agent,并希望机器人能从 Issue 和聊天中接任务的开发者",
+                "想在已有的 Agent CLI 之上获得图形界面、规范流程和提交工作流的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-3",
+      "title": "Orca 的强项",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "orca-vs-hagicode-section-3-item-1",
+              "title": "从 Issue 跟踪器启动的机器人",
+              "content": [
+                "README 描述的用法是:在 Slack、Linear 或 GitHub 中请机器人修一个 Bug,之后回到一个拉取请求。机器人运行在你自己的 Claude Code 或 Codex 上,计划和触发器也可以在工作日或拉取请求创建时启动它。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-2",
+              "title": "每个 Agent 都可选聊天视图或原始终端",
+              "content": [
+                "任何 Agent 都可以在 Chat UI 中运行,也可以直接以原始 CLI 运行。根据文档,对话可以在两者之间切换而不丢失上下文。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-3",
+              "title": "笔记本合上后仍能继续的远程运行",
+              "content": [
+                "可以配对 Remote Orca Server,使用 SSH 主机,或给某个 worktree 分配独立的云虚拟机。README 称笔记本休眠后 Agent 仍会继续运行。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-4",
+              "title": "回传给 Agent 的审阅备注",
+              "content": [
+                "可以在具体的改动行上添加备注并发送给 Agent。失败的检查和拉取请求的审阅评论也能以同样的方式回传,修复工作留在同一个线程里。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-4",
+      "title": "什么时候选 Orca,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你希望 Slack、Linear 或 GitHub 的事件直接启动 Agent 工作,并以拉取请求的形式返回结果。",
+            "你在 SSH 主机或云虚拟机上运行工作 Agent,希望笔记本合上后它们仍能继续。",
+            "你想要一个采用 MIT 许可、带社区插件目录的开源 IDE。",
+            "你希望在同一个应用里,有的 Agent 用聊天视图,有的直接用原始终端。",
+            "你希望 Agent 能通过命令行创建 worktree 并启动工作 Agent。"
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望每次改动都从 OpenSpec 提案开始,事后再校验并归档。",
+            "你希望 Agent 改动旁边就有 AI 生成的提交信息和 Code Server 编辑器。",
+            "你想用 Vault 笔记和 Monospecs 在多个仓库之间保留上下文。",
+            "你希望在桌面版之外,还有 Microsoft Store 版或 Docker Compose 版可选。",
+            "你希望在一个 Agents 视图里看到跨仓库的并发会话,并掌握每个会话的状态。"
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "你希望由聊天消息或 Issue 跟踪器启动 Agent;HagiCode 的用户文档没有描述这类机器人。",
+            "你希望把 SSH 主机或云虚拟机上的远程运行作为内置功能;这正是 Orca 更强的地方。",
+            "不想引入提案和规范流程的团队;免费版同时最多 3 个提案。",
+            "需要先装好并登录至少一个 Agent CLI,因为 HagiCode 不负责安装或更新它。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-5",
+      "title": "把 Orca 和 HagiCode 一起用",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Orca 和 HagiCode 都会启动你机器上已经安装的 Agent CLI。Orca 的 worktree 就是普通的 git worktree,因此在一个工具里打开的仓库,也可以在另一个工具里打开。",
+            "两者之间没有内置的联动,在一个工具里启动的会话,在另一个工具里看不到。仓库和它的分支是两者共同的记录。"
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 从 orca.dev 或它的 GitHub 发布页安装 Orca,并登录你打算使用的 Agent。",
+            "2. 安装 HagiCode Desktop(免费),支持 Windows、macOS 或 Linux。",
+            "3. 机器人驱动的运行和远程 worktree 用 Orca,OpenSpec 提案和 AI 提交用 HagiCode。",
+            "4. 只有当另一个工具已经提交或暂存了它的改动,才在第二个工具中打开同一个仓库。",
+            "5. 手动把任务从一个工具转到另一个之前,先在 Git 中检查分支和 worktree。",
+            "6. 随时可以卸载任一应用;Agent CLI 和仓库都保持原样。"
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "并排使用时需要注意",
+          "content": [
+            "模型用量由各 Agent CLI 背后的服务商计费,与这两个应用无关。",
+            "Orca 的手机配套应用与一个已配对的 Orca 实例相连,因此它配对的那个实例必须处于运行状态。",
+            "Orca 的 Design Mode 和 Computer Use 功能会操作浏览器和桌面应用,开启之前请先检查它们的权限。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-6",
+      "title": "HagiCode 在 Orca 之外增加了什么",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "orca-vs-hagicode-section-6-item-1",
+              "title": "差异之前先有 OpenSpec 提案",
+              "content": [
+                "Orca 的审阅备注和检查反馈针对的是已经完成的差异。OpenSpec 提案排在更前面:它被编写、校验、应用并归档,因此每次改动背后的计划都有记录可查。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-2",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "HagiCode 会根据 Agent 的改动起草提交信息,内嵌的 Code Server 让你不离开工作台就能在编辑器中打开项目。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-3",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个会话覆盖多个仓库,Vault 则保存笔记和参考项目,供之后的会话取用。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-4",
+              "title": "三种版本形态",
+              "content": [
+                "HagiCode 提供桌面应用、Docker Compose 容器和 Microsoft Store 版本。桌面版和容器版免费;Store 版可选一次性购买的 TurboEngine。"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-5",
+              "title": "免费版的上限写在明处",
+              "content": [
+                "免费版允许 3 个并发 OpenSpec 提案,TurboEngine 可以把这一上限提高到 32 个。这些数字写在产品自己的文档中,团队开工前就能据此安排工作。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Orca 是免费的 MIT 许可桌面 IDE,在 worktree 中运行多个命令行 Agent,并增加了机器人、远程运行和手机配套应用。",
+            "HagiCode 是同一层级的工作台,在你运行的 Agent 之外增加 OpenSpec 提案、AI 提交和跨仓库上下文。",
+            "需要机器人触发的工作和远程运行时,Orca 更合适;需要规范驱动、最终落成经过审阅提交的改动时,HagiCode 更合适。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Orca 免费吗?",
+      "answer": "Orca 官网称它在 macOS、Windows 和 Linux 上免费开源,采用 MIT 许可。你仍需自备 Agent 订阅。页面链接了企业版页面,其他付费档位在所查看的页面中没有说明。"
+    },
+    {
+      "question": "Orca 支持哪些 Agent?",
+      "answer": "任何能在终端中运行的命令行 Agent。README 列出了 Claude Code、Codex、Grok、Cursor、GitHub Copilot、OpenCode 等。"
+    },
+    {
+      "question": "Orca 会隔离并行任务吗?",
+      "answer": "会。每个任务都有自己的 git worktree,文档称每个 worktree 都是真正的 git worktree,因此在其中可以直接使用普通的 git 命令。"
+    },
+    {
+      "question": "HagiCode 和 Orca 能用同一个 Agent 吗?",
+      "answer": "可以,前提是该 Agent CLI 已在这台机器上安装并登录。两者都会启动本地的 CLI。两个产品之间没有内置的集成,各自管理各自的会话。"
+    },
+    {
+      "question": "Orca 成熟吗?",
+      "answer": "仓库采用 MIT 许可,通过发布页提供更新日志,并且在持续更新。文档没有给出正式的稳定性声明,因此团队推广前请先查看发布说明。"
+    }
+  ]
+}

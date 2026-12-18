@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "claude-squad-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Claude Squad 对比 HagiCode:功能与差异",
+    "description": "Claude Squad 是用 tmux 和 git worktree 并行运行多个编程 Agent 的终端工具;HagiCode 是图形化工作台。对比功能、许可与适用场景。"
+  },
+  "summary": "Claude Squad 是一个开源终端工具,每个任务使用独立的 git worktree 并行运行多个编程 Agent。HagiCode 是与它处于同一层的桌面与 Web 工作台。本文对比功能、许可与适用场景,并说明两者如何驱动同一套 Agent CLI。",
+  "faq": [
+    {
+      "question": "Claude Squad 免费吗?",
+      "answer": "Claude Squad 以 AGPL-3.0 开源,README 没有写明付费版本。每个 Agent CLI(例如 Claude Code 或 Codex)的模型访问仍由其服务商计费。"
+    },
+    {
+      "question": "Claude Squad 怎么安装?",
+      "answer": "执行 `brew install claude-squad` 并把可执行文件链接为 `cs`,或使用 README 中的 curl 安装脚本。安装前需要先装好 tmux 和 GitHub CLI(`gh`)。"
+    },
+    {
+      "question": "Claude Squad 和 HagiCode 能用在同一个仓库上吗?",
+      "answer": "可以,前提是两者各自使用独立的分支或 worktree。两者都启动你已安装的 Agent CLI,官方资料中没有记载两者之间的集成,也互不读取对方的会话状态。"
+    },
+    {
+      "question": "Claude Squad 支持哪些操作系统?",
+      "answer": "README 没有写明支持的操作系统。使用前请先在你的平台上试用,并查看仓库中的最新说明。"
+    },
+    {
+      "question": "Claude Squad 和 HagiCode 该选哪个?",
+      "answer": "想要一个轻量终端工具并行运行多个 Agent,用 Claude Squad 即可。需要图形界面、Agents 视图、OpenSpec 提案和围绕同一批 Agent 的 AI 提交时,再选择 HagiCode。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "claude-squad-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Claude Squad 是一个终端应用,用 `cs` 命令启动,可以同时运行多个本地编程 Agent。每个任务有自己的 tmux 会话和 git worktree,因此 Agent 不会改到同一份代码副本。HagiCode 是与它处于同一层的桌面与 Web 工作台:同样运行多个 Agent 会话,但另外提供图形界面、OpenSpec 提案和提交工具。两者都不替代底层的 Agent CLI。",
+            "如果只需要一个终端和几个并行 Agent,Claude Squad 是采用 AGPL-3.0 的小而专注的工具。需要可视化的 Agents 视图、为每项改动编写提案,以及围绕同一批 Agent 生成提交信息时,再选择 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-2",
+      "title": "Claude Squad 与 HagiCode 概览对比",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比维度",
+            "Claude Squad",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "用 `cs` 启动的 Go 终端应用,管理多个本地 Agent 会话",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "终端界面;README 未写明支持的操作系统;可用 Homebrew 或 curl 脚本安装",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与许可",
+                "以 AGPL-3.0 开源;README 未写明付费版本",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "README 中为 Claude Code(默认)、Codex、Gemini 和 Aider;仓库描述另外列出 OpenCode 和 Amp",
+                "多种 Agent CLI,例如 Claude Code、Codex 和 Grok Build,均由你自行安装并登录"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-5",
+              "cells": [
+                "并行与隔离",
+                "每个任务一个 tmux 会话和一个 git worktree,多个 Agent 同时运行",
+                "跨仓库同时运行多个会话,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-6",
+              "cells": [
+                "审阅与提交",
+                "预览与差异标签页;在列表中按一个键即可提交并推送到 GitHub",
+                "AI 生成提交信息、Git 管理、GitHub 集成,并内嵌 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-7",
+              "cells": [
+                "规格与规划",
+                "README 中没有提案生命周期的说明",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个,购买 TurboEngine 后 32 个"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-8",
+              "cells": [
+                "远程与移动使用",
+                "在运行 tmux 的机器上使用;README 未说明远程或移动端访问",
+                "桌面与 Web 工作台;可用 Docker Compose 容器运行在服务器上"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-9",
+              "cells": [
+                "适合谁",
+                "想用轻量终端工具在同一项目上运行多个 Agent 的开发者",
+                "同时处理多个任务或仓库,并希望有图形界面和规格约束的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-3",
+      "title": "Claude Squad 擅长的部分",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-1",
+              "title": "每个任务独立的 worktree",
+              "content": [
+                "每个会话在自己的 tmux 会话之上,还有独立的 git worktree 和分支,因此并行的 Agent 不会在同一份代码里互相冲突。README 把这种隔离方式作为避免任务冲突的做法。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-2",
+              "title": "关闭终端后会话仍在运行",
+              "content": [
+                "tmux 让每个 Agent 在终端窗口关闭后继续运行。按 `ctrl-q` 分离,之后用 `Enter` 或 `o` 重新连接,因此长时间的任务不依赖某一个打开的窗口。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-3",
+              "title": "推送前先审阅",
+              "content": [
+                "预览与差异标签页展示每个会话的改动。推送前可以检出或暂停会话,在会话列表中按一个键即可提交并推送到 GitHub。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-4",
+              "title": "命名配置与启动选项",
+              "content": [
+                "配置文件 `~/.claude-squad/config.json` 可设置 `default_program` 和一组命名的 profile,创建会话时通过选择器挑选。README 中 `-y` 自动接受模式被标注为实验性功能。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-4",
+      "title": "什么时候选 Claude Squad,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你想要一个小型终端工具,在 tmux 之上增加并行的 Agent。",
+            "你平时就通过 SSH 或在 tmux 里工作,不需要图形界面。",
+            "你运行 Claude Code、Codex、Gemini 或 Aider,希望用一个终端列表切换它们。",
+            "你接受以 AGPL-3.0 作为所用工具的许可证。",
+            "你更想用 shell 命令和配置文件管理流程,而不是提案系统。"
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你想要一个图形界面,用 Agents 视图列出每个会话及其状态。",
+            "你希望每项改动都从一份经过校验并在之后归档的 OpenSpec 提案开始。",
+            "你希望跨多个仓库生成 AI 提交信息,并在会话旁边使用 Code Server。",
+            "你希望用 Vault 笔记和 Monospecs 在会话和仓库之间传递上下文。",
+            "你希望使用桌面应用或 Docker 容器,而不是终端配置。"
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的情况",
+          "content": [
+            "你只需要一个终端和几个 Agent;Claude Squad 安装和运行都更轻。",
+            "你的团队不想要提案和规格约束;免费版也将同时进行的提案限制为 3 个。",
+            "HagiCode 不会安装或更新 Agent CLI,需要先自行安装并登录。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-5",
+      "title": "Claude Squad 与 HagiCode 如何一起使用",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "两者都启动你已安装并登录的 Agent CLI。两者都不提供模型,官方资料中也没有记载两者之间的集成,因此它们是并排使用的工具,而不是同一套技术栈。",
+            "在同一个仓库上要把两者的工作分开:各自使用独立的分支或 worktree,避免两者的改动落在同一批文件上。"
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 安装并登录你要用的 Agent CLI,例如 Claude Code 或 Codex,确认它能在终端中运行。",
+            "2. 用 Homebrew 或 curl 脚本安装 Claude Squad,确保已装好 tmux 和 gh,然后在仓库中启动 `cs`。",
+            "3. 安装 HagiCode 桌面版(免费)或运行其 Docker 容器,并打开同一个仓库。",
+            "4. 在 HagiCode 中为会话选择同一个 Agent CLI,并使用与 Claude Squad 任务不同的分支。",
+            "5. 提交前分别在两个工具的界面中检查改动,因为两者都可能写入同一个仓库。",
+            "6. 随时可以停止任一工具;仓库仍然是普通的 Git 仓库。"
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "两者如何配合",
+          "content": [
+            "可以并行使用:两者都可以在同一台机器上驱动同一个已安装的 Agent CLI。",
+            "互不共享:据官方资料所示,两者都不读取对方的会话状态,因此配置和会话彼此独立。",
+            "未说明:README 没有说明 Claude Squad 在 Windows 上的表现,依赖前请先在该平台上确认。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-6",
+      "title": "HagiCode 在 Claude Squad 之外增加的能力",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-1",
+              "title": "跨仓库的 Agents 视图",
+              "content": [
+                "Claude Squad 把会话列在同一个终端里。HagiCode 可以跨仓库运行多个会话,在 Agents 视图中逐个显示状态,并用同一种工具调用布局展示每个 Agent。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec 提案",
+              "content": [
+                "worktree 能把改动隔开,却不记录改动的原因。OpenSpec 提案会在仓库中被编写、校验、应用和归档,因此理由能够比会话活得更久。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-3",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "Super Commit 读取当前改动,按 Conventional Commits 生成提交信息,也适用于多个仓库。内嵌的 Code Server 让你无需离开工作台即可检查改动。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-4",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个会话跨越清单文件中列出的多个仓库。Vault 保存笔记和参考项目,它们比任何单个会话都更持久。"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-5",
+              "title": "版本形态与免费限制",
+              "content": [
+                "HagiCode 提供桌面应用、Docker Compose 容器和 Microsoft Store 版。桌面版和容器版免费;Store 版免费,可选一次性购买 TurboEngine,购买后 OpenSpec 并发上限由 3 提高到 32。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Claude Squad 是一个轻量的开源终端工具,用于并行运行多个 Agent,每个 Agent 有自己的 worktree 和 tmux 会话。",
+            "HagiCode 是与它处于同一层的图形化工作台,在同一批 Agent CLI 之上增加 Agents 视图、提案和提交工具。",
+            "如果终端就够用,Claude Squad 是合适的选择;先确认你的平台,因为 README 没有写明支持的系统。"
+          ]
+        }
+      ]
+    }
+  ]
+}

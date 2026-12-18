@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "lody-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Lody vs HagiCode: Features and Comparison",
+    "description": "Lody is a shared workspace that connects machines and runs agents for a team; HagiCode is a workbench for agents on your own machine. Compare them."
+  },
+  "summary": "Lody is a shared workspace that connects your machines and lets a team run and share coding agents. This page compares it with HagiCode, a peer workbench at the same layer, and shows where each one fits.",
+  "sections": [
+    {
+      "id": "lody-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Lody is a shared workspace for the coding agents a team already uses. You connect machines, bring agents in through ACP, share conversations with teammates and send work from a desktop app, the CLI, the web or a phone. HagiCode sits at the same layer: it is a desktop and web workbench that starts the Agent CLIs installed on your machine, such as Claude Code or Codex, and organises the work around them with sessions, OpenSpec proposals and commits. It does not host models.",
+            "Choose Lody when the priority is agents shared across several machines and approved from a phone. Choose HagiCode when each change should begin as a proposal and the sessions of several repositories should sit in one view. Both can start the same installed CLIs, but neither hands work to the other."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-2",
+      "title": "Lody vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Lody",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "lody-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "A shared workspace that connects machines and lets a team run and share coding agents",
+                "A desktop and web workbench that drives the Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Desktop app for macOS, Windows and Linux; CLI by installer script or npm; iOS and Android clients still in development",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Pricing not stated in the README; source under the Apache License 2.0",
+                "Desktop and Container free; Store edition free with an optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Claude Code, Codex, Kimi, OpenCode, or any ACP-compatible agent",
+                "Agent CLIs it detects and calls, such as Claude Code, Codex and Grok Build"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Where work runs",
+                "Machines you connect; sessions can get their own Git worktrees, and default behaviour is not stated",
+                "Local project folders on the machine running HagiCode; per-session worktrees are not described in the user guide"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Team sharing",
+                "Built around sharing: machines and conversations become visible to teammates once the owner shares them",
+                "Context kept in Vault notes and Monospecs; sharing live sessions with teammates is not described in the user guide"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Mobile and remote",
+                "Mobile clients with notifications, permission approvals and iOS Live Activities, under active development",
+                "Desktop and web surfaces; no mobile client appears in the sources reviewed"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Spec and review workflow",
+                "No spec lifecycle described in the README",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Maturity",
+                "The README says full local-first support is still in progress and mobile clients are being built",
+                "Desktop, container and Store editions are documented in the user guide, with limits listed per edition"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Best for",
+                "Teams that want agents shared across machines with approvals on a phone",
+                "Developers running several tasks across repositories who want a spec and a commit record for each change"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-3",
+      "title": "What Lody does well",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "lody-vs-hagicode-section-3-item-1",
+              "title": "Shared machines and conversations",
+              "content": [
+                "Lody lets you connect a machine and share it with your workspace, so teammates can follow the same conversations. A machine stays private until its owner shares it."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-2",
+              "title": "Approvals from a phone",
+              "content": [
+                "The mobile clients add notifications, permission approvals and iOS Live Activities, so an agent waiting for an answer does not need you at the desk. The README marks these clients as still under active development."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-3",
+              "title": "Any ACP agent can join",
+              "content": [
+                "Lody reaches agents through the Agent Client Protocol, so any ACP-compatible agent can join the workspace, not only the ones it names first."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-4",
+              "title": "A daemon that stays running",
+              "content": [
+                "The installer registers a daemon that starts at login or boot where the platform supports it, and Lody can update that daemon remotely on macOS and Linux."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-4",
+      "title": "When to choose Lody, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "Your team wants one shared workspace where agents run on several connected machines.",
+            "You want to approve an agent's permission requests from a phone.",
+            "You need an ACP agent on a machine that HagiCode does not drive.",
+            "You accept the README's current scope, including local-first support that is still being finished.",
+            "You do not need a written spec before each change."
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want each change to start from an OpenSpec proposal that is validated and archived.",
+            "You run several sessions across repositories and want to see them in the Agents view or the Command View.",
+            "You want AI-composed commit messages and an embedded Code Server beside the agent.",
+            "You want Vault notes and Monospecs to carry context from one session to the next.",
+            "You want a Windows, macOS or Linux desktop app, a Docker Compose container or the Microsoft Store edition."
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "A team whose core need is live agents shared across machines, which is the design centre of Lody.",
+            "Approving agent permissions from a phone; the sources reviewed do not describe a HagiCode mobile client.",
+            "Unattended automation with no interface; running the agent CLI directly is simpler.",
+            "Anyone who wants to skip proposal discipline; free editions cap concurrent proposals at 3.",
+            "A machine without an installed and signed-in Agent CLI, since HagiCode does not install it for you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-5",
+      "title": "Using Lody side by side with HagiCode",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Lody and HagiCode can share one computer because both start the agent CLIs you installed. Neither reads the other's sessions, and neither configures the other.",
+            "A clear split is to give long, shared or phone-approved work to Lody, and changes that need a spec and a record to HagiCode, with each repository owned by one tool at a time."
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Lody from lody.ai or its installer, then connect the machines you want to share.",
+            "2. Install the Agent CLIs you use and sign in to each one separately.",
+            "3. Install the free HagiCode Desktop for Windows, macOS or Linux.",
+            "4. Give every task one owner, either a Lody session or a HagiCode session, never both at once.",
+            "5. Use a separate Git branch or worktree for each tool so their edits do not collide.",
+            "6. Leave your Agent CLI sign-ins where they are; both tools use them the same way as before."
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "Before running both",
+          "content": [
+            "Sessions run in HagiCode keep working as usual, including parallel sessions, OpenSpec proposals, AI commits, Code Server, Vault and Monospecs.",
+            "Lody's shared conversations and phone approvals do not appear inside HagiCode, and HagiCode's proposals do not appear inside Lody.",
+            "Both tools keep your repositories as ordinary Git repositories, so stopping either one needs no migration."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Lody",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "lody-vs-hagicode-section-6-item-1",
+              "title": "OpenSpec proposals for each change",
+              "content": [
+                "Lody's README describes sharing and dispatch, not a spec lifecycle. HagiCode places an OpenSpec proposal above the session: it is written, validated, applied and archived, so the reason for a change outlives the chat."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-2",
+              "title": "Agents workspace and Command View",
+              "content": [
+                "The Agents workspace manages the agents you create, with their CLI, model and health check. Command View puts several running sessions on a tile wall where you can answer their questions in place."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-3",
+              "title": "Projects, Monospecs and Vault",
+              "content": [
+                "A HagiCode project can span several repositories through Monospecs. Vault registers folders as Folder, CodeRef or Obsidian vaults that sessions may read or write."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-4",
+              "title": "Commit messages and Code Server",
+              "content": [
+                "HagiCode composes commit messages from what the agent changed and embeds Code Server, so you can check the edits without leaving the workbench."
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-5",
+              "title": "Three ways to install",
+              "content": [
+                "HagiCode ships as a desktop app, a Docker Compose container and a Microsoft Store edition. The desktop and container editions are free, and the Store edition has an optional one-time TurboEngine purchase."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Lody is a shared workspace that connects machines and sends agent work from desktop, CLI, web or phone; HagiCode is a workbench that drives installed agents on one machine.",
+            "The two sit at the same layer, so choose by the shape of the task and give each task a single owner.",
+            "Check each product's current price and mobile status yourself, because the sources reviewed do not state final prices."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Lody open source?",
+      "answer": "Yes. The LodyAI/Lody repository on GitHub is published under the Apache License 2.0. The README does not state pricing for its hosted features."
+    },
+    {
+      "question": "Which agents does Lody run?",
+      "answer": "Lody names Claude Code, Codex, Kimi and OpenCode, and any ACP-compatible agent, on machines you connect to the workspace."
+    },
+    {
+      "question": "Is Lody the same product as HagiCode?",
+      "answer": "No. Lody is a shared workspace for agents across machines and teams. HagiCode is a workbench that starts the Agent CLIs on your own machine and adds sessions, proposals and commits."
+    },
+    {
+      "question": "Can Lody and HagiCode run on one computer?",
+      "answer": "They can, since both start installed CLIs and neither reads the other's sessions. Keep one owner per repository and use separate branches."
+    },
+    {
+      "question": "Which should I try first?",
+      "answer": "Try Lody for shared, multi-machine agent work with phone approvals. Try HagiCode for spec-driven changes across repositories with a GUI, Vault and commit help."
+    }
+  ]
+}

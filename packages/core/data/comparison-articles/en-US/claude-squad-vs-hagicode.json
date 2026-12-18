@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "claude-squad-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Claude Squad vs HagiCode: Features and Comparison",
+    "description": "Claude Squad is a terminal app that runs several coding agents in tmux and git worktrees; HagiCode is a GUI workbench. Compare features, licence and fit."
+  },
+  "summary": "Claude Squad is an open-source terminal app that runs several coding agents side by side, each in its own git worktree. HagiCode sits at the same layer as a desktop and web workbench. This page compares features, licence and fit, and how both can drive the same agent CLIs.",
+  "faq": [
+    {
+      "question": "Is Claude Squad free?",
+      "answer": "Claude Squad is open source under AGPL-3.0, and its README states no paid tier. You still pay the provider of each agent CLI, such as Claude Code or Codex, for model access."
+    },
+    {
+      "question": "How do I install Claude Squad?",
+      "answer": "Run `brew install claude-squad` and link the binary to `cs`, or use the curl install script in its README. tmux and the GitHub CLI (`gh`) must be installed first."
+    },
+    {
+      "question": "Can I use Claude Squad and HagiCode on the same repository?",
+      "answer": "Yes, if each works on its own branch or worktree. Both launch agent CLIs you installed, and no integration between them is documented, so neither reads the other's session state."
+    },
+    {
+      "question": "Which operating systems does Claude Squad support?",
+      "answer": "The README does not state supported operating systems. Try it on your platform before you rely on it, and check the repository for the current state."
+    },
+    {
+      "question": "Claude Squad vs HagiCode: which should I pick?",
+      "answer": "Use Claude Squad for a light terminal tool that runs several agents in parallel. Add HagiCode when you want a GUI, an Agents view, OpenSpec proposals and AI commits around the same agents."
+    }
+  ],
+  "sections": [
+    {
+      "id": "claude-squad-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Claude Squad is a terminal app, started with the `cs` command, that runs several local coding agents at once. Each task gets its own tmux session and git worktree, so agents do not edit the same checkout. HagiCode is a desktop and web workbench on the same layer: it also runs several agent sessions, but adds a GUI, OpenSpec proposals and commit tooling. Neither one replaces the agent CLI underneath.",
+            "If a terminal and a few parallel agents are all you need, Claude Squad is a small, focused tool under AGPL-3.0. Pick HagiCode when you want a visual Agents view, a written proposal for each change and AI-composed commits around the same agents."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-2",
+      "title": "Claude Squad vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Claude Squad",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "A Go terminal app started with `cs` that manages several local agent sessions",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Terminal UI; supported operating systems are not stated in the README; installed with Homebrew or a curl script",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Open source under AGPL-3.0; the README states no paid tier",
+                "Desktop and Container free; Store edition free with optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Claude Code (default), Codex, Gemini and Aider in the README; the repository description adds OpenCode and Amp",
+                "Several Agent CLIs such as Claude Code, Codex and Grok Build, each installed and signed in by you"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Parallel work and isolation",
+                "One tmux session and one git worktree per task, so several agents run at once",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Review and commits",
+                "Preview and diff tabs; commit and push to GitHub from the list with one key",
+                "AI-composed commits, Git management, GitHub integration and an embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Spec and planning",
+                "No proposal lifecycle stated in the README",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Remote and mobile use",
+                "Runs on the machine where tmux runs; remote or mobile access is not stated in the README",
+                "Desktop and web workbench; Docker Compose container for a server-hosted copy"
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Best for",
+                "Developers who want a lightweight terminal tool to run several agents on one project",
+                "Developers running several tasks or repositories who want a GUI and spec discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-3",
+      "title": "What Claude Squad does well",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-1",
+              "title": "Worktree isolation per task",
+              "content": [
+                "Each session gets its own git worktree and branch on top of its own tmux session, so parallel agents do not collide in one checkout. The README presents this isolation as the way tasks avoid conflicts."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-2",
+              "title": "Sessions survive a closed terminal",
+              "content": [
+                "tmux keeps each agent running when the terminal window closes. Detach with `ctrl-q` and reattach later with `Enter` or `o`, so a long run does not depend on one open window."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-3",
+              "title": "Review before anything is pushed",
+              "content": [
+                "The preview and diff tabs show each session's changes. You can check a session out or pause it before pushing, and commit and push to GitHub is a single key from the session list."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-3-item-4",
+              "title": "Named profiles and launch options",
+              "content": [
+                "A config file at `~/.claude-squad/config.json` sets `default_program` and a list of named profiles, and a picker chooses one when a session is created. The `-y` auto-accept flag is marked experimental in the README."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-4",
+      "title": "When to choose Claude Squad, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want a small terminal tool that adds parallel agents on top of tmux.",
+            "You already work over SSH or inside tmux and do not want a GUI.",
+            "You run Claude Code, Codex, Gemini or Aider and want one terminal list to switch between them.",
+            "You are comfortable with AGPL-3.0 as the licence of the tool you run.",
+            "You prefer to keep the workflow in shell commands and config files rather than a proposal system."
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want a GUI with an Agents view that lists every session and its status.",
+            "You want every change to begin as an OpenSpec proposal, validated and archived later.",
+            "You want AI-composed commits across several repositories, with Code Server beside the session.",
+            "You want notes and reference projects kept in Vault, with Monospecs spanning your repositories.",
+            "You want a desktop app or a Docker container rather than a terminal setup."
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right fit",
+          "content": [
+            "You only need a terminal with a few agents; Claude Squad is lighter to install and run.",
+            "Your team does not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "HagiCode does not install or update agent CLIs, so install and sign in to each one first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-5",
+      "title": "Using Claude Squad together with HagiCode",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Both tools launch the agent CLIs you have installed and signed in. Neither one supplies models, and no integration between them is documented here, so they work side by side rather than as one stack.",
+            "Keep the two apart on the repository. Give each tool its own branch or worktree so their edits never land on the same files."
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install and sign in to the agent CLI you want, such as Claude Code or Codex, and check that it runs in a terminal.",
+            "2. Install Claude Squad with Homebrew or its curl script, with tmux and gh present, and start `cs` in a repository.",
+            "3. Install HagiCode Desktop (free) or run its Docker container, and open the same repository.",
+            "4. In HagiCode, choose the same Agent CLI for a session on a branch separate from the Claude Squad tasks.",
+            "5. Review each tool's changes in its own interface before committing, since both can write to the same repository.",
+            "6. Stop either tool at any time; the repository stays an ordinary Git repository."
+          ]
+        },
+        {
+          "id": "claude-squad-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "How the two fit together",
+          "content": [
+            "Works side by side: both tools can drive the same installed agent CLI on the same machine.",
+            "Not shared: neither tool reads the other's session state, as far as the official sources show, so profiles and sessions stay separate.",
+            "Not stated: the README does not say how Claude Squad behaves on Windows, so check that platform before you rely on it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Claude Squad",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-1",
+              "title": "An Agents view across repositories",
+              "content": [
+                "Claude Squad lists its sessions in one terminal. HagiCode runs several sessions across repositories and shows each one with its own status in an Agents view, with one tool-call layout for every agent."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec proposals",
+              "content": [
+                "A worktree keeps a change apart but does not record why it was made. An OpenSpec proposal is written, validated, applied and archived in the repository, so the reasoning outlives the session."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-3",
+              "title": "AI commits and Code Server",
+              "content": [
+                "Super Commit reads the current changes and writes Conventional Commits messages, including across several repositories. The embedded Code Server lets you check edits without leaving the workbench."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-4",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets one session span several repositories listed in a single file. Vault keeps notes and reference projects that outlast any one session."
+              ]
+            },
+            {
+              "id": "claude-squad-vs-hagicode-section-6-item-5",
+              "title": "Editions and free limits",
+              "content": [
+                "HagiCode ships as a desktop app, a Docker Compose container and a Microsoft Store edition. Desktop and Container are free; the Store edition is free with an optional one-time TurboEngine purchase, which raises the OpenSpec concurrency limit from 3 to 32."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-squad-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "claude-squad-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Claude Squad is a lightweight, open-source terminal tool for running several agents in parallel, each in its own worktree and tmux session.",
+            "HagiCode is a GUI workbench on the same layer, adding an Agents view, proposals and commit tooling around the same agent CLIs.",
+            "If a terminal is enough, Claude Squad is a fair choice; check your platform first, because the README does not state supported systems."
+          ]
+        }
+      ]
+    }
+  ]
+}

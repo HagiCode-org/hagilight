@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "vibe-kanban-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Vibe Kanban 对比 HagiCode:现状与差异",
+    "description": "Vibe Kanban 的公司已于 2026 年 4 月关闭,项目转为社区维护。对比其现状、看板功能与 HagiCode 的适用场景。"
+  },
+  "summary": "Vibe Kanban 是一个看板工具,为每个 issue 在独立工作区中运行编程 Agent。它的公司 bloop 已于 2026 年 4 月关闭,项目目前处于停止更新(sunsetting)并由社区维护的状态。本文先说明这一现状,再与 HagiCode 对比。",
+  "faq": [
+    {
+      "question": "Vibe Kanban 还有人维护吗?",
+      "answer": "它的公司 bloop 于 2026 年 4 月 10 日关闭。关闭公告称项目将以开源形式继续、由社区维护,但没有指定维护者;README 现在写明 Vibe Kanban 正在 sunsetting。"
+    },
+    {
+      "question": "我的 Vibe Kanban 数据会保留吗?",
+      "answer": "托管的远程服务在公告后保留 30 天。之后 Kanban 的 issue、评论、项目和组织都会被删除,因此请先导出;最新版本提供数据导出功能。本地工作区仍可继续使用。"
+    },
+    {
+      "question": "Vibe Kanban 能和 HagiCode 一起用吗?",
+      "answer": "两者都启动你已安装的 Agent CLI。官方资料中没有记载两者之间的集成,如果同时用在一个仓库上,请让每个工具使用各自的分支。"
+    },
+    {
+      "question": "Vibe Kanban 能在 Windows 上运行吗?",
+      "answer": "README 只在网络说明中提到 Windows,文档中记载的是 macOS 源码构建。依赖前请在仓库中确认 Windows 的最新状态。"
+    },
+    {
+      "question": "Vibe Kanban 和 HagiCode 该选哪个?",
+      "answer": "如果是新的部署,HagiCode 是有最新公开文档并提供多种版本的选择。只有在能接受社区维护、正在停止更新的产品时,才继续使用 Vibe Kanban。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "vibe-kanban-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Vibe Kanban 是一个看板工具,用来规划 issue,并在每个 issue 的工作区中运行编程 Agent,每个工作区有自己的分支、终端和开发服务器。它的公司 bloop 于 2026 年 4 月 10 日关闭,README 现在写明项目正在 sunsetting。关闭公告称项目将以开源形式继续、由社区维护,但没有指定维护者。",
+            "HagiCode 是一个桌面与 Web 工作台,驱动你自己安装的 Agent CLI。它不是 Vibe Kanban 的继任者。如果你已在本地使用 Vibe Kanban,它的本地工作区仍可继续工作;新部署时,请在采用前权衡社区维护的现状,并对比 HagiCode 有文档说明的各个版本。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-2",
+      "title": "Vibe Kanban 与 HagiCode 概览对比",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比维度",
+            "Vibe Kanban",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "在每个 issue 的工作区中运行编程 Agent 的看板工具",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-2",
+              "cells": [
+                "现状",
+                "公司于 2026 年 4 月 10 日关闭;README 写明项目正在 sunsetting;没有指定维护者",
+                "当前产品,桌面、Web、Docker 和 Store 版都有公开的用户文档"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-3",
+              "cells": [
+                "界面与平台",
+                "通过 npx 启动;文档记载了 macOS 源码构建;提供 Docker 自托管指南;Windows 只在网络说明中提到",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-4",
+              "cells": [
+                "价格与许可",
+                "GitHub 页面列出 Apache-2.0;托管的远程服务在 30 天后结束",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-5",
+              "cells": [
+                "支持的 Agent",
+                "Claude Code、Codex、Gemini CLI、GitHub Copilot、Amp、Cursor、OpenCode、Droid、CCR 和 Qwen Code",
+                "多种 Agent CLI,例如 Claude Code、Codex 和 Grok Build,均由你自行安装并登录"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-6",
+              "cells": [
+                "隔离与并行",
+                "每个工作区有自己的分支、终端和开发服务器;worktree 的清理可配置",
+                "跨仓库同时运行多个会话,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-7",
+              "cells": [
+                "审阅与合并请求",
+                "差异行内评论、内置应用预览,并可在看板上创建或合并 Pull Request",
+                "AI 生成提交信息、Git 管理、GitHub 集成,并内嵌 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-8",
+              "cells": [
+                "规格与规划",
+                "看板上的 issue 与评论;官方资料中没有 OpenSpec 式的提案生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个,购买 TurboEngine 后 32 个"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-9",
+              "cells": [
+                "适合谁",
+                "已在本地运行它、并能接受社区维护与停止更新状态的团队",
+                "同时处理多个任务或仓库,并希望有图形界面和规格约束的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-3",
+      "title": "Vibe Kanban 擅长的部分",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-1",
+              "title": "与 Agent 工作区绑定的看板",
+              "content": [
+                "Issue 在看板上流转,每个 issue 都可以启动一个 Agent 工作区。规划与执行留在同一视图中,这是该产品的核心。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-2",
+              "title": "每个工作区独立的分支与开发服务器",
+              "content": [
+                "每个工作区有自己的分支、终端和开发服务器,内置浏览器可以预览该分支上正在运行的应用。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-3",
+              "title": "同一处完成差异审阅与合并请求",
+              "content": [
+                "审阅者可以在差异上留下行内评论,并在同一界面中创建或合并 Pull Request。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-4",
+              "title": "本地工作区可在托管服务结束后继续使用",
+              "content": [
+                "关闭公告称,托管服务结束后本地工作区仍可继续使用,最新版本还提供数据导出功能。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-4",
+      "title": "什么时候选 Vibe Kanban,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你已经在本地运行 Vibe Kanban,而且它的看板符合你规划 issue 的方式。",
+            "你希望每个 issue 打开一个自己的 Agent 工作区,并以看板查看。",
+            "你能接受社区维护的软件,包括其中未关闭的 issue 和讨论。",
+            "你需要差异行内评论,以及对某个分支的开发服务器做应用内预览。",
+            "托管服务已经结束,你计划改为本地运行它。"
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你需要一个有最新公开文档、并提供桌面、Web、Docker 或 Store 版的产品。",
+            "你希望每项改动都从一份经过校验并在之后归档的 OpenSpec 提案开始。",
+            "你希望跨多个仓库生成 AI 提交信息,并在会话旁边使用 Code Server。",
+            "你希望用 Vault 笔记和 Monospecs 在会话和仓库之间传递上下文。",
+            "你同时使用多种 Agent CLI,希望在一个带 Agents 视图的工作区中管理。"
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的情况",
+          "content": [
+            "你的主要需求是 issue 看板;假设 HagiCode 能覆盖之前,请先确认它自己的视图。",
+            "你完全不想要付费选项;Store 版的 TurboEngine 购买是可选的,但属于一次性付费。",
+            "HagiCode 不会安装或更新 Agent CLI,需要先自行安装并登录。",
+            "团队不想要提案和规格约束;免费版也将同时进行的提案限制为 3 个。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-5",
+      "title": "从 Vibe Kanban 迁移到 HagiCode",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "两者都启动你已经安装的 Agent CLI。Vibe Kanban 在自己的工作区中运行它们,HagiCode 则在会话中运行它们。官方资料中没有记载两者之间的集成,因此应把它们当作独立的工具。",
+            "离开 Vibe Kanban 之前,先导出需要保留的内容。仓库应保持为普通的 Git 仓库,两个工具都能打开。"
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 使用最新版本的导出功能,保存需要保留的 Vibe Kanban 数据。",
+            "2. 安装并登录你使用的 Agent CLI,例如 Claude Code 或 Codex。",
+            "3. 安装 HagiCode 桌面版(免费)或运行其 Docker 容器,并添加同样的仓库。",
+            "4. 在新分支上启动 HagiCode 会话,而不是在打开的 Vibe Kanban 工作区中进行。",
+            "5. 只有在本地应用仍能运行时,才为现有工作区保留 Vibe Kanban。",
+            "6. 随时可以在终端中对同一个仓库工作;它仍然是普通的 Git 仓库。"
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "现状说明",
+          "content": [
+            "仓库中的 LICENSE 文件为 Apache-2.0,但 README 和关闭公告都没有提到许可证。",
+            "团队承诺会发布社区版路线图,但在官方资料中没有找到已发布的版本。",
+            "开源不等于有人支持:修复依赖社区的时间,请据此做好安排。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-6",
+      "title": "HagiCode 在 Vibe Kanban 之外增加的能力",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-1",
+              "title": "跨仓库的 Agents 视图",
+              "content": [
+                "Vibe Kanban 按 issue 组织工作。HagiCode 可以跨仓库运行多个 Agent CLI 会话,并在一个 Agents 视图中列出它们,每个会话都有自己的状态。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec 提案",
+              "content": [
+                "Issue 说明要做什么。OpenSpec 提案记录计划和理由,并在仓库中被校验、应用和归档,因此记录能比看板卡片存在得更久。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-3",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "Super Commit 根据当前改动生成 Conventional Commits 格式的提交信息,也适用于多个仓库;内嵌的 Code Server 让你直接检查改动。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-4",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 列出一个会话可以跨越的仓库。Vault 保存笔记和参考项目,它们比任何单个会话都更持久。"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-5",
+              "title": "版本形态与免费限制",
+              "content": [
+                "提供桌面版、Docker Compose 容器和 Microsoft Store 版。桌面版和容器版免费;Store 版免费,可选一次性购买 TurboEngine,购买后 OpenSpec 并发上限由 3 提高到 32。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Vibe Kanban 是面向编程 Agent 的看板工具,公司已于 2026 年 4 月关闭;项目处于 sunsetting 并由社区维护,应把它当作遗留软件看待。",
+            "HagiCode 是与它处于同一层的当前桌面与 Web 工作台,在 Agent CLI 之上增加提案、AI 提交和 Agents 视图。",
+            "如果你已在本地使用 Vibe Kanban,请先导出数据,再决定是继续使用还是把工作迁移到 HagiCode。"
+          ]
+        }
+      ]
+    }
+  ]
+}

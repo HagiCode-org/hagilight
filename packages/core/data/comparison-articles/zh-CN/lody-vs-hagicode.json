@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "lody-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Lody 对比 HagiCode:功能与差异",
+    "description": "Lody 是把多台机器连起来、供团队共享运行编程 Agent 的工作区;HagiCode 是驱动本机已安装 Agent 的工作台。对比平台、功能与适用场景。"
+  },
+  "summary": "Lody 是连接你的机器、让团队运行并共享编程 Agent 的工作区。本文与同一层的 HagiCode 并排对比,说明两者各自适合的场景。",
+  "sections": [
+    {
+      "id": "lody-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Lody 是团队共用已有编程 Agent 的共享工作区。你可以连接多台机器,通过 ACP 接入 Agent,与同事共享对话,并从桌面端、命令行、网页或手机派发任务。HagiCode 处于同一层:它是桌面端和网页端工作台,启动你本机已安装的 Agent CLI(例如 Claude Code 或 Codex),再用会话、OpenSpec 提案和提交记录组织工作。它不提供模型。",
+            "如果重点是让 Agent 在多台机器之间共享,并能用手机审批,先看 Lody。如果你希望每次改动先成为提案,并在一个视图里看到多个仓库的会话,先看 HagiCode。两者都能启动同一批已安装的 CLI,但彼此不交接任务。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-2",
+      "title": "Lody 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Lody",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "lody-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "连接机器并让团队运行、共享编程 Agent 的共享工作区",
+                "驱动你已安装 Agent CLI 的桌面端与网页端工作台"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "macOS、Windows、Linux 桌面应用;命令行可用安装脚本或 npm 安装;iOS 与 Android 客户端仍在开发",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与许可",
+                "README 未说明价格;源码采用 Apache License 2.0",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "Claude Code、Codex、Kimi、OpenCode,或任何兼容 ACP 的 Agent",
+                "它检测并调用的 Agent CLI,例如 Claude Code、Codex 与 Grok Build"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-5",
+              "cells": [
+                "工作运行位置",
+                "你接入的机器;会话可各自使用独立的 Git worktree,默认行为未说明",
+                "HagiCode 所在机器上的本地项目文件夹;用户指南未描述每个会话的 worktree"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-6",
+              "cells": [
+                "团队协作",
+                "以共享为核心,机器和对话在所有者分享后即可被同事看到",
+                "通过 Vault 笔记与 Monospecs 保留上下文;用户指南未描述与同事共享实时会话"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-7",
+              "cells": [
+                "移动端与远程",
+                "移动端提供通知、权限审批和 iOS 实时活动,目前仍在积极开发",
+                "桌面端与网页端;所读资料中未出现手机客户端"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-8",
+              "cells": [
+                "规格与审阅流程",
+                "README 未描述规格生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版最多 3 个并发提案,TurboEngine 版为 32 个"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-9",
+              "cells": [
+                "成熟度",
+                "README 说明完整的本地优先支持仍在推进,移动端仍在建设中",
+                "桌面版、容器版与 Store 版已在用户指南中说明,各版本限制分别列出"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-2-row-10",
+              "cells": [
+                "适合谁",
+                "需要跨机器共享 Agent、并希望用手机审批的团队",
+                "需要跨仓库推进多个任务,并希望为每次改动留下规格与提交记录的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-3",
+      "title": "Lody 的强项",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "lody-vs-hagicode-section-3-item-1",
+              "title": "共享机器与对话",
+              "content": [
+                "Lody 让你把一台机器连接并分享到工作区,同事可以看到同一批对话。机器在所有者分享之前一直保持私有。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-2",
+              "title": "在手机上审批",
+              "content": [
+                "移动端提供通知、权限审批和 iOS 实时活动,Agent 等待回答时不必守在电脑前。README 将这些客户端标注为仍在积极开发。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-3",
+              "title": "任意 ACP Agent 都能加入",
+              "content": [
+                "Lody 通过 Agent Client Protocol 接入 Agent,因此任何兼容 ACP 的 Agent 都能加入工作区,不限于它预先列出的几种。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-3-item-4",
+              "title": "常驻运行的守护进程",
+              "content": [
+                "安装程序会在平台支持的情况下注册守护进程,随登录或开机启动;在 macOS 和 Linux 上,Lody 可以远程更新该守护进程。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-4",
+      "title": "什么时候选 Lody,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "团队希望在多台已连接的机器上运行同一个共享工作区里的 Agent。",
+            "你希望用手机审批 Agent 的权限请求。",
+            "你需要在 HagiCode 无法驱动的机器上使用兼容 ACP 的 Agent。",
+            "你接受 README 描述的当前范围,包括仍在完善的本地优先支持。",
+            "你不需要在每次改动前先写规格说明。"
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望每次改动都从经过校验并会归档的 OpenSpec 提案开始。",
+            "你同时处理多个仓库,希望在 Agents 视图或指挥视图里看到全部会话。",
+            "你希望由 AI 生成提交说明,并在旁边使用内嵌的 Code Server。",
+            "你希望用 Vault 笔记和 Monospecs,把上下文从一个会话带到下一个。",
+            "你需要 Windows、macOS 或 Linux 桌面版、Docker Compose 容器或 Microsoft Store 版。"
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "核心需求是跨机器实时共享 Agent 的团队,这正是 Lody 的设计重心。",
+            "想用手机审批 Agent 权限;所读资料未描述 HagiCode 的手机客户端。",
+            "没有界面的无人值守自动化;这种情况直接运行 Agent CLI 更简单。",
+            "想绕开提案与规格约束的人;免费版把并发提案上限定为 3 个。",
+            "机器上尚未安装并登录 Agent CLI;HagiCode 不会替你安装。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-5",
+      "title": "把 Lody 与 HagiCode 并排使用",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Lody 与 HagiCode 可以在同一台电脑上并用,因为两者都启动你已安装的 Agent CLI。两者都不读取对方的会话,也不会替对方做配置。",
+            "较清楚的分工是:把需要团队共享或手机审批的长任务交给 Lody,把需要规格与记录的改动交给 HagiCode,并让每个仓库同一时间只由一个工具负责。"
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 从 lody.ai 或其安装脚本安装 Lody,再连接你要共享的机器。",
+            "2. 安装你使用的 Agent CLI,并分别完成登录。",
+            "3. 安装免费的 HagiCode 桌面版,支持 Windows、macOS 或 Linux。",
+            "4. 每个任务只归一个工具负责:要么在 Lody 会话里做,要么在 HagiCode 会话里做,不要两边同时做。",
+            "5. 为两个工具各自使用独立的 Git 分支或 worktree,避免改动相互冲突。",
+            "6. 保留 Agent CLI 原有的登录状态,两个工具的使用方式与之前相同。"
+          ]
+        },
+        {
+          "id": "lody-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "两者同时使用时需要注意",
+          "content": [
+            "在 HagiCode 中运行的会话照常工作,包括并行会话、OpenSpec 提案、AI 提交、Code Server、Vault 与 Monospecs。",
+            "Lody 中的共享对话与手机审批不会显示在 HagiCode 里,HagiCode 的提案也不会显示在 Lody 里。",
+            "两者管理的都是普通 Git 仓库,停用任何一个都无需迁移数据。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-6",
+      "title": "HagiCode 在 Lody 之外增加了什么",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "lody-vs-hagicode-section-6-item-1",
+              "title": "按改动编写的 OpenSpec 提案",
+              "content": [
+                "Lody 的 README 描述的是共享与派发,而不是规格生命周期。HagiCode 把 OpenSpec 提案放在会话之上:先写、再校验、应用并归档,让改动的理由在聊天结束后仍然可查。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-2",
+              "title": "Agents 工作台与指挥视图",
+              "content": [
+                "Agents 工作台管理你创建的 Agent,并显示它们的 CLI、模型与健康检查结果。指挥视图把多个运行中的会话放在磁贴墙上,可以直接回答它们的提问。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-3",
+              "title": "项目、Monospecs 与 Vault",
+              "content": [
+                "HagiCode 项目可以通过 Monospecs 跨越多个仓库。Vault 把文件夹登记为 Folder、CodeRef 或 Obsidian 类型,供会话读取或写入。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-4",
+              "title": "提交说明与 Code Server",
+              "content": [
+                "HagiCode 根据 Agent 的改动生成提交说明,并内嵌 Code Server,让你无需离开工作台就能检查改动。"
+              ]
+            },
+            {
+              "id": "lody-vs-hagicode-section-6-item-5",
+              "title": "三种安装形态",
+              "content": [
+                "HagiCode 提供桌面应用、Docker Compose 容器和 Microsoft Store 版。桌面版与容器版免费,Store 版可选一次性购买 TurboEngine。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lody-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "lody-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Lody 是连接机器、从桌面端、命令行、网页或手机派发 Agent 工作的共享工作区;HagiCode 是在一台机器上驱动已安装 Agent 的工作台。",
+            "两者处于同一层,按任务形态选择,并让每个任务只有一个负责工具。",
+            "两者的价格与移动端状态请自行核实,所读资料中没有给出最终价格。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Lody 是开源的吗?",
+      "answer": "是。GitHub 上的 LodyAI/Lody 仓库采用 Apache License 2.0 发布。README 没有说明其托管功能的价格。"
+    },
+    {
+      "question": "Lody 能运行哪些 Agent?",
+      "answer": "Lody 列出 Claude Code、Codex、Kimi 和 OpenCode,以及任何兼容 ACP 的 Agent,前提是它们运行在你接入工作区的机器上。"
+    },
+    {
+      "question": "Lody 与 HagiCode 是同一个产品吗?",
+      "answer": "不是。Lody 是跨机器、面向团队的共享工作区;HagiCode 是在你自己机器上启动 Agent CLI 的工作台,并增加会话、提案与提交记录。"
+    },
+    {
+      "question": "Lody 与 HagiCode 能装在同一台电脑上吗?",
+      "answer": "可以,两者都启动已安装的 CLI,也都不读取对方的会话。请让每个仓库只有一个负责工具,并使用独立分支。"
+    },
+    {
+      "question": "应该先试哪个?",
+      "answer": "需要跨机器共享 Agent、并希望用手机审批时先试 Lody;需要按规格推进、跨仓库统一查看并留下提交记录时先试 HagiCode。"
+    }
+  ]
+}

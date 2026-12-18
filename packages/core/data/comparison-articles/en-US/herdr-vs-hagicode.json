@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "herdr-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Herdr vs HagiCode: Features and Comparison",
+    "description": "Herdr is a native runtime that keeps coding agents running in a background server and reaches them over SSH. Compare it with HagiCode's GUI workbench."
+  },
+  "summary": "Herdr is a native terminal runtime for coding agents: a background server keeps their panes alive, and SSH and mobile apps reach them. HagiCode sits at the same layer as a desktop and web workbench. This page compares features, platforms, licence and fit.",
+  "faq": [
+    {
+      "question": "Is Herdr free?",
+      "answer": "Herdr's site says the app, herdr-core and the Herdr TUI are open source under Apache 2.0, and it is free to use. You still pay the provider of each agent for model access."
+    },
+    {
+      "question": "Which platforms does Herdr run on?",
+      "answer": "herdr.dev lists macOS on Apple silicon, Linux on x86_64 and arm64, and Windows on x86_64. The Windows docs say native Windows support is generally available, with some capabilities that differ from Linux and macOS."
+    },
+    {
+      "question": "Does Herdr work with Claude Code and Codex?",
+      "answer": "The README names Claude Code, Codex, Cursor, OpenCode and Grok, and says any agent that runs in a terminal can run in Herdr. Working, done and waiting status needs an agent that supports the OSC 7501 status protocol."
+    },
+    {
+      "question": "Can I use Herdr and HagiCode together?",
+      "answer": "Both can run the same installed agent CLIs. No integration between them is documented, so run each on its own branch if you use both on one repository."
+    },
+    {
+      "question": "Herdr vs HagiCode: which should I pick?",
+      "answer": "Pick Herdr for a terminal-native runtime that survives SSH drops and reaches agents from a phone. Pick HagiCode for a GUI with OpenSpec proposals and AI commits around the same agents."
+    }
+  ],
+  "sections": [
+    {
+      "id": "herdr-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Herdr is a terminal runtime for coding agents. Its background server, herdr-core, keeps each agent's terminal running when you close the app or lose an SSH connection, and it marks each pane as working, done or waiting. HagiCode is a desktop and web workbench on the same layer: it drives the agent CLIs you install and adds sessions, proposals and commit tooling around them. The two overlap in running several agents, but Herdr is closer to a multiplexer for agents, while HagiCode is closer to a project workbench.",
+            "Pick Herdr if you work mostly in a terminal, want agents to keep running across machines over SSH, and want to check or answer them from a phone. Pick HagiCode for a GUI with OpenSpec proposals, AI commits and Vault and Monospecs context across repositories."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-2",
+      "title": "Herdr vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Herdr",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "herdr-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Native terminal runtime and workspace manager for coding agents, with a background server",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Native app and TUI; macOS, Linux and Windows (Windows docs: generally available, with some partial support); SSH to remote machines; iPhone, iPad and Android apps",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Free and open source under Apache 2.0, including the app, herdr-core and the TUI",
+                "Desktop and Container free; Store edition free with optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Any agent that runs in a terminal; Claude Code, Codex, Cursor, OpenCode and Grok are named; status needs the OSC 7501 protocol",
+                "Several Agent CLIs such as Claude Code, Codex and Grok Build, each installed and signed in by you"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Parallel work",
+                "Spaces per repository and tabs per task; panes keep running in the background server",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Agent control",
+                "CLI and socket API let agents open panes, send prompts to each other and wait for one another",
+                "Unified tool-call view across agents, with a GUI for reviewing tool calls and diffs"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Spec and planning",
+                "No proposal workflow is stated in the README or on herdr.dev",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Git and commits",
+                "No commit workflow is stated; worktree or git isolation is not mentioned",
+                "AI-composed commits, Git management, GitHub integration and an embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Best for",
+                "Terminal users who want agents to keep running across SSH sessions and devices",
+                "Developers running several tasks or repositories who want a GUI and spec discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-3",
+      "title": "What Herdr does well",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "herdr-vs-hagicode-section-3-item-1",
+              "title": "Agents survive the app",
+              "content": [
+                "herdr-core runs in the background, so agents keep going when you close, update or crash the app. The docs say a reboot or a stop of herdr-core ends their programs; the layout returns, and agents with an official Herdr integration can resume their own conversation sessions (on by default), while other panes return with a shell."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-2",
+              "title": "Status for each pane",
+              "content": [
+                "Panes are marked working, done or waiting for agents that support the OSC 7501 status protocol. Agents without it still run, but show no status."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-3",
+              "title": "Remote machines and phones",
+              "content": [
+                "You can add a server, VM or cloud sandbox over SSH, and the iPhone, iPad and Android apps show which agents need you and let you answer them."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-4",
+              "title": "Agents that drive Herdr",
+              "content": [
+                "The CLI and socket API let an agent open panes, send a prompt to another agent and wait until one is blocked, which is what orchestration add-ons build on."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-4",
+      "title": "When to choose Herdr, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You work mostly in a terminal and want agents as panes in a terminal-native runtime.",
+            "You run agents on remote machines over SSH and want them to keep going when your connection drops.",
+            "You want to check on agents from a phone and answer their prompts.",
+            "You want an Apache-2.0 open-source runtime with no paid tier stated on its site.",
+            "You want agents to coordinate through a socket API."
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want a GUI that lists every session in one Agents view, with diffs and tool calls alongside.",
+            "You want OpenSpec proposals that are validated and archived after each change.",
+            "You want AI-composed commits across several repositories and an embedded Code Server editor.",
+            "You want Vault for reference notes and Monospecs for multi-repository sessions.",
+            "You want a desktop, Docker or Microsoft Store edition rather than a runtime you assemble yourself."
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right fit",
+          "content": [
+            "You need agents kept alive over SSH and reached from a phone; that is Herdr's stated focus, and the HagiCode docs do not present that case.",
+            "You want a terminal-only setup; HagiCode is a desktop and web workbench.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "HagiCode does not install or update agent CLIs, so install and sign in to each one first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-5",
+      "title": "Using Herdr together with HagiCode",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Herdr can run any terminal agent, including the same CLIs HagiCode drives. The two sit on the same layer above the agent: Herdr keeps panes running in a server, and HagiCode runs sessions inside a workbench.",
+            "No integration between Herdr and HagiCode is documented, so treat them as two tools you use side by side, each on its own branch."
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install and sign in to the agent CLI you want, and check that it runs in a terminal.",
+            "2. Install Herdr with its curl script, Homebrew, mise or the Windows PowerShell script, then start it in a repository.",
+            "3. Install HagiCode Desktop (free) or run its Docker container, and open the same repository.",
+            "4. Start the HagiCode session on its own branch, so the two tools do not edit the same files.",
+            "5. Check Herdr panes from its mobile app; HagiCode sessions are followed inside HagiCode.",
+            "6. Stop either tool at any time; the repository stays an ordinary Git repository."
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "How the two fit together",
+          "content": [
+            "Works side by side: both can run the same installed agent CLI on one machine.",
+            "Not documented: how one tool would see the other's sessions, so neither is assumed to.",
+            "The two statements fit together: after a restart the processes are gone, supported agents with an official integration can resume their conversation (on by default), and other panes come back with a shell in the same folder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Herdr",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "herdr-vs-hagicode-section-6-item-1",
+              "title": "An Agents view with diffs and tool calls",
+              "content": [
+                "Herdr shows pane status. HagiCode lists sessions in one Agents view, shows tool calls in one layout, and lets you review diffs in the workbench."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec proposals",
+              "content": [
+                "A pane shows what an agent is doing now. An OpenSpec proposal records the plan, is validated, applied and archived, so the reason for a change outlives the session."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-3",
+              "title": "AI commits and Code Server",
+              "content": [
+                "Super Commit writes Conventional Commits messages from the current changes, including across several repositories, and Code Server is embedded beside the session."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-4",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets one session span several repositories listed in a single file. Vault holds notes and reference projects that outlast any one session."
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-5",
+              "title": "Editions and free limits",
+              "content": [
+                "Desktop, Docker Compose and Microsoft Store editions are available. Desktop and Container are free; the Store edition is free with an optional one-time TurboEngine purchase, which raises the OpenSpec limit from 3 concurrent proposals to 32."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Herdr is a native runtime under Apache 2.0 that keeps coding agents alive in a background server and reaches them over SSH and from phones.",
+            "HagiCode is a desktop and web workbench on the same layer, adding proposals, AI commits, Vault and Monospecs around the same agent CLIs.",
+            "If you need agents to persist across machines from a terminal, Herdr is the closer fit; if you need a GUI with spec discipline, HagiCode is."
+          ]
+        }
+      ]
+    }
+  ]
+}

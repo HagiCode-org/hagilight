@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "aq-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "AQ 对比 HagiCode:功能与差异",
+    "description": "AQ 是托管的团队平台,在云端机器或你的 Mac 上运行编程 Agent;HagiCode 是你自行安装的工作台。对比平台形态、价格与适用场景。"
+  },
+  "summary": "AQ 是托管的团队平台,可在云端机器或 Mac 上运行 Claude Code、Codex 等 Agent CLI,并提供付费的公司方案。本文与同层的 HagiCode 对比,说明两者各自适合的场景。",
+  "sections": [
+    {
+      "id": "aq-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "AQ 由 BetterLeap, Inc. 开发,是团队型平台:Agent 在共享会话中承接任务,并返回经过审阅的拉取请求。它运行你接入的 CLI,例如 Claude Code、Codex 与 Grok Build,运行位置可以是团队专属的云端机器,也可以是你自己的 Mac。官网还提供从 Conductor 迁移的入口。HagiCode 则是你自行安装的桌面端与网页端工作台,在自己的机器上启动 Agent CLI。两者都能并行运行多个 Agent CLI,但 AQ 是按公司计费的托管服务,HagiCode 是你自己运行的工作台,内置提案与提交流程。",
+            "团队希望 Agent 跑在共享的云端机器上,并由一张公司账单统一结算时,先看 AQ。希望工作台运行在自己控制的机器上,并给每次改动配上规格与提交记录时,先看 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-2",
+      "title": "AQ 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "AQ",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "aq-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "托管的团队平台,提供编程 Agent、定期运行的机器人与 Genie 助手",
+                "驱动你已安装 Agent CLI 的桌面端与网页端工作台"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "macOS 14 或更高版本的 Mac 应用、Mac Beta 原生应用、iPhone 小组件与实时活动,以及网页登录",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与许可",
+                "免费方案 0 美元;公司方案官网列为每家公司每月 20、100、200 美元;源码许可未说明",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "Claude Code、Codex、Grok Build、Cursor、Kimi Code、Antigravity、Devin、OpenCode,或 AQ 自有模型",
+                "它检测并调用的 Agent CLI,例如 Claude Code、Codex 与 Grok Build"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-5",
+              "cells": [
+                "运行位置",
+                "每个团队专属的云端机器、自带服务器的选项,或你自己的 Mac",
+                "安装了 HagiCode 的本机,或其运行所在的 Docker 容器"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-6",
+              "cells": [
+                "隔离方式",
+                "每个任务在团队机器上拥有独立的分支与 worktree",
+                "跨项目的并行会话;用户指南未描述每个会话的 worktree"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-7",
+              "cells": [
+                "团队协作",
+                "共享的实时会话,以及全公司共用的一份 AI 积分",
+                "Vault 笔记与 Monospecs 在会话之间保留上下文;用户指南未描述与同事共享实时会话"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-8",
+              "cells": [
+                "审阅流程",
+                "Agent 产出经审阅的拉取请求;未描述 OpenSpec 式的提案生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版最多 3 个并发提案,TurboEngine 版为 32 个"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-9",
+              "cells": [
+                "成熟度",
+                "Mac Beta 应用标注为测试版;正式生产状态未说明",
+                "桌面版、容器版与 Store 版已在用户指南中说明,各版本限制分别列出"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-2-row-10",
+              "cells": [
+                "适合谁",
+                "希望 Agent 跑在共享云端机器上、由一张公司账单结算的工程团队",
+                "希望在自己的机器上跨仓库运行多个任务,并留下规格与提交记录的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-3",
+      "title": "AQ 的强项",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "aq-vs-hagicode-section-3-item-1",
+              "title": "以整个团队为先",
+              "content": [
+                "AQ 面向团队而不是单台笔记本。官网描述了共享的实时会话和一份积分池,同事无需各自单独配置。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-3-item-2",
+              "title": "私有云端机器",
+              "content": [
+                "每个团队可以在独立项目中获得私有的云端机器,Agent 在那里运行,不占用开发者的笔记本。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-3-item-3",
+              "title": "定期任务机器人",
+              "content": [
+                "除了编程,AQ 还能在 Linear、Slack、Gmail、Stripe 等工具之间运行定期任务机器人,并提供每天开始时给出简报的助手。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-3-item-4",
+              "title": "在 iPhone 上看进度",
+              "content": [
+                "iPhone 应用提供小组件与实时活动,Agent 工作时可以在手机上查看进度,不必守在电脑前。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-3-item-5",
+              "title": "从 Conductor 迁移的入口",
+              "content": [
+                "官网的横幅提供一条命令,把 Conductor 的工作区、脚本和对话导入 AQ。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-4",
+      "title": "什么时候选 AQ,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "团队希望 Agent 运行在共享的云端机器上,而不是每个开发者的笔记本上。",
+            "你希望整个团队使用一张公司账单和共享的积分池。",
+            "你需要跨 Linear、Slack 等工具的定期机器人,而不只是编程任务。",
+            "你正从 Conductor 迁移,并希望使用它的导入入口。",
+            "你希望用 iPhone 查看 Agent 的运行进度。"
+          ]
+        },
+        {
+          "id": "aq-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望工作台运行在自己控制的机器上,形态可以是桌面应用、容器或 Store 版。",
+            "你希望每个改动都从经过校验并会归档的 OpenSpec 提案开始。",
+            "你希望 Monospecs 让一个会话跨越多个仓库。",
+            "你希望用 Vault 笔记和参考文件夹,供会话读取或写入。",
+            "你希望由 AI 生成提交说明,并使用内嵌的 Code Server。"
+          ]
+        },
+        {
+          "id": "aq-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "核心需求是托管的云端机器与公司计费的团队,这正是 AQ 的设计重心。",
+            "跨 SaaS 工具的定期业务机器人;所读资料没有把这类范围描述为 HagiCode 的功能。",
+            "没有界面的 CI 任务,直接调用 Agent CLI 更简单。",
+            "不想要提案纪律的团队;免费版把并发提案上限定为 3 个。",
+            "还没有安装并登录 Agent CLI 的环境,HagiCode 不会替你安装。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-5",
+      "title": "在一个团队里并用 AQ 与 HagiCode",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "AQ 与 HagiCode 都可以启动你在 Mac 上已安装的 Agent CLI,因此可以共用一台机器。AQ 运行它自己的云端会话,HagiCode 看不到这些会话。",
+            "较清楚的分工是:团队会话放在 AQ,本地的规格驱动改动放在 HagiCode,并让每个仓库同一时间只归一个工具负责。"
+          ]
+        },
+        {
+          "id": "aq-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 注册 AQ(官网列有免费方案),并接入团队使用的 Agent CLI。",
+            "2. 安装免费的 HagiCode 桌面版,支持 Windows、macOS 或 Linux;也可以运行它的 Docker Compose 容器。",
+            "3. 在运行 HagiCode 的机器上安装并登录相同的 Agent CLI。",
+            "4. 每次只把一个仓库交给一个工具,确保同一分支不会被两处同时修改。",
+            "5. 在 HagiCode 中把仓库作为项目打开,并为每个会话选择 Agent CLI。",
+            "6. 合并前,分别在 AQ 的拉取请求和 HagiCode 的提交里完成审阅。"
+          ]
+        },
+        {
+          "id": "aq-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "不会互通的内容",
+          "content": [
+            "AQ 的共享云端会话与实时活动不会显示在 HagiCode 中。",
+            "HagiCode 的 OpenSpec 提案与 Vault 笔记也不会显示在 AQ 中。",
+            "两者各自计费:AQ 的积分与公司方案不会替 HagiCode 付费,HagiCode 也不会改变你登录 Agent CLI 的方式。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-6",
+      "title": "HagiCode 在 AQ 之外增加了什么",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "aq-vs-hagicode-section-6-item-1",
+              "title": "运行在你自己机器上的工作台",
+              "content": [
+                "HagiCode 可以作为桌面应用、Docker Compose 容器或 Store 版,运行在你选择的机器上,项目文件夹仍保留在你习惯的位置。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-6-item-2",
+              "title": "每个改动的 OpenSpec 提案",
+              "content": [
+                "AQ 的页面描述的是经审阅的拉取请求,而不是规格生命周期。HagiCode 的 OpenSpec 提案会被提出、校验、应用并归档,改动的理由在任务结束后依然可查。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-6-item-3",
+              "title": "Monospecs、Vault 与 Backlog",
+              "content": [
+                "Monospecs 可让一个会话覆盖多个仓库,Vault 保存笔记与参考文件夹,Backlog 则用里程碑和到期日管理事项。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-6-item-4",
+              "title": "Agents 视图与指挥视图",
+              "content": [
+                "Agents 工作台列出你的 Agent 及其 CLI 与健康状态。指挥视图用磁贴展示多个运行中的会话,可以直接回答它们的提问。"
+              ]
+            },
+            {
+              "id": "aq-vs-hagicode-section-6-item-5",
+              "title": "提交说明与 Code Server",
+              "content": [
+                "HagiCode 根据 Agent 的改动生成提交说明,并把 Code Server 放在会话旁边。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aq-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "aq-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "AQ 是托管的团队平台,提供云端机器、定期机器人与公司方案;HagiCode 是你自行安装、用来驱动本机 Agent CLI 的工作台。",
+            "团队需要共享云端 Agent 与统一账单时选 AQ;需要在自己的机器上运行工作台,并给每次改动配上规格与提交记录时选 HagiCode。",
+            "AQ 的方案价格与源码许可来自其官网,可能变化,购买前请以 aq.dev 为准。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "AQ 是什么?",
+      "answer": "AQ 是 BetterLeap, Inc. 开发的团队平台,可在云端机器或 Mac 上运行 Claude Code、Codex 等编程 Agent,并提供定期机器人与 Genie 助手。"
+    },
+    {
+      "question": "AQ 免费吗?",
+      "answer": "官网列出免费方案 0 美元,其中云端机器可免费使用 7 天或 10 小时;公司方案从每月 20 美元起。当前条款请以 aq.dev 为准。"
+    },
+    {
+      "question": "AQ 是开源的吗?",
+      "answer": "官网没有说明开源许可,页脚只有版权声明。除非其官方文档另有说明,应把它视为托管的商业产品。"
+    },
+    {
+      "question": "AQ 是 Conductor 的替代品吗?",
+      "answer": "它的官网提供导入 Conductor 工作区、脚本和对话的入口,因此正在离开 Conductor 的团队可以直接做对比。"
+    },
+    {
+      "question": "AQ 与 HagiCode 能一起用吗?",
+      "answer": "可以,在不同的任务和仓库上分别使用,因为两者都能启动相同的 Agent CLI。两者互不读取对方的会话,每个仓库同一时间只应归一个工具。"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "vibe-kanban-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Vibe Kanban vs HagiCode: Status and Comparison",
+    "description": "Vibe Kanban's company shut down in April 2026 and the project is community maintained. Compare its status, kanban features and fit with HagiCode."
+  },
+  "summary": "Vibe Kanban is a kanban board that runs coding agents in per-issue workspaces. Its company, bloop, shut down in April 2026, and the project is now sunsetting and community maintained. This page states that status first, then compares it with HagiCode.",
+  "faq": [
+    {
+      "question": "Is Vibe Kanban still maintained?",
+      "answer": "Its company, bloop, shut down on 10 April 2026. The announcement says the project continues as open source and community maintained, but names no maintainer, and the README now says Vibe Kanban is sunsetting."
+    },
+    {
+      "question": "Will my Vibe Kanban data survive?",
+      "answer": "Hosted remote services stay available for 30 days after the announcement. Kanban issues, comments, projects and organisations are then removed, so export them first; the latest version includes a data export feature. Local workspaces keep working."
+    },
+    {
+      "question": "Can I use Vibe Kanban with HagiCode?",
+      "answer": "Both launch agent CLIs you installed. No integration between them is documented, so if you use both on one repository, give each its own branch."
+    },
+    {
+      "question": "Does Vibe Kanban run on Windows?",
+      "answer": "The README mentions Windows only in a networking note and documents a macOS source build. Check the repository for the current Windows status before you rely on it."
+    },
+    {
+      "question": "Vibe Kanban vs HagiCode: which should I pick?",
+      "answer": "For a new setup, HagiCode is the option with current public docs and several editions. Keep Vibe Kanban only if a community-maintained, sunsetting product is acceptable for your work."
+    }
+  ],
+  "sections": [
+    {
+      "id": "vibe-kanban-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Vibe Kanban is a kanban board for planning issues and running coding agents on them, each in a workspace with its own branch, terminal and dev server. Its company, bloop, shut down on 10 April 2026, and the README now says the project is sunsetting. The shutdown announcement says the project continues as open source and community maintained, without naming a maintainer.",
+            "HagiCode is a desktop and web workbench that drives the agent CLIs you install. It is not a successor to Vibe Kanban. If you already run Vibe Kanban locally, its local workspaces keep working; for a new setup, weigh the community-maintenance status before you adopt it and compare HagiCode's documented editions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-2",
+      "title": "Vibe Kanban vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Vibe Kanban",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Kanban board that runs coding agents in per-issue workspaces",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Status",
+                "Company shut down 10 April 2026; README says the project is sunsetting; no named maintainer",
+                "Current product with public user docs across desktop, web, Docker and Store editions"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Interface and platforms",
+                "Started with npx; macOS source build documented; Docker self-hosting guide; Windows mentioned only in a networking note",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Pricing and licensing",
+                "Apache-2.0 on the GitHub page; hosted remote services end after a 30-day window",
+                "Desktop and Container free; Store edition free with optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Agents supported",
+                "Claude Code, Codex, Gemini CLI, GitHub Copilot, Amp, Cursor, OpenCode, Droid, CCR and Qwen Code",
+                "Several Agent CLIs such as Claude Code, Codex and Grok Build, each installed and signed in by you"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Isolation and parallel work",
+                "Each workspace gets its own branch, terminal and dev server; cleanup of worktrees is configurable",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Review and pull requests",
+                "Inline diff comments, a built-in app preview, and opening or merging pull requests from the board",
+                "AI-composed commits, Git management, GitHub integration and an embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Spec and planning",
+                "Kanban issues and comments on the board; no OpenSpec-style proposal lifecycle is stated",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Best for",
+                "Teams already running it locally who accept community maintenance and sunsetting",
+                "Developers running several tasks or repositories who want a GUI and spec discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-3",
+      "title": "What Vibe Kanban does well",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-1",
+              "title": "A board tied to agent workspaces",
+              "content": [
+                "Issues move across a kanban board, and each one can start an agent workspace. Planning and execution stay in one view, which is the core of the product."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-2",
+              "title": "A branch and dev server per workspace",
+              "content": [
+                "Each workspace has its own branch, terminal and dev server, and the built-in browser previews the running app for that branch."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-3",
+              "title": "Diff review and pull requests in one place",
+              "content": [
+                "Reviewers leave inline comments on a diff, then open or merge a pull request from the same screen."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-3-item-4",
+              "title": "Local workspaces outlive the hosted service",
+              "content": [
+                "The shutdown announcement says local workspaces keep working after the hosted services end, and the latest version includes a data export feature."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-4",
+      "title": "When to choose Vibe Kanban, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You already run Vibe Kanban locally and its board fits how you plan issues.",
+            "You want a kanban view where each issue opens its own agent workspace.",
+            "You accept community-maintained software, with its open issues and discussions.",
+            "You need inline diff comments and an in-app preview of a branch's dev server.",
+            "You plan to run it locally now that the hosted service is ending."
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want a product with current public docs and desktop, web, Docker or Store editions.",
+            "You want an OpenSpec proposal to precede each change, then validation and archiving.",
+            "You want AI-composed commits across several repositories, with Code Server beside the session.",
+            "You need Monospecs to group several repositories, and Vault for reference notes.",
+            "You mix several Agent CLIs and want one workspace with an Agents view."
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right fit",
+          "content": [
+            "Your main need is an issue board; check HagiCode's own views before you assume it covers that.",
+            "You want no paid option at all; the TurboEngine purchase for the Store edition is optional but one-time paid.",
+            "HagiCode does not install or update agent CLIs, so install and sign in to each one first.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-5",
+      "title": "Moving from Vibe Kanban to HagiCode",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Both tools launch agent CLIs you have already installed. Vibe Kanban runs them in its own workspaces, and HagiCode runs them in its sessions. No integration between the two is documented, so treat them as separate tools.",
+            "If you are leaving Vibe Kanban, export what you need first and keep your repositories as ordinary Git repositories, which both tools can open."
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Export any Vibe Kanban data you want to keep, using the export feature in its latest version.",
+            "2. Install and sign in to the agent CLIs you use, such as Claude Code or Codex.",
+            "3. Install HagiCode Desktop (free) or run its Docker container, and add the same repositories.",
+            "4. Start a HagiCode session on a new branch rather than inside an open Vibe Kanban workspace.",
+            "5. Keep the Vibe Kanban local app only for existing workspaces while it still runs.",
+            "6. Work in a terminal on the same repository at any time; it stays an ordinary Git repository."
+          ]
+        },
+        {
+          "id": "vibe-kanban-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "Status notes",
+          "content": [
+            "The repository's LICENSE file is Apache-2.0, although the README and the shutdown announcement do not mention a licence.",
+            "The team promised a roadmap for a community edition; no published version of it was found in the official sources.",
+            "Open source is not the same as supported: fixes depend on community time, so plan accordingly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Vibe Kanban",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-1",
+              "title": "An Agents view across repositories",
+              "content": [
+                "Vibe Kanban groups work by issue. HagiCode runs several Agent CLI sessions across repositories and lists them in one Agents view, each with its own status."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec proposals",
+              "content": [
+                "An issue says what to do. An OpenSpec proposal records the plan and the reasons, and is validated, applied and archived in the repository, so the record outlives the board card."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-3",
+              "title": "AI commits and Code Server",
+              "content": [
+                "Super Commit writes Conventional Commits messages from the current changes, including across several repositories, and the embedded Code Server lets you check edits in place."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-4",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lists the repositories one session can span. Vault keeps notes and reference projects that outlast any single session."
+              ]
+            },
+            {
+              "id": "vibe-kanban-vs-hagicode-section-6-item-5",
+              "title": "Editions and free limits",
+              "content": [
+                "Desktop, Docker Compose and Microsoft Store editions are available. Desktop and Container are free; the Store edition is free with an optional one-time TurboEngine purchase that raises OpenSpec concurrency from 3 to 32."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-kanban-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "vibe-kanban-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Vibe Kanban is a kanban board for coding agents whose company shut down in April 2026; the project is sunsetting and community maintained, so treat it as legacy software.",
+            "HagiCode is a current desktop and web workbench on the same layer, adding proposals, AI commits and an Agents view around the agent CLIs.",
+            "If you already run Vibe Kanban locally, export your data first, then decide whether to keep it or move the work to HagiCode."
+          ]
+        }
+      ]
+    }
+  ]
+}

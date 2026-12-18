@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "herdr-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Herdr 对比 HagiCode:功能与差异",
+    "description": "Herdr 是原生的编程 Agent 运行时,后台服务器让 Agent 持续运行,并可通过 SSH 访问。对比它与 HagiCode 图形工作台的差异。"
+  },
+  "summary": "Herdr 是原生的终端运行时,用于运行编程 Agent:后台服务器让各个面板中的 Agent 持续运行,SSH 和移动端应用可以访问它们。HagiCode 是与它处于同一层的桌面与 Web 工作台。本文对比功能、平台、许可与适用场景。",
+  "faq": [
+    {
+      "question": "Herdr 免费吗?",
+      "answer": "Herdr 官网说明 app、herdr-core 和 Herdr TUI 均以 Apache 2.0 开源,可免费使用。每个 Agent 的模型访问仍由其服务商计费。"
+    },
+    {
+      "question": "Herdr 支持哪些平台?",
+      "answer": "herdr.dev 列出了 Apple silicon 上的 macOS、x86_64 和 arm64 上的 Linux,以及 x86_64 上的 Windows。Windows 文档称原生 Windows 支持已正式可用,但部分功能与 Linux、macOS 有差异。"
+    },
+    {
+      "question": "Herdr 能配合 Claude Code 和 Codex 使用吗?",
+      "answer": "README 列出了 Claude Code、Codex、Cursor、OpenCode 和 Grok,并说明任何能在终端中运行的 Agent 都可以在 Herdr 中运行。工作中、已完成和等待输入的状态,需要 Agent 支持 OSC 7501 状态协议。"
+    },
+    {
+      "question": "Herdr 和 HagiCode 能一起用吗?",
+      "answer": "两者都可以运行同一批已安装的 Agent CLI。官方资料中没有记载两者之间的集成,如果同时用在一个仓库上,请让每个工具使用各自的分支。"
+    },
+    {
+      "question": "Herdr 和 HagiCode 该选哪个?",
+      "answer": "想要一个在终端里运行、能在 SSH 断开后保持 Agent 运行、并能用手机访问 Agent 的运行时,选 Herdr。需要围绕同一批 Agent 提供 OpenSpec 提案和 AI 提交的图形界面时,选 HagiCode。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "herdr-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Herdr 是运行编程 Agent 的终端运行时。它的后台服务器 herdr-core 在你关闭应用或 SSH 连接断开时,仍让每个 Agent 的终端继续运行,并把每个面板标记为工作中、已完成或等待中。HagiCode 是与它处于同一层的桌面与 Web 工作台:驱动你自己安装的 Agent CLI,并在其外围增加会话、提案和提交工具。两者都能同时运行多个 Agent,但 Herdr 更接近面向 Agent 的终端复用器,HagiCode 更接近项目工作台。",
+            "如果你主要在终端中工作,希望 Agent 通过 SSH 在多台机器上持续运行,并能用手机查看或回复它们,选择 Herdr。需要 OpenSpec 提案、AI 提交,以及跨仓库的 Vault 与 Monospecs 上下文时,选择 HagiCode。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-2",
+      "title": "Herdr 与 HagiCode 概览对比",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比维度",
+            "Herdr",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "herdr-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "面向编程 Agent 的原生终端运行时与工作区管理器,带后台服务器",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "原生应用与 TUI;支持 macOS、Linux 和 Windows(Windows 文档称已正式可用,部分功能仍有差异);可通过 SSH 连接远程机器;提供 iPhone、iPad 和 Android 应用",
+                "Windows、macOS、Linux 桌面应用;Docker Compose 容器;Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与许可",
+                "app、herdr-core 和 TUI 均以 Apache 2.0 免费开源",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "任何能在终端中运行的 Agent;README 列出 Claude Code、Codex、Cursor、OpenCode 和 Grok;状态显示需要 OSC 7501 协议",
+                "多种 Agent CLI,例如 Claude Code、Codex 和 Grok Build,均由你自行安装并登录"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-5",
+              "cells": [
+                "并行工作",
+                "按仓库划分空间、按任务划分标签页;面板在后台服务器中持续运行",
+                "跨仓库同时运行多个会话,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Agent 控制",
+                "CLI 和 socket API 让 Agent 打开面板、互相发送提示并等待对方",
+                "跨 Agent 的统一工具调用视图,并可在图形界面中审阅工具调用与差异"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-7",
+              "cells": [
+                "规格与规划",
+                "README 和 herdr.dev 中没有提案工作流的说明",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个,购买 TurboEngine 后 32 个"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Git 与提交",
+                "未说明提交工作流;未提及 worktree 或 git 层面的隔离",
+                "AI 生成提交信息、Git 管理、GitHub 集成,并内嵌 Code Server 编辑器"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-2-row-9",
+              "cells": [
+                "适合谁",
+                "希望 Agent 在 SSH 会话和多台设备之间持续运行的终端用户",
+                "同时处理多个任务或仓库,并希望有图形界面和规格约束的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-3",
+      "title": "Herdr 擅长的部分",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "herdr-vs-hagicode-section-3-item-1",
+              "title": "Agent 不随应用退出",
+              "content": [
+                "herdr-core 在后台运行,因此关闭、更新或崩溃应用时 Agent 仍会继续。官方说明称,重启机器或停止 herdr-core 会结束其中的程序;布局会恢复,带有官方 Herdr 集成的 Agent 可以恢复自己的对话会话(默认开启),其他面板则只会回到一个 shell。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-2",
+              "title": "每个面板的状态",
+              "content": [
+                "对于支持 OSC 7501 状态协议的 Agent,面板会标记为工作中、已完成或等待中。不支持该协议的 Agent 仍能运行,但不显示状态。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-3",
+              "title": "远程机器与手机",
+              "content": [
+                "你可以通过 SSH 添加服务器、虚拟机或云端沙箱,iPhone、iPad 和 Android 应用会显示哪些 Agent 需要你处理,并允许你直接回复。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-3-item-4",
+              "title": "可以驱动 Herdr 的 Agent",
+              "content": [
+                "CLI 和 socket API 让 Agent 打开面板、向另一个 Agent 发送提示,并等待其进入阻塞状态,编排类扩展正是基于这些能力构建的。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-4",
+      "title": "什么时候选 Herdr,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你主要在终端中工作,希望把 Agent 当作终端原生运行时中的面板来管理。",
+            "你在远程机器上通过 SSH 运行 Agent,希望连接断开后它们仍能继续。",
+            "你想用手机查看 Agent 的状态并回复它们的提示。",
+            "你希望使用 Apache 2.0 开源的运行时,官网没有标注付费版本。",
+            "你希望 Agent 通过 socket API 相互协调。"
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你想要一个图形界面,在一个 Agents 视图中列出所有会话,并在旁边查看差异和工具调用。",
+            "你希望每项改动都从一份经过校验并在之后归档的 OpenSpec 提案开始。",
+            "你希望跨多个仓库生成 AI 提交信息,并使用内嵌的 Code Server 编辑器。",
+            "你希望用 Vault 笔记和 Monospecs 在会话和仓库之间传递上下文。",
+            "你想要桌面版、Docker 或 Microsoft Store 版,而不是自己组装运行时。"
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的情况",
+          "content": [
+            "你需要通过 SSH 保持 Agent 存活并用手机访问;这是 Herdr 明确的重点,HagiCode 文档中并没有提供这种场景。",
+            "你只想使用纯终端方案;HagiCode 是桌面与 Web 工作台。",
+            "团队不想要提案和规格约束;免费版也将同时进行的提案限制为 3 个。",
+            "HagiCode 不会安装或更新 Agent CLI,需要先自行安装并登录。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-5",
+      "title": "Herdr 与 HagiCode 如何一起使用",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Herdr 可以运行任何终端 Agent,包括 HagiCode 所驱动的同一批 CLI。两者位于 Agent 之上的同一层:Herdr 在服务器中保持面板运行,HagiCode 则在工作台中运行会话。",
+            "官方资料中没有记载 Herdr 与 HagiCode 之间的集成,因此应把它们当作并排使用的两个工具,各自使用独立的分支。"
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 安装并登录你要用的 Agent CLI,确认它能在终端中运行。",
+            "2. 用 curl 脚本、Homebrew、mise 或 Windows PowerShell 脚本安装 Herdr,然后在仓库中启动它。",
+            "3. 安装 HagiCode 桌面版(免费)或运行其 Docker 容器,并打开同一个仓库。",
+            "4. 在自己的分支上启动 HagiCode 会话,避免两个工具改动同一批文件。",
+            "5. 可以用 Herdr 的手机应用查看其中的面板;HagiCode 的会话则在 HagiCode 内查看。",
+            "6. 随时可以停止任一工具;仓库仍然是普通的 Git 仓库。"
+          ]
+        },
+        {
+          "id": "herdr-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "两者如何配合",
+          "content": [
+            "可以并行使用:两者都可以在同一台机器上运行同一个已安装的 Agent CLI。",
+            "未记载:官方资料没有说明一个工具如何看到另一个工具的会话,因此不应假定它们能互相可见。",
+            "这两种说法并不矛盾:重启后进程已经结束,带有官方集成的受支持 Agent 可以恢复对话(默认开启),其他面板会在原目录里回到一个 shell。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-6",
+      "title": "HagiCode 在 Herdr 之外增加的能力",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "herdr-vs-hagicode-section-6-item-1",
+              "title": "带差异与工具调用的 Agents 视图",
+              "content": [
+                "Herdr 显示面板状态。HagiCode 在一个 Agents 视图中列出会话,用同一种布局展示工具调用,并允许在工作台中审阅差异。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-2",
+              "title": "OpenSpec 提案",
+              "content": [
+                "面板只显示 Agent 现在正在做什么。OpenSpec 提案记录计划,并被校验、应用和归档,因此改动的理由能比会话存在得更久。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-3",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "Super Commit 根据当前改动生成 Conventional Commits 格式的提交信息,也适用于多个仓库;内嵌的 Code Server 与会话并排显示。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-4",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个会话跨越清单文件中列出的多个仓库。Vault 保存笔记和参考项目,它们比任何单个会话都更持久。"
+              ]
+            },
+            {
+              "id": "herdr-vs-hagicode-section-6-item-5",
+              "title": "版本形态与免费限制",
+              "content": [
+                "提供桌面版、Docker Compose 容器和 Microsoft Store 版。桌面版和容器版免费;Store 版免费,可选一次性购买 TurboEngine,购买后 OpenSpec 并发提案上限由 3 提高到 32。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herdr-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "herdr-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Herdr 是 Apache 2.0 许可的原生运行时,在后台服务器中保持编程 Agent 存活,并可通过 SSH 和手机访问它们。",
+            "HagiCode 是与它处于同一层的桌面与 Web 工作台,在同一批 Agent CLI 之上增加提案、AI 提交、Vault 和 Monospecs。",
+            "如果你需要在终端里让 Agent 跨机器持续运行,Herdr 更贴近;如果你需要带规格约束的图形界面,HagiCode 更贴近。"
+          ]
+        }
+      ]
+    }
+  ]
+}

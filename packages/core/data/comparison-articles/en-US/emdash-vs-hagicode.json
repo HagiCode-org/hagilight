@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "emdash-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Emdash vs HagiCode: Features and Comparison",
+    "description": "Emdash is an open-source desktop app that runs coding agents in parallel, each in its own Git worktree; HagiCode is a workbench for similar agents."
+  },
+  "summary": "Emdash is an Apache-2.0 desktop app that runs installed coding agents side by side, each in a separate Git worktree and branch. This page compares it with HagiCode, a peer workbench, and shows where each one fits.",
+  "sections": [
+    {
+      "id": "emdash-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Emdash is an open-source desktop app for running coding agents in parallel. It detects the agent CLIs installed on your machine, gives each agent its own Git worktree and branch, and can send tickets from trackers such as Linear, GitHub and Jira to an agent. HagiCode is also a desktop and web workbench over installed Agent CLIs, so the two overlap most in parallel agent work. They differ in what they build around the agent: Emdash centres on worktrees, tickets and pull requests, while HagiCode centres on OpenSpec proposals, sessions, Vault and commits.",
+            "Pick Emdash when the main need is a separate branch for each agent, tickets as the trigger, and agents on SSH hosts. Pick HagiCode when each change should be specified first and the sessions of several repositories should be visible in one place. Both can start the same agent CLIs, and neither one passes work to the other."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-2",
+      "title": "Emdash vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Emdash",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "emdash-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "An open-source desktop app that runs coding agents in parallel, each in its own worktree and branch",
+                "A desktop and web workbench that drives the Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Desktop app for macOS, Windows and Linux; web access not stated",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Apache-2.0 licence; pricing not stated; telemetry optional",
+                "Desktop and Container free; Store edition free with an optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Auto-detects Claude Code, Codex, Cursor, OpenCode, Amp, Devin, Qwen Code, Droid and GitHub Copilot",
+                "Agent CLIs it detects and calls, such as Claude Code, Codex and Grok Build"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Isolation model",
+                "Each agent runs in its own Git worktree and branch",
+                "Parallel sessions across projects; per-session worktrees are not described in the user guide"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Remote work",
+                "Agents can run on remote machines over SSH or SFTP; keys and passwords stored in the OS keychain",
+                "Works on local project folders; remote execution is not described in the user guide"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Tickets and review",
+                "Linear, GitHub, Jira, GitLab and others feed agents; diffs, pull requests and CI checks handled in the app",
+                "Projects with Git status, OpenSpec proposals and AI-composed commit messages"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Spec workflow",
+                "No spec lifecycle described in the README",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Data handling",
+                "Local-first: state kept in a local SQLite database; code and chats are not sent to Emdash servers",
+                "Hosts no models; model access and its cost stay with the provider you sign in to"
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Best for",
+                "Developers who want an isolated branch per agent and runs triggered by tickets",
+                "Developers running tasks across repositories who want a spec and a commit record"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-3",
+      "title": "What Emdash does well",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "emdash-vs-hagicode-section-3-item-1",
+              "title": "One worktree per agent",
+              "content": [
+                "Every agent works in its own Git worktree and branch, so parallel runs do not mix edits, and the branch is ready for a pull request when the run ends."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-2",
+              "title": "Tickets as the trigger",
+              "content": [
+                "Issues from Linear, GitHub, Jira, GitLab, Asana and other trackers can be sent to an agent, which suits a team that already plans its work in a tracker."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-3",
+              "title": "Remote agents over SSH",
+              "content": [
+                "Agents can run on remote machines over SSH or SFTP, using an SSH agent, a key or a password, with credentials kept in the OS keychain."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-3-item-4",
+              "title": "Local state and optional telemetry",
+              "content": [
+                "State lives in a local SQLite database. Telemetry is optional and can be switched off in Settings or with an environment variable."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-4",
+      "title": "When to choose Emdash, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want every agent isolated in its own worktree and branch by default.",
+            "Your work starts from tickets in Linear, GitHub, Jira or a similar tracker.",
+            "You run agents on remote machines over SSH and want that built in.",
+            "You want diff review, pull requests and CI checks inside the same app.",
+            "You do not need a written spec for each change."
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want each change to begin as an OpenSpec proposal that is validated and archived.",
+            "You manage several repositories and want Monospecs to let one session cross them.",
+            "You want Vault notes and reference folders that sessions can read or write.",
+            "You want the Microsoft Store edition or a Docker Compose container next to the desktop app.",
+            "You want AI-composed commit messages and an embedded Code Server."
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "A ticket-driven, branch-per-agent way of working as the main pattern, which is Emdash's core design.",
+            "Connecting to remote agent hosts over SSH; the user guide does not describe this as a HagiCode feature.",
+            "Headless CI or one-shot scripted jobs, where calling the agent CLI directly is the better fit.",
+            "Teams that refuse proposal discipline; free editions cap concurrent proposals at 3.",
+            "Machines where the agent CLI is not yet installed and signed in, because HagiCode leaves that step to you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-5",
+      "title": "Running Emdash and HagiCode on one machine",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Emdash and HagiCode can run on one computer because both start the agent CLIs you installed. Neither manages the other's sessions, and a worktree created by one is not tracked by the other.",
+            "A clean split is to send ticket-driven, branch-per-agent runs to Emdash and spec-first changes to HagiCode, assigning each repository to one tool at a time."
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Emdash from its releases page, the Homebrew cask or the package for your platform.",
+            "2. Install the free HagiCode Desktop app for Windows, macOS or Linux.",
+            "3. Install and sign in to the agent CLIs you use; both apps call them and bill them as before.",
+            "4. Hand each repository to one tool at a time, so the same branch is never edited from two places.",
+            "5. In HagiCode, open the repository as a project and choose the Agent CLI for each session.",
+            "6. Before merging, review the branches and worktrees in each tool's own interface."
+          ]
+        },
+        {
+          "id": "emdash-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "Check these before running both",
+          "content": [
+            "Emdash's agent hooks act only on sessions it starts itself, so HagiCode sessions do not show in Emdash's status.",
+            "HagiCode does not manage Emdash's worktrees or branches, and Emdash does not manage HagiCode's proposals.",
+            "Remote SSH hosts configured in Emdash are not shared with HagiCode."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Emdash",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "emdash-vs-hagicode-section-6-item-1",
+              "title": "Specs ahead of the branch",
+              "content": [
+                "Emdash isolates the branch but does not describe a spec lifecycle. HagiCode's OpenSpec proposals are written, validated, applied and archived, so the reasoning behind a change stays on record after the branch merges."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-2",
+              "title": "Agents workspace and Command View",
+              "content": [
+                "The Agents workspace lists the agents you have created with their CLI, model and health status. Command View shows several running sessions as tiles, and you can answer their questions from the tile."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-3",
+              "title": "Projects, Monospecs and Vault",
+              "content": [
+                "A HagiCode project can cover several repositories through Monospecs. Vault registers a folder as a Folder, CodeRef or Obsidian vault for sessions to read or write."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-4",
+              "title": "Commit messages and Code Server",
+              "content": [
+                "HagiCode writes commit messages from what the agent changed and embeds Code Server, so edits can be inspected without leaving the workbench."
+              ]
+            },
+            {
+              "id": "emdash-vs-hagicode-section-6-item-5",
+              "title": "Editions by install route",
+              "content": [
+                "Pick the route that suits you: the desktop download, a container for a server, or the Store package on Windows. Desktop and container are free, and the Store package offers an optional one-time TurboEngine purchase."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emdash-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "emdash-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Emdash is an Apache-2.0 desktop app built around one worktree and branch per agent, with ticket and SSH support; HagiCode is a workbench built around OpenSpec proposals and sessions.",
+            "Use Emdash alone for ticket-driven, branch-per-agent runs, and add HagiCode when each change also needs a written proposal and a commit record.",
+            "Emdash's pricing, hosted options and release stage are not stated in its README, so check the repository and its releases page before you commit to it."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Emdash open source?",
+      "answer": "Yes. Its README states an Apache-2.0 licence for the generalaction/emdash repository on GitHub. Unofficial forks exist under other names, so check the upstream source."
+    },
+    {
+      "question": "Is Emdash the same as Conductor?",
+      "answer": "No. Emdash is often listed as a Conductor alternative, but its README describes its own open-source desktop app. This article does not compare it with Conductor."
+    },
+    {
+      "question": "Which agents does Emdash run?",
+      "answer": "Its README says it auto-detects Claude Code, Codex, Cursor, OpenCode, Amp, Devin, Qwen Code, Droid and GitHub Copilot when they are installed on the machine."
+    },
+    {
+      "question": "Can Emdash run agents on a remote server?",
+      "answer": "Yes. The README describes remote work over SSH and SFTP, with SSH agent, key or password authentication."
+    },
+    {
+      "question": "Can Emdash and HagiCode be used together?",
+      "answer": "Yes, on one computer, since both start installed agent CLIs. Neither reads the other's sessions, so give each repository to one tool at a time."
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "orca-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Orca vs HagiCode: Features and Comparison",
+    "description": "Orca is a free, MIT-licensed desktop IDE for CLI coding agents in git worktrees, with bots and remote runs. Compare features and fit with HagiCode."
+  },
+  "summary": "Orca is an open-source desktop IDE that runs many CLI coding agents side by side, each task in its own git worktree, with bots and remote runtimes. HagiCode is a workbench at the same layer. This page compares the two and shows when each one fits.",
+  "sections": [
+    {
+      "id": "orca-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Orca is an open-source desktop IDE for running coding agents such as Claude Code, Codex and Grok in parallel. Each task gets its own git worktree, terminal and browser tab, and the project describes the app as free on macOS, Windows and Linux. HagiCode is a desktop and web workbench at the same layer, and the two do not depend on each other.",
+            "Choose Orca when you want Slack, Linear or GitHub events to start agent work, and remote runs on SSH hosts or cloud VMs. Choose HagiCode when the work should start as an OpenSpec proposal and finish as an AI-composed commit. The two can drive the same installed agent CLIs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-2",
+      "title": "Orca vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Orca",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "orca-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Open-source desktop IDE for running coding agents side by side, in chat or terminal view",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "Desktop app for macOS, Windows and Linux; a Remote Orca Server; iOS and Android companion apps",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Free and open source under the MIT License; you bring your own agent subscriptions; an Enterprise page is linked, other paid tiers not stated",
+                "Desktop and Container editions are free; the Store edition is free with an optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Any CLI agent that runs in a terminal; the README names Claude Code, Codex, Grok, Cursor, GitHub Copilot, OpenCode and others",
+                "Agent CLIs you install and select per session, such as Claude Code, Codex and Grok Build"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Model and provider access",
+                "Hosts no models; you bring your own Claude Code, Codex or OpenCode subscription",
+                "Hosts no models; uses whatever agent CLI is signed in, so cost stays with the provider"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Parallel work and isolation",
+                "Every task gets its own git worktree, terminal and browser tab; worker agents run in their own workspaces",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Automation and triggers",
+                "Bots started from Slack, Linear or GitHub, schedules, and triggers on pull requests, failed checks or webhooks",
+                "Scheduled plans are documented in the user guide; chat-triggered bots are not described in the docs compared here"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Remote and mobile use",
+                "Remote Orca Server, SSH hosts and per-workspace cloud VMs; a mobile app for pings and chat replies",
+                "Desktop and web clients; the workbench header has a button that shows a QR code for opening it on a phone, and the user docs describe no native phone app"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Spec and planning workflow",
+                "Review diffs, leave notes on exact lines and send them back to the agent; no proposal lifecycle is described",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Git and commit handling",
+                "Drafts commit messages and pull requests from the diff, and sends failing checks or review comments back to an agent",
+                "AI-composed commits, Git management, GitHub integration and an embedded Code Server editor"
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-2-row-11",
+              "cells": [
+                "Best for",
+                "Developers who run many agents across machines and want bots that start work from issues and chat",
+                "Developers who want a GUI, a spec discipline and a commit workflow over the agent CLIs they already use"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-3",
+      "title": "What Orca does well",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "orca-vs-hagicode-section-3-item-1",
+              "title": "Bots that start from issue trackers",
+              "content": [
+                "The README describes asking a bot in Slack, Linear or GitHub to fix a bug and returning to a pull request. Bots run on your own Claude Code or Codex, and schedules or triggers can start them on a weekday or when a pull request opens."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-2",
+              "title": "Chat view or raw terminal for each agent",
+              "content": [
+                "Any agent can run in a Chat UI or as the raw CLI, and a conversation can move between the two without losing context, according to the docs."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-3",
+              "title": "Remote runs that outlive the laptop",
+              "content": [
+                "Pair a Remote Orca Server, use an SSH host, or give a worktree its own cloud VM. The README says agents keep running when the laptop sleeps."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-3-item-4",
+              "title": "Review notes that go back to the agent",
+              "content": [
+                "Notes can be left on exact changed lines and sent to the agent. Failing checks and pull request review comments can be sent back the same way, so the fix stays in the same thread."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-4",
+      "title": "When to choose Orca, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You want Slack, Linear or GitHub events to start agent work and return with a pull request.",
+            "You run worker agents on SSH hosts or cloud VMs and want them to keep going when the laptop sleeps.",
+            "You want an open-source IDE under the MIT License with a community plugin catalogue.",
+            "You want some agents in a chat view and others in the raw terminal, inside one app.",
+            "You want your agents to create worktrees and start workers from the command line."
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want each change to begin as an OpenSpec proposal that is validated and archived afterwards.",
+            "You want AI-composed commit messages and a Code Server editor beside the agent's edits.",
+            "You want a Monospecs workspace that spans repositories, with Vault notes that later sessions reuse.",
+            "You want a Microsoft Store or Docker Compose edition next to the desktop app.",
+            "You want concurrent sessions across repositories in one Agents view, each with its status."
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "You want agents started by chat messages or issue trackers; HagiCode's user docs do not describe that kind of bot.",
+            "You want remote runs on SSH hosts or cloud VMs as a built-in feature; that is where Orca is stronger.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "It needs at least one agent CLI installed and signed in first, because HagiCode does not install or update it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-5",
+      "title": "Using Orca together with HagiCode",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "Orca and HagiCode both start agent CLIs that are already installed on your machine. Orca's worktrees are ordinary git worktrees, so a repository you open in one tool can also be opened in the other.",
+            "No built-in link exists between the two products, so a session started in one is not visible in the other. The repository and its branches are the shared record."
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Orca from orca.dev or its GitHub releases, and sign in to the agent you plan to use.",
+            "2. Install HagiCode Desktop (free) for Windows, macOS or Linux.",
+            "3. Use Orca for bot-driven runs and remote worktrees, and HagiCode for OpenSpec proposals and AI commits.",
+            "4. Open the same repository in the second tool only after the first has committed or stashed its work.",
+            "5. Check the branch and worktree in Git before you move a task from one tool to the other by hand.",
+            "6. Uninstall either app at any time; the agent CLI and the repository stay as they were."
+          ]
+        },
+        {
+          "id": "orca-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "What to expect side by side",
+          "content": [
+            "Model usage is billed by the provider behind each agent CLI, not by either app.",
+            "Orca's mobile companion is paired with an Orca instance, so the instance it pairs with must be running.",
+            "Orca's Design Mode and Computer Use features act on browsers and desktop apps; review their permissions before you turn them on."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Orca",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "orca-vs-hagicode-section-6-item-1",
+              "title": "OpenSpec proposals before the diff",
+              "content": [
+                "Orca's review notes and check feedback work on a finished diff. An OpenSpec proposal comes first: it is written, validated, applied and archived, so the plan behind each change is on record."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-2",
+              "title": "AI commits and Code Server",
+              "content": [
+                "HagiCode drafts the commit message from the agent's changes, and the embedded Code Server lets you open the project in an editor without leaving the workbench."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-3",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets one session cover several repositories, and Vault keeps notes and reference projects for later sessions to draw on."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-4",
+              "title": "Three editions",
+              "content": [
+                "HagiCode ships as a desktop app, a Docker Compose container and a Microsoft Store edition. The desktop and container editions are free; the Store edition has an optional one-time TurboEngine purchase."
+              ]
+            },
+            {
+              "id": "orca-vs-hagicode-section-6-item-5",
+              "title": "Stated limits on free editions",
+              "content": [
+                "Free editions allow 3 concurrent OpenSpec proposals, and TurboEngine raises that limit to 32. Those numbers are written into the product's own documentation, so you can plan around them."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orca-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "orca-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Orca is a free, MIT-licensed desktop IDE that runs many CLI agents in worktrees, and adds bots, remote runs and a mobile companion.",
+            "HagiCode is a workbench at the same layer that adds OpenSpec proposals, AI-composed commits and cross-repository context to the agents you run.",
+            "For bot-triggered work and remote runs, Orca is the better fit; for spec-driven changes that end in a reviewed commit, HagiCode is."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Orca free?",
+      "answer": "Orca's site describes it as free and open source for macOS, Windows and Linux, under the MIT License. You still pay for your own agent subscriptions. The site links an Enterprise page, and other paid tiers are not stated in the pages checked."
+    },
+    {
+      "question": "Which agents does Orca support?",
+      "answer": "Any CLI agent that runs in a terminal. The README names Claude Code, Codex, Grok, Cursor, GitHub Copilot, OpenCode and others."
+    },
+    {
+      "question": "Does Orca isolate parallel tasks?",
+      "answer": "Yes. Each task gets its own git worktree, and the docs say every worktree is a real git worktree, so plain git commands work inside it."
+    },
+    {
+      "question": "Can HagiCode and Orca use the same agent?",
+      "answer": "Yes, if the agent CLI is installed and signed in on the machine. Both start the local CLI. The two products have no built-in integration, and each manages its own sessions."
+    },
+    {
+      "question": "Is Orca mature?",
+      "answer": "The repository is MIT licensed, publishes a changelog through its releases page and is actively updated. Its docs do not give a formal stability statement, so check the release notes before a team rollout."
+    }
+  ]
+}

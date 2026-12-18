@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "conductor-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "zh-CN",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Conductor 对比 HagiCode:功能与差异",
+    "description": "Conductor 是 macOS 应用,可并行运行 Claude Code、Codex 等 Agent,并提供可选的云端沙箱。对比功能与适用场景,看 HagiCode 如何配合。"
+  },
+  "summary": "Conductor 是一款 Mac 应用,可以同时运行 Claude Code、Codex 等 Agent,每个任务各占一个独立工作区,付费套餐还提供云端沙箱。HagiCode 是同一层级的工作台。本文对比两者,并说明两者如何配合使用。",
+  "sections": [
+    {
+      "id": "conductor-vs-hagicode-section-1",
+      "title": "简短结论",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Conductor 是一款 Mac 应用,可以同时运行多个编程 Agent,例如 Claude Code、Codex、Cursor 和 OpenCode,每个任务都在自己的独立工作区里进行。官方文档说明它暂不支持 Windows 和 Linux,付费套餐另有云端工作区,让 Agent 在远程沙箱中运行。HagiCode 是同一层级的桌面与 Web 工作台,运行于 Windows、macOS 和 Linux。",
+            "如果你在 Mac 上工作,想要一个专注于并行 Agent 工作区的应用,并且希望审阅差异、合并和可选的云端运行都在同一处完成,选 Conductor。如果一次改动需要 OpenSpec 提案和 AI 生成的提交,或者你不在 macOS 上工作,选 HagiCode。两者都可以驱动同一台机器上已安装并登录的 Agent CLI。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-2",
+      "title": "Conductor 与 HagiCode 对比一览",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "对比项",
+            "Conductor",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "conductor-vs-hagicode-section-2-row-1",
+              "cells": [
+                "定位",
+                "在并行工作区中运行 Claude Code、Codex、Cursor 等 Agent 的 Mac 应用",
+                "桌面与 Web 的 AI 编程工作台,驱动你自己安装的 Agent CLI"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-2",
+              "cells": [
+                "界面与平台",
+                "macOS 桌面应用;官网还列出 iOS 应用和 API,而云端常见问题称手机应用“即将推出”;文档称暂不支持 Windows 与 Linux",
+                "桌面版支持 Windows、macOS、Linux;另有 Docker Compose 容器版和 Microsoft Store 版"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-3",
+              "cells": [
+                "价格与授权",
+                "套餐为 Pro、Teams(仅限邀请)和 Enterprise;所查看的文档没有列出价格;云端算力暂不另收费,计划改为按用量计费;开源状态与许可未说明",
+                "桌面版与容器版免费;Store 版免费,可选一次性购买 TurboEngine"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-4",
+              "cells": [
+                "支持的 Agent",
+                "Claude Code、Codex、Cursor、OpenCode、Muse Code 和 Antigravity",
+                "你安装的 Agent CLI,会话中逐个选择,例如 Claude Code、Codex、Grok Build"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-5",
+              "cells": [
+                "模型与服务商",
+                "沿用 Mac 上已有的 Agent 登录;可自带订阅或 API 密钥,云端工作区同样适用",
+                "不托管模型,沿用 Agent CLI 已登录的账号,费用仍归服务商"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-6",
+              "cells": [
+                "工作区隔离",
+                "每个任务有自己的工作区、分支、文件、终端和差异,基于 Git worktree;云端工作区则运行在云端沙箱中",
+                "多个会话跨仓库同时运行,在 Agents 视图中统一管理"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-7",
+              "cells": [
+                "审阅与合并",
+                "在应用内审阅差异、创建拉取请求、合并并归档工作区",
+                "在 GUI 中审阅差异与工具调用,旁边有 AI 生成的提交信息和 Code Server"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-8",
+              "cells": [
+                "规范与规划流程",
+                "官方文档未描述提案的生命周期",
+                "OpenSpec 提案:提出、校验、应用、归档;免费版同时 3 个提案,TurboEngine 提升到 32 个"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-9",
+              "cells": [
+                "远程与手机",
+                "云端工作区在关闭应用后仍继续运行(付费套餐);Teams 套餐有 Conductor Multiplayer 共享工作区;官网列出 iOS 应用和 API",
+                "桌面与 Web 客户端,另有 Docker Compose 容器版"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-10",
+              "cells": [
+                "最适合",
+                "想并行运行 Agent、并在一个应用里完成审阅、合并和可选云端运行的 Mac 开发者与团队",
+                "需要在 Windows、macOS 和 Linux 上使用图形界面、规范流程与提交工作流的开发者"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-3",
+      "title": "Conductor 的强项",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "conductor-vs-hagicode-section-3-item-1",
+              "title": "并行 Agent 各占独立工作区",
+              "content": [
+                "文档称每个任务都有自己的工作区、分支、文件、终端和差异,底层使用 Git worktree,因此多个 Agent 可以在同一个项目上并排工作,而不会挤在同一个会话里。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-2",
+              "title": "审阅、拉取请求与合并集中在一处",
+              "content": [
+                "文档称,工作完成后你可以在同一个应用里审阅差异、创建拉取请求、合并并归档工作区。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-3",
+              "title": "多家厂商的 Agent 放在一个应用里",
+              "content": [
+                "官方文档列出了 Claude Code、Codex、Cursor、OpenCode、Muse Code 和 Antigravity,因此一个窗口就能容纳多家厂商的 Agent。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-4",
+              "title": "云端工作区与共享工作区",
+              "content": [
+                "云端工作区把 Agent 放在云端沙箱里运行,关闭应用后仍会继续工作;本地会话则会随 Mac 关机而结束。在 Teams 套餐中,Conductor Multiplayer 让同事可以共享工作区并一起给 Agent 下指令。文档称 Teams 仅限邀请,云端算力暂不另收费。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-4",
+      "title": "什么时候选 Conductor,什么时候选 HagiCode",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "你在 Mac 上工作,希望这个并行 Agent 应用就是完整的工作环境。",
+            "你希望在一个窗口里并排使用 Claude Code、Codex、Cursor 和 OpenCode。",
+            "你喜欢审阅、拉取请求和合并都内置在同一个应用中的流程。",
+            "你愿意把差异审阅当作每次改动的记录,不需要先写规范。",
+            "你希望关闭应用后 Agent 仍在云端沙箱里继续运行,或者希望同事实时共享同一个工作区。"
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "你希望每次改动都从 OpenSpec 提案开始,最后归档并保留理由。",
+            "你需要 Windows 或 Linux 支持,而 Conductor 文档称这两者暂不可用。",
+            "你希望 Agent 改动旁边就有 AI 生成的提交信息和 Code Server 编辑器。",
+            "你想用 Vault 笔记和 Monospecs 在多个仓库之间保留上下文。",
+            "你希望在桌面版之外,还有 Docker Compose 版或 Microsoft Store 版可选。"
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "HagiCode 不适合的场景",
+          "content": [
+            "你希望尽可能简短的上手过程;HagiCode 在第一次会话之前需要你准备 Agent CLI 并完成登录。",
+            "你只想要一个 Mac 应用,不需要围绕它再引入提案流程。",
+            "不想引入提案和规范流程的团队;免费版同时最多 3 个提案。",
+            "需要先装好并登录至少一个 Agent CLI,因为 HagiCode 不负责安装或更新它。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-5",
+      "title": "把 Conductor 和 HagiCode 一起用",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "在 Mac 上,Conductor 和 HagiCode 都可以用机器上已有的登录来运行 Claude Code 或 Codex。两者的文档都没有描述与对方的集成。",
+            "每个仓库仍是普通的 Git 仓库,两个工具都可以在其中工作。分支和提交历史是两者之间共同的记录。"
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. 在 Mac 上安装 Conductor,并登录你打算使用的 Agent。",
+            "2. 安装适用于 macOS 的 HagiCode Desktop(免费)。",
+            "3. 用 Conductor 管理一组并行工作区,用 HagiCode 做 OpenSpec 提案和 AI 提交。",
+            "4. 在同一个仓库中切换工具之前,先提交或暂存另一个工具的改动。",
+            "5. 每次运行结束后在 Git 中检查分支,因为两者都读不到对方的会话。",
+            "6. 随时可以卸载任一应用;Agent CLI 和仓库都保持原样。"
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "并排使用时需要注意",
+          "content": [
+            "Agent 的用量由各自背后的服务商计费,与这两个应用无关。",
+            "Conductor 的文档提到了 Pro、Teams 和 Enterprise 套餐,但没有列出价格,团队推广前请先查看其条款。",
+            "云端工作区运行在 Conductor 的沙箱里,而不是你的机器上;本地会话会在关闭应用或 Mac 关机时结束,所以要先决定每个任务在哪里运行。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-6",
+      "title": "HagiCode 在 Conductor 之外增加了什么",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "conductor-vs-hagicode-section-6-item-1",
+              "title": "差异之前先有 OpenSpec 提案",
+              "content": [
+                "Conductor 的审阅步骤面对的是已经完成的差异。OpenSpec 提案则排在前面:它被编写、校验、应用并归档,所以每次改动的计划在审阅代码之前就已经有据可查。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-2",
+              "title": "AI 提交与 Code Server",
+              "content": [
+                "HagiCode 会根据 Agent 的改动起草提交信息,内嵌的 Code Server 则让你在会话旁边的编辑器中阅读项目。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-3",
+              "title": "Monospecs 与 Vault",
+              "content": [
+                "Monospecs 让一个会话可以跨越多个仓库,Vault 保存笔记和参考项目,供之后的会话使用。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-4",
+              "title": "Windows、macOS 与 Linux",
+              "content": [
+                "HagiCode 桌面版运行于 Windows、macOS 和 Linux,同一个工作台还以 Docker Compose 容器版和 Microsoft Store 版的形式提供。"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-5",
+              "title": "事先写明的并发上限",
+              "content": [
+                "免费版允许 3 个并发 OpenSpec 提案,TurboEngine 可以把这一上限提高到 32 个。这些上限写在产品文档中,团队可以在开工前据此安排工作量。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-7",
+      "title": "结论",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Conductor 是一款 Mac 应用,在 Git worktree 中运行多个 Agent,审阅与合并集中在一处,付费套餐提供云端沙箱和共享工作区;暂不支持 Windows 与 Linux。",
+            "HagiCode 是同一层级的工作台,增加 OpenSpec 提案、AI 提交和跨仓库上下文,运行于 Windows、macOS 和 Linux。",
+            "如果你只在一台 Mac 上工作,并且想要一个专注的并行 Agent 应用,Conductor 可能已经足够;当工作需要书面提案和提交流程时,再加上 HagiCode。"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Conductor 免费吗?",
+      "answer": "不完全免费。文档提到 Pro、Teams 和 Enterprise 套餐,云端工作区属于这些套餐,但所查看的页面没有列出价格。云端算力暂不另收费,计划改为按用量计费,最新条款请到 conductor.build 确认。"
+    },
+    {
+      "question": "Conductor 能在 Windows 或 Linux 上运行吗?",
+      "answer": "暂时不能。文档称 Conductor 暂不支持 Windows 和 Linux,并提供登记入口,准备好后会通知你。"
+    },
+    {
+      "question": "Conductor 如何隔离并行 Agent?",
+      "answer": "按照文档,每个任务都有自己的工作区、分支、文件、终端和差异,Conductor 用 Git worktree 来实现。云端工作区则运行在云端沙箱中。"
+    },
+    {
+      "question": "HagiCode 和 Conductor 能用同一个 Agent 吗?",
+      "answer": "可以,前提是该 Agent CLI 已在同一台 Mac 上安装并登录。两者的文档都没有描述与对方的集成。"
+    },
+    {
+      "question": "Conductor 还是 HagiCode 该选哪个?",
+      "answer": "需要一个专注的 Mac 应用来并行运行 Agent、并可选云端运行时,选 Conductor。每次改动都需要 OpenSpec 提案和 AI 生成的提交,或者需要 Windows 或 Linux 支持时,再加上 HagiCode。"
+    }
+  ]
+}

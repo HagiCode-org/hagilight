@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "conductor-vs-hagicode",
+  "category": "vs-hagicode",
+  "locale": "en-US",
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "seo": {
+    "title": "Conductor vs HagiCode: Features and Comparison",
+    "description": "Conductor is a macOS app, with optional cloud sandboxes, that runs Claude Code, Codex and other agents in parallel. Compare features and fit with HagiCode."
+  },
+  "summary": "Conductor is a Mac app for running Claude Code, Codex and other agents at once, each task in its own workspace, with optional cloud sandboxes on paid plans. HagiCode is a workbench at the same layer. This page compares the two and shows how both can be used.",
+  "sections": [
+    {
+      "id": "conductor-vs-hagicode-section-1",
+      "title": "Short answer",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-1-answer",
+          "type": "rich-text",
+          "content": [
+            "Conductor is a Mac app for running several coding agents at once, such as Claude Code, Codex, Cursor and OpenCode, each in its own isolated workspace. Its docs say it is not available for Windows or Linux yet, and paid plans add Cloud workspaces that run agents in remote sandboxes. HagiCode is a desktop and web workbench at the same layer, and it runs on Windows, macOS and Linux.",
+            "Choose Conductor when you work on a Mac and want one focused app for parallel agent workspaces, with diff review, merge and optional cloud runs built in. Choose HagiCode when a change needs an OpenSpec proposal and an AI-composed commit, or when you work outside macOS. Both can drive agent CLIs that are installed and signed in on the same machine."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-2",
+      "title": "Conductor vs HagiCode at a glance",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-2-table",
+          "type": "comparison-table",
+          "headers": [
+            "Dimension",
+            "Conductor",
+            "HagiCode"
+          ],
+          "rows": [
+            {
+              "id": "conductor-vs-hagicode-section-2-row-1",
+              "cells": [
+                "What it is",
+                "Mac app that runs Claude Code, Codex, Cursor and other agents in parallel workspaces",
+                "Desktop and web AI programming workbench that drives Agent CLIs you install"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-2",
+              "cells": [
+                "Interface and platforms",
+                "macOS desktop app; its homepage also lists an iOS app and an API, while the Cloud FAQ calls the mobile app 'coming soon'; the docs say Windows and Linux are not available yet",
+                "Desktop app for Windows, macOS and Linux; Docker Compose container; Microsoft Store edition"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-3",
+              "cells": [
+                "Pricing and licensing",
+                "Pro, Teams (invite-only) and Enterprise plans; prices are not listed in the docs checked; no extra cloud compute fee for now, usage-based pricing planned; open-source status and licence not stated",
+                "Desktop and Container editions are free; the Store edition is free with an optional one-time TurboEngine purchase"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-4",
+              "cells": [
+                "Agents supported",
+                "Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity",
+                "Agent CLIs you install and select per session, such as Claude Code, Codex and Grok Build"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-5",
+              "cells": [
+                "Model and provider access",
+                "Uses the agent sign-ins already on the Mac; you can bring your own subscriptions or API keys, in cloud workspaces too",
+                "Hosts no models; uses whatever agent CLI is signed in, so cost stays with the provider"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-6",
+              "cells": [
+                "Workspace isolation",
+                "Each task gets its own workspace, branch, files, terminal and diff, built on Git worktrees; Cloud workspaces run in a cloud sandbox instead",
+                "Several concurrent sessions across repositories, managed from an Agents view"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-7",
+              "cells": [
+                "Review and merge",
+                "Review the diff, open a pull request, merge and archive the workspace from the app",
+                "Diffs and tool calls reviewed in the GUI, with AI-composed commit messages and Code Server beside them"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-8",
+              "cells": [
+                "Spec and planning workflow",
+                "No proposal lifecycle is described in the official docs",
+                "OpenSpec proposals: propose, validate, apply, archive; 3 concurrent on free editions, 32 with TurboEngine"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-9",
+              "cells": [
+                "Remote and mobile use",
+                "Cloud workspaces keep running after the app is closed (paid plans); Conductor Multiplayer shares workspaces on Teams; an iOS app and an API are listed on the homepage",
+                "Desktop and web clients, plus a Docker Compose container edition"
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-2-row-10",
+              "cells": [
+                "Best for",
+                "Mac developers and teams who want parallel agent workspaces, with review, merge and optional cloud runs in one app",
+                "Developers who want a GUI, spec discipline and a commit workflow across Windows, macOS and Linux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-3",
+      "title": "What Conductor does well",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-3-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "conductor-vs-hagicode-section-3-item-1",
+              "title": "Parallel agents in separate workspaces",
+              "content": [
+                "The docs say each task gets its own workspace, branch, files, terminal and diff, using Git worktrees, so several agents can work on one project side by side without crowding a single session."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-2",
+              "title": "Review, pull request and merge in one place",
+              "content": [
+                "When the work is ready, the docs say you review the diff, open a pull request, merge and archive the workspace from the same app."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-3",
+              "title": "Several vendors' agents in one app",
+              "content": [
+                "The official docs list Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity, so one window can host agents from several vendors."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-3-item-4",
+              "title": "Cloud and shared workspaces",
+              "content": [
+                "A Cloud workspace runs the agent in a cloud sandbox that keeps working after you close the app, whereas local sessions end with the Mac. On the Teams plan, Conductor Multiplayer lets teammates share a workspace and prompt agents together. The docs say Teams is invite-only and cloud compute has no extra fee for now."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-4",
+      "title": "When to choose Conductor, and when to choose HagiCode",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-4-choose-agent",
+          "type": "bullet-list",
+          "items": [
+            "You work on a Mac and want the parallel-agent app to be the whole environment.",
+            "You want Claude Code, Codex, Cursor and OpenCode side by side in one window.",
+            "You like a review, pull request and merge flow built into the same app.",
+            "You are content to review diffs as the record of each change, without writing a spec first.",
+            "You want agents to keep running in a cloud sandbox after you close the app, or teammates to share a workspace live."
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-4-choose-hagicode",
+          "type": "bullet-list",
+          "items": [
+            "You want each change to start from an OpenSpec proposal and end archived with its reason.",
+            "You need Windows or Linux, which the Conductor docs say are not available yet.",
+            "You want AI-composed commit messages and a Code Server editor beside the agent's edits.",
+            "You want context from Vault and Monospecs to follow your work from one repository to the next.",
+            "You want a Docker Compose or Microsoft Store edition next to the desktop app."
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-4-not-a-fit",
+          "type": "callout",
+          "tone": "warning",
+          "title": "Where HagiCode is not the right tool",
+          "content": [
+            "You want the shortest possible setup; HagiCode asks for an agent CLI and a sign-in before the first session.",
+            "You want a single Mac app and nothing else, with no proposal workflow around it.",
+            "Teams that do not want proposal and spec discipline; free editions also cap concurrent proposals at 3.",
+            "It needs at least one agent CLI installed and signed in first, because HagiCode does not install or update it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-5",
+      "title": "Using Conductor together with HagiCode",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-5-intro",
+          "type": "rich-text",
+          "content": [
+            "On a Mac, Conductor and HagiCode can both run Claude Code or Codex with the sign-ins already on the machine. Neither product's documentation describes an integration with the other.",
+            "Each repository stays an ordinary Git repository, so either tool can work in it. The branch and commit history are the shared record between them."
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-5-steps",
+          "type": "bullet-list",
+          "items": [
+            "1. Install Conductor on your Mac and sign in to the agents you plan to use.",
+            "2. Install HagiCode Desktop for macOS (free).",
+            "3. Use Conductor for a set of parallel workspaces, and HagiCode for OpenSpec proposals and AI commits.",
+            "4. Before you switch tools on the same repository, commit or stash what the other tool changed.",
+            "5. Review the branch in Git after each run, since neither tool reads the other's session.",
+            "6. Remove either app at any time; the agent CLIs and the repository stay as they were."
+          ]
+        },
+        {
+          "id": "conductor-vs-hagicode-section-5-notes",
+          "type": "callout",
+          "tone": "info",
+          "title": "What to expect side by side",
+          "content": [
+            "Agent usage is billed by the provider behind each agent, not by either app.",
+            "Conductor's docs name Pro, Teams and Enterprise plans but list no prices, so check its terms before you plan a team rollout.",
+            "Cloud workspaces run in Conductor's sandboxes rather than on your machine, and local sessions end when you close the app or shut down the Mac, so decide where each task should run."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-6",
+      "title": "What HagiCode adds beyond Conductor",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-6-capabilities",
+          "type": "capability-list",
+          "items": [
+            {
+              "id": "conductor-vs-hagicode-section-6-item-1",
+              "title": "OpenSpec proposals before the diff",
+              "content": [
+                "Conductor's review step looks at a finished diff. An OpenSpec proposal comes first: it is written, validated, applied and archived, so the plan for each change is on record before any code is reviewed."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-2",
+              "title": "AI commits and Code Server",
+              "content": [
+                "HagiCode composes the commit message from the agent's edits, and an embedded Code Server lets you read the project in an editor beside the session."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-3",
+              "title": "Monospecs and Vault",
+              "content": [
+                "Monospecs lets a session span several repositories, and Vault keeps notes and reference projects that later sessions can use."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-4",
+              "title": "Windows, macOS and Linux",
+              "content": [
+                "HagiCode's desktop app runs on Windows, macOS and Linux, and the same workbench is also offered as a Docker Compose container and a Microsoft Store edition."
+              ]
+            },
+            {
+              "id": "conductor-vs-hagicode-section-6-item-5",
+              "title": "Concurrency limits stated up front",
+              "content": [
+                "The free editions allow 3 concurrent OpenSpec proposals, and TurboEngine raises that to 32. The limits are published in the product docs, so a team can size its work before starting."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conductor-vs-hagicode-section-7",
+      "title": "The bottom line",
+      "blocks": [
+        {
+          "id": "conductor-vs-hagicode-section-7-bullets",
+          "type": "bullet-list",
+          "items": [
+            "Conductor is a Mac app that runs several agents in Git worktrees, with diff review and merge in one place and cloud sandboxes and shared workspaces on paid plans; it is not available for Windows or Linux yet.",
+            "HagiCode is a workbench at the same layer that adds OpenSpec proposals, AI-composed commits and cross-repository context, on Windows, macOS and Linux.",
+            "If you work on one Mac and want a focused parallel-agent app, Conductor may be enough; add HagiCode when the work needs a written proposal and a commit workflow."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Conductor free?",
+      "answer": "Not entirely. Its docs name Pro, Teams and Enterprise plans, with Cloud workspaces on those plans, but the pages checked list no prices. Cloud compute carries no extra fee for now and usage-based pricing is planned, so check conductor.build for current terms."
+    },
+    {
+      "question": "Does Conductor run on Windows or Linux?",
+      "answer": "Not yet. The docs say Conductor is not available for Windows or Linux and offer a sign-up to be told when it is ready."
+    },
+    {
+      "question": "How does Conductor isolate parallel agents?",
+      "answer": "According to the docs, each task gets its own workspace, branch, files, terminal and diff, and Conductor uses Git worktrees to do it. Cloud workspaces run in a cloud sandbox instead."
+    },
+    {
+      "question": "Can HagiCode and Conductor use the same agent?",
+      "answer": "Yes, if the agent CLI is installed and signed in on the same Mac. Neither product's documentation describes an integration with the other."
+    },
+    {
+      "question": "Conductor or HagiCode: which should I pick?",
+      "answer": "Use Conductor for a focused Mac app with parallel agent workspaces and optional cloud runs. Add HagiCode when each change needs an OpenSpec proposal and an AI-composed commit, or when you need Windows or Linux."
+    }
+  ]
+}
