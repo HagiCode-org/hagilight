@@ -71,7 +71,7 @@ Plain Astro integrations and components (`astro` `>=7`):
 
 | Import | Provides |
 | --- | --- |
-| `@hagicode/hagilight/integration` | `hagilight()` (sitemap, robots.txt, and RSS feeds by default), `hagilightFavicon()`, and their option types |
+| `@hagicode/hagilight/integration` | `hagilight()` (sitemap, robots.txt, RSS feeds, and a 404 page by default), `hagilightFavicon()`, and their option types |
 | `@hagicode/hagilight/SEOHead` | Canonical, Open Graph, Twitter, and JSON-LD head entries |
 | `@hagicode/hagilight/Footer` | Shared footer with `Powered By hagilight@<version>` attribution |
 
@@ -85,7 +85,7 @@ that core-only footer (with no feature-package attribution) or switch to
 
 A Starlight plugin (`@astrojs/starlight` `^0.42.4`, `astro` `^7.3.5`) that adds
 the localized header, language chooser, and footer links; content-width toggle;
-custom 404 page; end-of-article HagiCode introduction; floating promotion
+image lightbox and extension points; custom 404 page; end-of-article HagiCode introduction; floating promotion
 banner; AI translation or authorship disclosures; SEO metadata and multilingual
 page discovery; RSS feeds; Google Analytics, PostHog and 51LA; and the shared favicon.
 Its Footer appends `Powered By hagilight-starlight@<version>` using the exact
@@ -123,7 +123,7 @@ for sites that compose their own Starlight overrides.
 
 ## `@hagicode/hagilight-docusaurus`
 
-A Docusaurus 3 plugin that adds the Hagilight footer, promotion banner, analytics, SEO metadata, and discovery files (`sitemap.xml`, `robots.txt`, `rss.xml`) to a Docusaurus site. It peers on `@docusaurus/core` and `@docusaurus/theme-classic` `^3.9.2`, depends only on the shared core, and exports the locale catalog from `@hagicode/hagilight-docusaurus/locales`.
+A Docusaurus 3 plugin that adds the Hagilight footer, promotion banner, analytics, SEO metadata, and discovery files (`sitemap.xml`, `robots.txt`, `rss.xml`) to a Docusaurus site. By default it also replaces the Docusaurus 404 page with a redirect page that forwards to the HagiCode index (`notFound: false` keeps the Docusaurus page). It peers on `@docusaurus/core` and `@docusaurus/theme-classic` `^3.9.2`, depends only on the shared core, and exports the locale catalog from `@hagicode/hagilight-docusaurus/locales`.
 
 ```js
 // docusaurus.config.mjs
@@ -157,7 +157,7 @@ Starlight's `hagilight()` and Docusaurus's `hagilightDocusaurus()` enable PostHo
 
 For plain Astro, `hagilight()` from `@hagicode/hagilight/integration` injects the same loader into the head of every page of a production build, and injects nothing when `@astrojs/starlight` is registered because the Starlight plugin then owns PostHog. To own the initialization yourself, set `analytics: { posthog: { enabled: false } }` and compose `import PostHog from '@hagicode/hagilight-core/PostHog'` and `<PostHog />` once in the common layout's `<head>`, alongside `@hagicode/hagilight-core/GoogleAnalytics` when configured. Non-Astro consumers use `posthogInitScript()` from `@hagicode/hagilight-core/posthog` without requiring Astro.
 
-Hagilight also sends a closed set of interaction events (404 views, Starlight search, code copies, language changes, and the end-of-article promotion impression): see the [core README](packages/core/README.md#interaction-events) for the events, their properties and the privacy rules. Search text is never sent by default. `analytics.posthog.searchQuery: 'zero-results'` (Starlight and Docusaurus) allows it for searches with no results only.
+Hagilight also sends a closed set of interaction events (404 views, Starlight search, code copies, language changes, the end-of-article promotion impression, and Starlight image lightbox opens): see the [core README](packages/core/README.md#interaction-events) for the events, their properties and the privacy rules. Search text is never sent by default. `analytics.posthog.searchQuery: 'zero-results'` (Starlight and Docusaurus) allows it for searches with no results only.
 
 All three integrations accept `analytics.posthog: { enabled?, apiKey?, searchQuery? }`, like Google Analytics: omitted options use the shared default; `{}` disables the provider; an explicit `enabled: true` requires a valid key. Use `{ apiKey: 'phc_Custom123' }` for another project or `{ enabled: false }` to opt out independently. The built-in project belongs to HagiCode. SDK defaults own PostHog navigation behavior. Keep one initialization owner; disable the provider if the site supplies PostHog itself. Starlight's generated Head owns SEO, GA and PostHog; preserving a custom Head requires disabling these features and composing them explicitly. See the [core](packages/core/README.md#posthog), [Starlight](packages/starlight/README.md#analytics), and [Docusaurus](packages/docusaurus/README.md#analytics-defaults) usage.
 
