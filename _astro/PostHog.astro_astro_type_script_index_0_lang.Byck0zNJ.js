@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/consent-gate.OwD4s3DV.js","_astro/consent.z21VOB_4.js"])))=>i.map(i=>d[i]);
+import{i as e}from"./posthog-events.C1NydoGz.js";import{n as t,t as n}from"./posthog-interactions.CfT5Xo-U.js";import{t as r}from"./preload-helper.DygEbaNj.js";var i=()=>{e(),n(),t()};document.querySelector(`script[data-hagilight-analytics="posthog"]`)?r(()=>import(`./consent-gate.OwD4s3DV.js`).then(e=>{e.onPostHogStarted(i),e.mountConsentGate()}),__vite__mapDeps([0,1])):i();
