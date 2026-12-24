@@ -14,6 +14,8 @@ export interface MermaidViewerOptions {
   source: () => SVGSVGElement | null;
   /** Wires trace or part focus on the viewer's copy of the diagram. */
   enhance: (canvas: HTMLElement, svg: SVGSVGElement, onSummary: (summary: MermaidTraceSummary | null) => void) => MermaidInteractionHandle;
+  /** Runs once the dialog is up. A returned function runs when it closes. */
+  onOpen?: () => void | (() => void);
   onClose: () => void;
 }
 
@@ -118,6 +120,7 @@ export function openMermaidViewer(options: MermaidViewerOptions): MermaidViewerH
 
   container.appendChild(dialog);
   dialog.showModal();
+  const release = options.onOpen?.();
   if (svg.classList.contains('flowchart')) normalizeMermaidSvgViewBox(svg);
   ensureSvgViewBox(svg);
   const size = naturalSize(svg);
@@ -358,6 +361,12 @@ export function openMermaidViewer(options: MermaidViewerOptions): MermaidViewerH
     }
   };
 
+  // Escape belongs to the open viewer. A drawer or panel around the diagram may listen on the document in the
+  // capture phase, so the keydown stops at the window, which captures first. The platform still sends `cancel`.
+  const keepEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && event.target instanceof Node && dialog.contains(event.target)) event.stopPropagation();
+  };
+
   // The platform asks to close on Escape. A pinned trace gives way first, so Escape peels one layer at a time.
   const onCancel = (event: Event) => {
     event.preventDefault();
@@ -379,6 +388,7 @@ export function openMermaidViewer(options: MermaidViewerOptions): MermaidViewerH
   stage.addEventListener('dblclick', onDoubleClick);
   dialog.addEventListener('keydown', onKeyDown);
   dialog.addEventListener('cancel', onCancel);
+  window.addEventListener('keydown', keepEscape, true);
   resize.observe(stage);
 
   const source = options.source();
@@ -391,8 +401,10 @@ export function openMermaidViewer(options: MermaidViewerOptions): MermaidViewerH
     resize.disconnect();
     focus.destroy();
     if (source) source.style.visibility = sourceBefore;
+    window.removeEventListener('keydown', keepEscape, true);
     dialog.close();
     dialog.remove();
+    if (typeof release === 'function') release();
     options.onClose();
   };
 

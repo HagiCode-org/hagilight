@@ -315,6 +315,8 @@ class MermaidDiagram {
     if (svgElement.classList.contains('flowchart')) normalizeMermaidSvgViewBox(svgElement);
     ensureSvgViewBox(svgElement);
     svgElement.setAttribute('aria-label', this.labels.diagramLabel);
+    // Only the inline diagram is capped: the viewer draws its own copy of the markup.
+    if (this.options.fit === 'natural') svgElement.style.maxWidth = `${svgElement.viewBox.baseVal.width}px`;
 
     const graph = buildMermaidGraph(svgElement);
     this.graph = graph;
@@ -420,6 +422,7 @@ class MermaidDiagram {
           onSummary(summary);
         });
       },
+      onOpen: this.options.onViewerOpen,
       onClose: () => {
         this.viewer = null;
       },

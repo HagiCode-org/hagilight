@@ -879,6 +879,63 @@ async function viewerChecks() {
     await waitFor(() => !dialog.isConnected, 'closed after the second Escape', 5000);
   });
 
+  await check('onViewerOpen runs when the viewer opens, and its release runs however it closes', async () => {
+    const log = [];
+    const { host, handle } = await open(undefined, {
+      onViewerOpen: () => {
+        log.push('open');
+        return () => log.push('close');
+      },
+    });
+    same(log, [], 'nothing before the viewer opens');
+    handle.expand();
+    await waitFor(() => dialogOf(host)?.dataset.state === 'open', 'viewer', 5000);
+    handle.collapse();
+    await waitFor(() => !dialogOf(host), 'closed', 5000);
+    same(log, ['open', 'close'], 'collapse');
+    handle.expand();
+    await waitFor(() => dialogOf(host)?.open, 'viewer again');
+    handle.destroy();
+    same(log, ['open', 'close', 'open', 'close'], 'destroy');
+  });
+
+  await check('Escape stays in the open viewer, away from capture listeners on the document', async () => {
+    const seen = [];
+    const listen = (event) => seen.push(event.key);
+    document.addEventListener('keydown', listen, true);
+    try {
+      const { host, handle } = await open();
+      handle.expand();
+      await waitFor(() => dialogOf(host)?.dataset.state === 'open', 'viewer', 5000);
+      const stage = dialogOf(host).querySelector('.mermaid-viewer-stage');
+      key(stage, 'Escape');
+      key(stage, '0');
+      same(seen, ['0'], 'only the other key reaches the document');
+      handle.collapse();
+      await waitFor(() => !dialogOf(host), 'closed', 5000);
+      key(document.body, 'Escape');
+      same(seen, ['0', 'Escape'], 'Escape flows again after closing');
+    } finally {
+      document.removeEventListener('keydown', listen, true);
+    }
+  });
+
+  await check('fit natural caps the inline diagram at its own width and leaves the viewer alone', async () => {
+    const { host, handle } = await open('flowchart LR\n  A --> B', { fit: 'natural' });
+    const svg = host.querySelector('.mermaid-diagram-container > svg');
+    const width = svg.viewBox.baseVal.width;
+    // The browser rounds the serialized length.
+    const cap = svg.style.maxWidth;
+    assert(Math.abs(Number.parseFloat(cap) - width) < 0.01, `cap: ${cap}, natural ${width}`);
+    host.style.width = '1200px';
+    assert(svg.getBoundingClientRect().width <= width + 1, `not scaled up: ${svg.getBoundingClientRect().width} > ${width}`);
+    handle.expand();
+    await waitFor(() => dialogOf(host)?.open, 'viewer');
+    same(dialogOf(host).querySelector('svg').style.maxWidth, 'none', 'viewer copy');
+    handle.update({ fit: 'width' });
+    await waitFor(() => host.querySelector('.mermaid-diagram-container > svg')?.style.maxWidth === '' && host.querySelector('.mermaid-expand'), 'uncapped render');
+  });
+
   await check('close settles the diagram back and restores the page', async () => {
     const { host } = await open();
     const inline = host.querySelector('.mermaid-diagram-container svg');

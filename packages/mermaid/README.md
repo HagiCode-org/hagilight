@@ -46,7 +46,8 @@ handle.destroy(); // discard pending renders and empty the element
 | `interaction` | `{ enabled: true }` | `enabled: false` renders a static diagram. `pin: false` leaves clicks to the host page (hover and keyboard focus still work). `reducedMotion` overrides the system setting. `onTraceChange` receives the trace or focus summary. |
 | `entrance` | `true` | `false` skips the first-view reveal. |
 | `viewer` | `true` | Adds an enlarge button to the toolbar and makes `handle.expand()` open the viewer. `false` removes both. |
-| `fit` | `'width'` | `'width'` fills the host's width and lets the height follow. `'contain'` fits the whole diagram in the host's height, for fixed-height tiles: give the host a height. |
+| `fit` | `'width'` | `'width'` fills the host's width and lets the height follow. `'natural'` does the same but never draws the diagram wider than its natural size. `'contain'` fits the whole diagram in the host's height, for fixed-height tiles: give the host a height. |
+| `onViewerOpen` | | Called when the enlarged viewer opens. A returned function runs when it closes, for any reason. |
 | `loadMermaid` | `import('mermaid')` | Supplies the `mermaid` module. Use it to control chunking or to test. |
 | `engine` | `'mermaid'` | `'mermaid'` or `'pele'`. Resolved from this option, then the stored choice (see below), then `'mermaid'`. An unrecognized value is ignored. |
 | `peleLoader` | `import('pele')` | Supplies the `pele` module when the Pele engine renders. Use it to control chunking or to test. |
@@ -109,7 +110,7 @@ The toolbar's enlarge button, or `handle.expand()`, opens the diagram in a modal
 - **Zoom:** scroll wheel or trackpad pinch (about the pointer), two-finger pinch on touch, the buttons, `+` and `-`.
 - **Move:** drag; a released drag coasts. Arrow keys move too.
 - **Fit and actual size:** the fit button or `0` fits the whole diagram, `1` shows it at its natural size. Double-click zooms in on a point, and again to return to fit.
-- **Close:** the close button, `Esc` (first releases a pinned trace), or `handle.collapse()`. Focus returns to the enlarge button.
+- **Close:** the close button, `Esc` (first releases a pinned trace), or `handle.collapse()`. Focus returns to the enlarge button. While the viewer is open, `Esc` stays inside it: page listeners, including capture listeners on `document`, do not receive it.
 
 With reduced motion the viewer opens and closes with no travel and the camera jumps instead of easing.
 

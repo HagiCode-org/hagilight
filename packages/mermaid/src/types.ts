@@ -181,10 +181,16 @@ export interface MermaidRenderOptions {
   viewer?: boolean;
   /**
    * How the diagram sizes inside its host. `width` fills the width and lets the height follow, so the host
-   * grows with the diagram. `contain` fits the whole diagram in the host's height, for fixed-height tiles.
-   * Defaults to `width`.
+   * grows with the diagram. `natural` does the same but never draws the diagram wider than its natural size,
+   * so a small one is not scaled up. `contain` fits the whole diagram in the host's height, for fixed-height
+   * tiles. Defaults to `width`.
    */
-  fit?: 'width' | 'contain';
+  fit?: 'width' | 'natural' | 'contain';
+  /**
+   * Called when the enlarged viewer opens. A returned function runs when it closes, for any reason. Use it to
+   * hold back page chrome, such as a popover, while the viewer is up.
+   */
+  onViewerOpen?: () => void | (() => void);
   /**
    * Diagram renderer. Resolved from this option, then the choice stored in this browser by
    * `writeStoredEngine`, then `mermaid`. An unrecognized value is ignored. Explicit `mermaid` outranks storage.
