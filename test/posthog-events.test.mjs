@@ -106,7 +106,7 @@ test('the vocabulary is a deliberate snapshot: changing it fails here until this
   });
   assert.deepEqual([...POSTHOG_SUPER_PROPERTIES], ['site_id', 'site_framework', 'hagilight_version', 'locale', 'page_type']);
   assert.deepEqual([...POSTHOG_PAGE_TYPES], ['home', 'docs', 'blog', 'compare', '404', 'other']);
-  assert.deepEqual([...POSTHOG_FRAMEWORKS], ['astro', 'starlight', 'docusaurus']);
+  assert.deepEqual([...POSTHOG_FRAMEWORKS], ['astro', 'starlight', 'docusaurus', 'vite']);
   assert.ok(Object.isFrozen(POSTHOG_EVENTS));
 });
 

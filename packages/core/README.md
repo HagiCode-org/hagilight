@@ -607,7 +607,7 @@ Initialization runs once per document, including when the script is re-executed 
 After initialization, each page registers five super properties once. Empty values are omitted:
 
 - `site_id`: `links.siteId` when a site sets it, otherwise the site URL's hostname, otherwise the document hostname at run time. Two sites on one hostname with different base paths share a `site_id` unless `links.siteId` is set.
-- `site_framework`: `astro`, `starlight` or `docusaurus`.
+- `site_framework`: `astro`, `starlight`, `docusaurus` or `vite`.
 - `hagilight_version`: the version of the integration that rendered the page.
 - `locale`: the document's `<html lang>`, read at run time.
 - `page_type`: one of `home`, `docs`, `blog`, `compare`, `404` or `other`. A build-time value wins, then `<meta name="hagilight:page-type">`, then `other`. Starlight derives the value per page. Plain Astro sets it with the `pageType` prop of `SEOHead`, which emits the meta element. Docusaurus refreshes `locale` and `page_type` on every route update, including the first page load, from the path. Because it classifies by path only, its 404 page reports a path-derived type (`docs`, `blog` or `compare`) rather than `other`.
@@ -660,6 +660,30 @@ The vocabulary, the required properties of each event and the value rules live i
 ### Exception capture and privacy limits
 
 `posthog.init` sets `capture_exceptions: true`, so unhandled errors are reported as `$exception` events. Project-side prerequisite: `$exception` events also need the `autocapture_exceptions_opt_in` setting enabled in the PostHog project. That setting belongs to the PostHog project owner and not to this repository, so until it is enabled, expect no `$exception` events. Hagilight does not call `identify`, `opt_in_capturing`, `opt_out_capturing` or any session-replay method, so visitors are never identified by Hagilight and no consent state changes.
+
+## Vite apps
+
+A web app whose pages come from Vite's `index.html` (a single-page app, or the web demo of an Electron renderer) adds Google Analytics, 51LA, PostHog and the consent popup with one plugin, without app code:
+
+```js
+// vite.config.mjs
+import { defineConfig } from 'vite';
+import { hagilightAnalytics } from '@hagicode/hagilight-core/vite';
+
+export default defineConfig({
+  plugins: [hagilightAnalytics({ siteId: 'demo.example.com' })],
+});
+```
+
+- `analytics` takes the same object as `hagilightDocusaurus()`: `googleAnalytics`, `fiftyOneLa`, `posthog` and `consent` (including the [regional options](#regional-analytics-consent)). Omitted providers are on with the HagiCode IDs.
+- `siteId` sets PostHog's `site_id`; omitted means the hostname the page is served from. `site_framework` is `vite`.
+- Only production builds are changed. The dev server and non-production builds get nothing. The plugin does not check the domain, so a production build served from anywhere reports.
+- Add it only to the web build. An installed Electron app must not use this config.
+- The popup's rules are read from `CookieConsent.astro`, with its light fallback colors. Set the tokens to match the app, for example `body .hagilight-consent { --hc-bg: #101325; --hc-text: #e5e7eb; --hc-accent: #7c9cff; }`.
+- The app owns the way to change the choice later: call `openConsentPreferences()` from `@hagicode/hagilight-core/consent` from a settings entry or a footer link.
+- A `cta_click` needs `data-ga-category` (`download`, `store`, `navigation`, `community` or `promotion`), `data-ga-label` and `data-ga-location` on the link.
+- The head tags include inline scripts when consent is off, so a strict `script-src` must allow them.
+- Astro renders its own HTML and never runs this hook. Astro sites use `hagilight()`, the Starlight plugin or the components.
 
 ## Analytics consent
 

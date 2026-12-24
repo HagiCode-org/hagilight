@@ -5,8 +5,7 @@ import footerAvatarManifest from '@hagicode/hagilight-core/assets/footer/manifes
 import { randomPoolFromManifest } from '@hagicode/hagilight-core/random-image';
 import type { RssFeedItem } from '@hagicode/hagilight-core/rss';
 import type { HtmlTagObject, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
-import { consentConfigTag, consentDescriptorTag, fiftyOneLaHeadTags, googleAnalyticsHeadTags, posthogHeadTags } from './analytics.js';
-import { posthogInitScript } from '@hagicode/hagilight-core/posthog';
+import { analyticsHtmlTags } from './analytics.js';
 import { collectFeedItems, feedHeadTags, writeDiscoveryOutputs, type DiscoverySite } from './discovery.js';
 import { PLUGIN_NAME, type HagilightGlobalData } from './global-data.js';
 import { resolveOptions, type HagilightDocusaurusOptions, type ResolvedHagilightOptions } from './options.js';
@@ -39,34 +38,15 @@ function packageFile(relativePath: string): string {
 
 function analyticsHeadTags(options: ResolvedHagilightOptions, site: DiscoverySite): HtmlTagObject[] {
   if (process.env.NODE_ENV !== 'production') return [];
-  const consent = options.consent.enabled;
-  const posthogContext = {
-    siteId: options.links.siteId?.trim() || hostnameOf(site.url),
-    framework: 'docusaurus' as const,
-    version: PACKAGE_VERSION,
-  };
-  return [
-    // With consent on, each provider leaves inert data for the gate instead of an executable loader.
-    ...(options.googleAnalyticsId === undefined ? [] : consent
-      ? [consentDescriptorTag('googleAnalytics', { measurementId: options.googleAnalyticsId })]
-      : googleAnalyticsHeadTags(options.googleAnalyticsId)),
-    ...(options.fiftyOneLaId === undefined ? [] : consent
-      ? [consentDescriptorTag('fiftyOneLa', { siteId: options.fiftyOneLaId })]
-      : fiftyOneLaHeadTags(options.fiftyOneLaId)),
-    ...(options.posthogApiKey === undefined ? [] : [
-      // The client reads this to classify routes for `page_type`; it is emitted only with PostHog.
-      { tagName: 'meta', attributes: { name: 'hagilight-base-path', content: site.baseUrl } },
-      ...(consent
-        ? [consentDescriptorTag('posthog', { apiKey: options.posthogApiKey, loader: posthogInitScript(options.posthogApiKey, posthogContext, { searchQuery: options.posthogSearchQuery }) })]
-        : posthogHeadTags(options.posthogApiKey, posthogContext, { searchQuery: options.posthogSearchQuery })),
-    ]),
-    ...(consent ? [consentConfigTag({
-      providers: options.consent.providers,
-      privacyUrl: options.consent.privacyUrl,
-      policyVersion: options.consent.policyVersion,
-      regional: options.consent.regional,
-    })] : []),
-  ];
+  return analyticsHtmlTags(options, {
+    posthog: {
+      siteId: options.links.siteId?.trim() || hostnameOf(site.url),
+      framework: 'docusaurus',
+      version: PACKAGE_VERSION,
+    },
+    // The client reads this to classify routes for `page_type`; it is emitted only with PostHog.
+    posthogPrelude: [{ tag: 'meta', attributes: { name: 'hagilight-base-path', content: site.baseUrl } }],
+  });
 }
 
 function hostnameOf(url: string): string | undefined {

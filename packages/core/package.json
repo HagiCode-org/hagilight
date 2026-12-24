@@ -175,6 +175,14 @@
       "types": "./dist/posthog.d.ts",
       "default": "./dist/posthog.js"
     },
+    "./analytics-setup": {
+      "types": "./dist/analytics-setup.d.ts",
+      "default": "./dist/analytics-setup.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
     "./posthog-events": {
       "types": "./dist/posthog-events.d.ts",
       "default": "./dist/posthog-events.js"
@@ -205,15 +213,20 @@
     "favicon.ico"
   ],
   "peerDependencies": {
-    "astro": ">=7"
+    "astro": ">=7",
+    "vite": ">=7"
   },
   "peerDependenciesMeta": {
     "astro": {
       "optional": true
+    },
+    "vite": {
+      "optional": true
     }
   },
   "devDependencies": {
-    "astro": "^7.3.5"
+    "astro": "^7.3.5",
+    "vite": "^8.3.7"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19"

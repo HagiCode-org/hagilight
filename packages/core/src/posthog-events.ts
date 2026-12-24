@@ -55,7 +55,7 @@ export type PostHogSuperProperty = (typeof POSTHOG_SUPER_PROPERTIES)[number];
 export const POSTHOG_PAGE_TYPES = ['home', 'docs', 'blog', 'compare', '404', 'other'] as const;
 export type PostHogPageType = (typeof POSTHOG_PAGE_TYPES)[number];
 
-export const POSTHOG_FRAMEWORKS = ['astro', 'starlight', 'docusaurus'] as const;
+export const POSTHOG_FRAMEWORKS = ['astro', 'starlight', 'docusaurus', 'vite'] as const;
 export type PostHogFramework = (typeof POSTHOG_FRAMEWORKS)[number];
 
 export type PostHogPropertyValue = string | number | boolean;
