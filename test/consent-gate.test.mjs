@@ -143,6 +143,9 @@ test('gtag is configured after gtag.js loads, and LA.init runs after the SDK loa
   const gaScript = scriptsWithSource(browser.appended, 'https://www.googletagmanager.com/')[0];
   gaScript.fire('load');
   assert.equal(typeof browser.win.gtag, 'function');
+  for (const entry of browser.win.dataLayer) {
+    assert.equal(Object.prototype.toString.call(entry), '[object Arguments]', 'gtag.js ignores commands pushed as arrays');
+  }
   assert.equal(browser.win.dataLayer.at(-1)[0], 'config');
   assert.equal(browser.win.dataLayer.at(-1)[1], GA_ID);
   browser.appended.find((element) => element.attributes.id === 'LA_COLLECT').fire('load');

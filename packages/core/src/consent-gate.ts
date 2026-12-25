@@ -197,8 +197,9 @@ const TABLE: Record<GateProvider, ProviderSpec> = {
       injectScript(env, { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}` }, () => {
         const win = env.window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
         win.dataLayer = win.dataLayer ?? [];
-        win.gtag = function gtag(...args: unknown[]) {
-          (win.dataLayer as unknown[]).push(args);
+        // gtag.js runs a command only when it arrives as an `arguments` object; a pushed array sends nothing.
+        win.gtag = function gtag() {
+          (win.dataLayer as unknown[]).push(arguments);
         };
         win.gtag('js', new Date());
         win.gtag('config', id);
