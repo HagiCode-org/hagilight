@@ -1,0 +1,270 @@
+/*
+ * QQ group call to action. The pill takes its colors from the hero it sits in (currentColor); the card
+ * sits in the top layer and needs an opaque surface. A site maps these to its own theme:
+ *   --hagilight-qq-surface, --hagilight-qq-text, --hagilight-qq-accent, --hagilight-qq-on-accent
+ */
+.hagilight-qq {
+  display: flex;
+  justify-content: var(--hagilight-qq-align, flex-start);
+  pointer-events: auto;
+}
+
+.hagilight-qq .hagilight-qq__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.hagilight-qq .hagilight-qq__trigger:hover {
+  border-color: color-mix(in srgb, currentColor 60%, transparent);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.hagilight-qq__trigger:has(+ :popover-open) > * {
+  opacity: 0.4;
+}
+
+.hagilight-qq__pill-number,
+.hagilight-qq__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.hagilight-qq svg {
+  display: block;
+  flex: none;
+  max-width: none;
+  margin: 0;
+}
+
+.hagilight-qq__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+.hagilight-qq__chevron,
+.hagilight-qq__x {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hagilight-qq .hagilight-qq__card {
+  --qq-surface: var(--hagilight-qq-surface, Canvas);
+  --qq-text: var(--hagilight-qq-text, CanvasText);
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--qq-text) 16%, var(--qq-surface));
+  border-radius: 16px;
+  background: var(--qq-surface);
+  color: var(--qq-text);
+  box-shadow: 0 18px 44px -12px rgb(0 0 0 / 0.35);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  /* Only the way out fades here; the way in is the morph. */
+  transition: opacity 140ms ease-out, overlay 140ms allow-discrete, display 140ms allow-discrete;
+}
+
+.hagilight-qq .hagilight-qq__card:popover-open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  opacity: 1;
+  transition: none;
+}
+
+.hagilight-qq .hagilight-qq__card[data-placed] {
+  position: fixed;
+  inset: var(--qq-y) auto auto var(--qq-x);
+  margin: 0;
+}
+
+.hagilight-qq__card:focus {
+  outline: none;
+}
+
+.hagilight-qq__qr {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  width: 8.5rem;
+}
+
+.hagilight-qq .hagilight-qq__code {
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 10px;
+  /* Scanners need dark modules on white in every theme. */
+  background: #fff;
+  fill: #000;
+  shape-rendering: crispEdges;
+}
+
+.hagilight-qq__scan,
+.hagilight-qq__label {
+  color: color-mix(in srgb, var(--qq-text) 74%, var(--qq-surface));
+  font-size: 0.75rem;
+}
+
+.hagilight-qq__scan {
+  text-align: center;
+}
+
+.hagilight-qq__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hagilight-qq__title {
+  margin: 0 0 0.5rem;
+  padding-right: 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hagilight-qq__number {
+  align-self: flex-start;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transform-origin: top left;
+  user-select: all;
+}
+
+.hagilight-qq .hagilight-qq__copy,
+.hagilight-qq .hagilight-qq__join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--qq-text) 28%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qq-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hagilight-qq .hagilight-qq__copy:hover {
+  background: color-mix(in srgb, var(--qq-text) 9%, transparent);
+}
+
+.hagilight-qq .hagilight-qq__join {
+  border-color: transparent;
+  background: var(--hagilight-qq-accent, #1765c9);
+  color: var(--hagilight-qq-on-accent, #fff);
+}
+
+.hagilight-qq .hagilight-qq__join:hover {
+  filter: brightness(1.1);
+}
+
+.hagilight-qq__status:not(:empty) {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* The button already shows success; the live region only announces it. */
+.hagilight-qq__status[data-quiet]:not(:empty) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hagilight-qq .hagilight-qq__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hagilight-qq .hagilight-qq__close:hover {
+  background: color-mix(in srgb, var(--qq-text) 9%, transparent);
+}
+
+.hagilight-qq button:focus-visible,
+.hagilight-qq a:focus-visible {
+  outline: 2px solid var(--hagilight-qq-accent, currentColor);
+  outline-offset: 2px;
+}
+
+/* A phone cannot scan its own screen: join and copy come first, in a bottom sheet. */
+@media (max-width: 37.5rem) {
+  .hagilight-qq .hagilight-qq__card,
+  .hagilight-qq .hagilight-qq__card[data-placed] {
+    position: fixed;
+    inset: auto 0.5rem 0.5rem;
+    width: auto;
+    margin: 0;
+  }
+
+  .hagilight-qq .hagilight-qq__card:popover-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hagilight-qq__qr {
+    display: none;
+  }
+
+  .hagilight-qq .hagilight-qq__copy,
+  .hagilight-qq .hagilight-qq__join {
+    min-height: 2.75rem;
+  }
+}
+
+@supports not selector(:popover-open) {
+  .hagilight-qq__card {
+    display: none;
+  }
+}

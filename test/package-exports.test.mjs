@@ -19,6 +19,7 @@ const expectedExports = {
   '@hagicode/hagilight-core/consent-copy': ['CONSENT_COPY', 'resolveConsentCopy'],
   '@hagicode/hagilight-core/consent-gate': ['installConsentGate', 'mountConsentGate', 'readDescriptors', 'onPostHogStarted'],
   '@hagicode/hagilight-core/consent-mount': ['readConsentConfig', 'mountConsent', 'consentHeadScript'],
+  '@hagicode/hagilight-core/qq-group': ['QQ_GROUPS', 'renderQqGroup', 'installQqGroup', 'placeQqCard'],
   '@hagicode/hagilight-core/consent-popup': ['mountConsentPopup', 'CONSENT_CLEARANCE_PROPERTY'],
   '@hagicode/hagilight-core/consent-region': ['DEFAULT_REQUIRED_COUNTRIES', 'isAssignedCountryCode', 'classifyTimeZone', 'resolveRegionDecision', 'startRegionResolution', 'getRegionDecision', 'onRegionDecision', 'pageRegionSource', 'parseTraceCountry', 'TRACE_TIMEOUT_MS', 'RESOLUTION_DEADLINE_MS'],
   '@hagicode/hagilight-core/consent-markup': ['renderConsentMarkup', 'consentDescriptor', 'validatePrivacyUrl', 'validatePolicyVersion', 'CONSENT_DESCRIPTOR_ID', 'resolveRegionalOptions', 'validateRegions', 'validateCountryCode', 'validateHookName', 'validateSettingsEntry', 'validateSessionReplay'],

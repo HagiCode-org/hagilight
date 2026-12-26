@@ -67,6 +67,11 @@ const REQUIRED_FILES = {
     'FooterBrand.astro',
     'dist/footer-brand.js',
     'Copyright.astro',
+    'QQGroup.astro',
+    'qq-group.css',
+    'dist/qq-group.js',
+    'dist/qq-group-qr.js',
+    'dist/site-locale.js',
     'PromotoBanner.astro',
     'GoogleAnalytics.astro',
     'PostHog.astro',
@@ -203,6 +208,9 @@ const REQUIRED_EXPORTS = {
   // The lightbox is the one component a site composes itself when it renders MarkdownContent on its own.
   '@hagicode/hagilight-starlight': ['./ImageLightbox'],
   '@hagicode/hagilight-core': [
+    './qq-group',
+    './qq-group.css',
+    './QQGroup',
     './consent',
     './consent-copy',
     './consent-region',

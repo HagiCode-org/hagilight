@@ -2,6 +2,7 @@ import docsRelatedSites from './related-sites.json' with { type: 'json' };
 import { classifyLink, getLinkRel, withCampaignUtm } from './link-policy.js';
 import type { LinkRel } from './link-policy.js';
 import { groupFooterColumns } from './footer-columns.js';
+import { normalizeSiteLocale } from './site-locale.js';
 import type { FooterColumnId, FooterGroupId } from './footer-columns.js';
 
 export type { FooterColumn, FooterColumnEntry, FooterColumnId, FooterGroup, FooterGroupId } from './footer-columns.js';
@@ -286,23 +287,6 @@ const groups: Record<LinkGroup, readonly SiteLinkKey[]> = {
   filings: ['icpFiling', 'publicSecurityFiling'],
 };
 
-function normalizeLocale(locale?: string | null): string {
-  const normalized = locale?.trim().replaceAll('_', '-').toLowerCase();
-  if (normalized === 'zh' || normalized === 'zh-cn' || normalized === 'zh-hans' || normalized === 'root') {
-    return 'zh-CN';
-  }
-  if (normalized === 'zh-hant' || normalized === 'zh-tw' || normalized === 'zh-hk') {
-    return 'zh-Hant';
-  }
-  if (normalized === 'en' || normalized === 'en-us' || !normalized) {
-    return 'en-US';
-  }
-  const canonical = ['ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR', 'ru-RU']
-    .find((candidate) => candidate.toLowerCase() === normalized);
-  if (canonical) return canonical;
-  return 'en-US';
-}
-
 function docsPath(locale: string, pathname: string): string {
   const routePrefix = locale === 'zh-CN' ? '' : `/${locale}`;
   return `https://docs.hagicode.com${routePrefix}${pathname}`;
@@ -371,7 +355,7 @@ function resolveLink(
 }
 
 export function resolveSiteLinks(localeInput?: string | null, options: SiteLinksOptions = {}) {
-  const locale = normalizeLocale(localeInput);
+  const locale = normalizeSiteLocale(localeInput);
   const origin = siteOriginOf(options.siteUrl);
   if (options.rssFeedUrl !== undefined && typeof options.rssFeedUrl !== 'string') {
     throw new TypeError('RSS feed URL must be a string.');

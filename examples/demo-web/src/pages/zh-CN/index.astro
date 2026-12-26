@@ -49,6 +49,14 @@ const sections = [
         example: "import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';\nimport iconsManifest from '@hagicode/hagilight-core/assets/footer/icons.manifest.json';\nimport { footerIconIndex, footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';\n\nconst cell = footerIconIndex('github');\n{/* iconsManifest 记录布局、配方与编码设置。 */}\n\n<footer style={footerIconSpriteStyle(iconsAvif.src)}>\n  <a href=\"https://github.com/HagiCode-org\" data-icon={cell}>\n    {cell !== undefined && <span class=\"hagilight-icon\" style={footerIconStyle(cell)} aria-hidden=\"true\"></span>}GitHub\n  </a>\n</footer>",
       },
       {
+        id: 'qq-group',
+        title: 'QQ 群行动号召',
+        kind: '在线组件 · 首屏次级操作',
+        summary: '@hagicode/hagilight-core/QQGroup 用胶囊显示群号，点开后展开为带二维码、复制按钮和加入链接的群名片。React 站点用 @hagicode/hagilight-core/qq-group 渲染同样的结构，样式在 @hagicode/hagilight-core/qq-group.css。group="mods" 供超级丫丫和 ModSift 使用。',
+        evidence: '点开下面的胶囊，旁边是模组群版本。',
+        example: "import QQGroup from '@hagicode/hagilight-core/QQGroup';\n\n<QQGroup />\n<QQGroup group=\"mods\" />",
+      },
+      {
         id: 'copyright',
         title: '版权信息',
         kind: '页脚内实时呈现 · 可单独导入',

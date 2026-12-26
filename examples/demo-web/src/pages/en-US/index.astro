@@ -49,6 +49,14 @@ const sections = [
         example: "import iconsAvif from '@hagicode/hagilight-core/assets/footer/icons.avif';\nimport iconsManifest from '@hagicode/hagilight-core/assets/footer/icons.manifest.json';\nimport { footerIconIndex, footerIconSpriteStyle, footerIconStyle } from '@hagicode/hagilight-core/footer-icons';\n\nconst cell = footerIconIndex('github');\n{/* iconsManifest records the layout, the recipe and the encoder settings. */}\n\n<footer style={footerIconSpriteStyle(iconsAvif.src)}>\n  <a href=\"https://github.com/HagiCode-org\" data-icon={cell}>\n    {cell !== undefined && <span class=\"hagilight-icon\" style={footerIconStyle(cell)} aria-hidden=\"true\"></span>}GitHub\n  </a>\n</footer>",
       },
       {
+        id: 'qq-group',
+        title: 'QQ group call to action',
+        kind: 'Live component · hero secondary action',
+        summary: '@hagicode/hagilight-core/QQGroup shows the group number in a pill that grows into a card with a QR code, a copy button and the join link. @hagicode/hagilight-core/qq-group renders the same markup for React, and @hagicode/hagilight-core/qq-group.css styles it. group="mods" is for SuperDucky and ModSift.',
+        evidence: 'Open the pill below, or the mod group variant next to it.',
+        example: "import QQGroup from '@hagicode/hagilight-core/QQGroup';\n\n<QQGroup />\n<QQGroup group=\"mods\" />",
+      },
+      {
         id: 'copyright',
         title: 'Copyright',
         kind: 'Live in footer · direct export',

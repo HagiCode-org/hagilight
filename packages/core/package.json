@@ -167,6 +167,12 @@
     },
     "./comparison-articles-data/*.json": "./data/comparison-articles/*.json",
     "./Copyright": "./Copyright.astro",
+    "./QQGroup": "./QQGroup.astro",
+    "./qq-group": {
+      "types": "./dist/qq-group.d.ts",
+      "default": "./dist/qq-group.js"
+    },
+    "./qq-group.css": "./qq-group.css",
     "./FooterBrand": "./FooterBrand.astro",
     "./PromotoBanner": "./PromotoBanner.astro",
     "./GoogleAnalytics": "./GoogleAnalytics.astro",
@@ -209,6 +215,7 @@
     "assets/**/*",
     "skills",
     "*.astro",
+    "qq-group.css",
     "logo.png",
     "favicon.ico"
   ],

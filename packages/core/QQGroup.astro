@@ -1,0 +1,21 @@
+---
+import { renderQqGroup, type QqGroupId } from './dist/qq-group.js';
+import './qq-group.css';
+
+interface Props {
+  /** `mods` is for SuperDucky and ModSift. */
+  group?: QqGroupId;
+  locale?: string;
+  id?: string;
+}
+
+const { group, locale = Astro.currentLocale, id } = Astro.props;
+---
+
+<Fragment set:html={renderQqGroup({ group, locale, id })} />
+
+<script>
+  import { installQqGroup } from './dist/qq-group.js';
+
+  installQqGroup();
+</script>
