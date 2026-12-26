@@ -1,0 +1,10 @@
+.git
+.codegraph
+.deja
+**/node_modules
+**/dist
+**/.astro
+**/.docusaurus
+**/*.tsbuildinfo
+**/*.tgz
+examples/demo-docusaurus-web/build
