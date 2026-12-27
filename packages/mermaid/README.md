@@ -118,6 +118,8 @@ With reduced motion the viewer opens and closes with no travel and the camera ju
 
 The theme reads these colors from the page. Define them on `:root` (or any ancestor) to match your site. Undefined tokens use built-in light and dark values.
 
+When the page defines a background or primary color, node, core node and subgraph fills of the default preset are mixed from the page colors. A page that defines neither keeps the built-in fills.
+
 | Token | Role | Light fallback | Dark fallback |
 | --- | --- | --- | --- |
 | `--hagilight-mermaid-background` | Canvas | `#ffffff` | `#111827` |
@@ -153,7 +155,7 @@ mountMermaidDiagrams(document, {
 });
 ```
 
-Colors in `oklch()` or `lab()` are converted to `rgb()` through a canvas before Mermaid reads them, because Mermaid's parser rejects those functions.
+Colors in `oklch()` or `lab()` are painted on a one-pixel canvas and read back as `#rrggbb` before Mermaid reads them, because Mermaid's parser rejects those functions.
 
 ## Labels
 

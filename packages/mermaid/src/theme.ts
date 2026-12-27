@@ -5,6 +5,7 @@ import {
   DEFAULT_DARK_SERIES,
   DEFAULT_LIGHT_SERIES,
   buildSeriesVariables,
+  mixColors,
 } from './palette.js';
 
 // Shared with the Pele mapping (pele-theme.ts): the preset palettes are read from here, not copied.
@@ -126,33 +127,43 @@ export function resolvePreset(value: unknown): MermaidPreset {
   return PRESETS.includes(value as MermaidPreset) ? (value as MermaidPreset) : 'default';
 }
 
-function toMermaidColor(value: string, fallback: string): string {
-  if (!value) return fallback;
-  if (/^#[0-9a-f]{3,8}$/i.test(value) || /^(?:rgb|rgba|hsl|hsla)\(/i.test(value)) {
-    return value;
+/**
+ * Paints one pixel and reads it back, so any CSS color the browser knows becomes `#rrggbb` (`rgba()` when translucent).
+ * Reading `fillStyle` is not enough: browsers hand `oklch()` and `lab()` back unchanged. Null without a usable canvas,
+ * or when the browser rejects the value.
+ */
+function paintColor(value: string): string | null {
+  if (typeof document === 'undefined') return null;
+  try {
+    const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!context) return null;
+    // A rejected value leaves fillStyle as it was, so two different starting colors tell it apart.
+    context.fillStyle = '#000000';
+    context.fillStyle = value;
+    const first = context.fillStyle;
+    context.fillStyle = '#ffffff';
+    context.fillStyle = value;
+    if (first !== context.fillStyle) return null;
+    context.clearRect(0, 0, 1, 1);
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+    if (a < 255) return `rgba(${r}, ${g}, ${b}, ${Number((a / 255).toFixed(3))})`;
+    return `#${[r, g, b].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+  } catch {
+    return null;
   }
-
-  // Mermaid's color parser does not understand newer CSS color functions such
-  // as oklch(). Let the browser convert supported CSS colors to rgb first.
-  if (typeof document !== 'undefined') {
-    try {
-      const context = document.createElement('canvas').getContext('2d');
-      if (context) {
-        context.fillStyle = value;
-        const converted = context.fillStyle;
-        if (converted && !/^okl(?:ch|ab)|^lab|^lch/i.test(converted)) return converted;
-      }
-    } catch {
-      // Canvas color conversion is optional; use the mode-specific fallback.
-    }
-  }
-  return fallback;
 }
 
-function readCssToken(property: string, fallback: string): string {
-  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') return fallback;
-  const value = getComputedStyle(document.documentElement).getPropertyValue(property).trim();
-  return toMermaidColor(value, fallback);
+/** A color Mermaid's parser accepts, or null. Mermaid rejects newer functions such as `oklch()`. */
+function toMermaidColor(value: string): string | null {
+  if (!value) return null;
+  if (/^#[0-9a-f]{6}$/i.test(value)) return value;
+  return paintColor(value) ?? (/^#[0-9a-f]{3,8}$/i.test(value) || /^(?:rgb|rgba|hsl|hsla)\(/i.test(value) ? value : null);
+}
+
+function readCssToken(property: string): string | null {
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') return null;
+  return toMermaidColor(getComputedStyle(document.documentElement).getPropertyValue(property).trim());
 }
 
 function luminance(color: string): number | null {
@@ -172,17 +183,26 @@ export function getContrastRatio(foreground: string, background: string): number
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-/** Resolves the site tokens for a mode into the semantic theme. Shared by Mermaid and Pele. */
+/**
+ * Resolves the site tokens for a mode into the semantic theme. Shared by Mermaid and Pele. When the page supplies a
+ * background or primary color, node and cluster surfaces are tints of the page's own colors; otherwise the built-in
+ * surfaces of the mode stay.
+ */
 export function buildTheme(mode: MermaidThemeMode, tokens: MermaidTokens): MermaidSemanticTheme {
   const fallback = mode === 'dark' ? DARK_THEME : LIGHT_THEME;
-  const read = (role: MermaidTokenRole) => readCssToken(tokens[role] ?? TOKEN_PROPERTIES[role], fallback[role]);
-  const background = read('background');
-  const foreground = read('foreground');
-  const primary = read('primary');
-  const accent = read('accent');
-  const primaryForeground = read('primaryForeground');
+  const read = (role: MermaidTokenRole) => readCssToken(tokens[role] ?? TOKEN_PROPERTIES[role]);
+  const siteBackground = read('background');
+  const sitePrimary = read('primary');
+  const background = siteBackground ?? fallback.background;
+  const foreground = read('foreground') ?? fallback.foreground;
+  const primary = sitePrimary ?? fallback.primary;
+  const accent = read('accent') ?? fallback.accent;
+  const primaryForeground = read('primaryForeground') ?? fallback.primaryForeground;
   // Low-contrast text falls back to the built-in foreground for the mode.
   const text = getContrastRatio(foreground, background) >= 4.5 ? foreground : fallback.foreground;
+  const themed = siteBackground !== null || sitePrimary !== null;
+  const dark = mode === 'dark';
+  const tint = (amount: number) => mixColors(background, primary, amount);
   return {
     ...fallback,
     background,
@@ -190,8 +210,13 @@ export function buildTheme(mode: MermaidThemeMode, tokens: MermaidTokens): Merma
     primary,
     accent,
     primaryForeground,
-    node: { ...fallback.node, border: primary, text },
-    coreNode: { ...fallback.coreNode, border: primary, text: primaryForeground },
+    node: { fill: themed ? tint(dark ? 0.2 : 0.1) : fallback.node.fill, border: primary, text },
+    coreNode: themed
+      ? { fill: tint(dark ? 0.34 : 0.2), border: primary, text }
+      : { ...fallback.coreNode, border: primary, text: primaryForeground },
+    cluster: themed
+      ? { fill: mixColors(background, text, 0.05), border: mixColors(background, text, 0.35), text }
+      : fallback.cluster,
     edge: { ...fallback.edge, line: text, arrow: primary, label: text },
   };
 }
@@ -243,13 +268,14 @@ export function getMermaidThemeConfig(
     fontSize: '14px',
     ...buildSeriesVariables(semantic),
   };
+  // Mermaid derives the edge label plate from the secondary color, which reads as a stray block on the canvas.
+  themeVariables.edgeLabelBackground = semantic.background;
   if (appliedPreset === 'archify') {
     Object.assign(themeVariables, {
       nodeTextColor: semantic.node.text,
       secondaryTextColor: semantic.coreNode.text,
       tertiaryTextColor: semantic.cluster.text,
       labelTextColor: semantic.edge.label,
-      edgeLabelBackground: semantic.background,
       arrowheadColor: semantic.edge.arrow,
       defaultLinkColor: semantic.edge.line,
     });

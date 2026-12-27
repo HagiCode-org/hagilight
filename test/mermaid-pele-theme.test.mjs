@@ -19,7 +19,7 @@ afterEach(() => {
   delete globalThis.getComputedStyle;
 });
 
-/** A page root whose computed custom properties come from `values`, with an oklch-to-rgb canvas like a browser. */
+/** A page root whose computed custom properties come from `values`, with a one-pixel canvas like a browser. */
 function stubPage(values) {
   globalThis.getComputedStyle = () => ({
     fontFamily: '"Test Sans", sans-serif',
@@ -29,14 +29,20 @@ function stubPage(values) {
     const node = fakeNode(tag);
     if (tag === 'canvas') {
       node.getContext = () => {
-        let fill = '';
+        let fill = '#000000';
         return {
+          // A browser keeps oklch() as written and paints it; the pixel is what the theme reads.
           set fillStyle(value) {
-            fill = String(value).startsWith('oklch(') ? 'rgb(12, 34, 56)' : String(value);
+            fill = String(value);
           },
           get fillStyle() {
             return fill;
           },
+          clearRect: () => {},
+          fillRect: () => {},
+          getImageData: () => ({
+            data: fill.startsWith('oklch(') ? [12, 34, 56, 255] : [...[1, 3, 5].map((offset) => Number.parseInt(fill.slice(offset, offset + 2), 16)), 255],
+          }),
         };
       };
     }
@@ -82,9 +88,9 @@ test('a foreground below 4.5:1 falls back to the built-in foreground for the mod
   assert.ok(getContrastRatio(variables['--pele-fg'], variables['--pele-bg']) >= PELE_MIN_CONTRAST);
 });
 
-test('oklch token values are converted to rgb before they reach Pele', () => {
+test('oklch token values are painted to hex before they reach Pele', () => {
   stubPage({ '--hagilight-mermaid-background': 'oklch(0.98 0 0)' });
-  assert.equal(peleVariables('light', 'default')['--pele-bg'], 'rgb(12, 34, 56)');
+  assert.equal(peleVariables('light', 'default')['--pele-bg'], '#0c2238');
 });
 
 test('without a DOM the mapping uses the built-in colors and the default font', () => {

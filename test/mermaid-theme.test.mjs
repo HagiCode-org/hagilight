@@ -9,22 +9,35 @@ import {
   resolvePreset,
 } from '@hagicode/hagilight-mermaid/theme';
 
-/** Fakes the browser pieces the theme reads: computed custom properties and the canvas color conversion. */
+/** Colors the fake canvas accepts, as the pixel a browser would paint. */
+const PIXELS = {
+  '#000000': [0, 0, 0, 255],
+  '#ffffff': [255, 255, 255, 255],
+  'oklch(0.2 0 0)': [1, 2, 3, 255],
+  'rgb(10 20 30 / 0.5)': [10, 20, 30, 128],
+};
+
+/** Fakes the browser pieces the theme reads: computed custom properties and a one-pixel canvas. */
 function stubBrowser(values, { canvas = true } = {}) {
   globalThis.document = {
     documentElement: {},
     createElement: () => ({
       getContext: () => {
         if (!canvas) return null;
-        let fill = '';
+        let fill = '#000000';
         return {
-          // Converts oklch() to rgb the way a browser canvas does; other colors pass through.
+          // A browser hands a valid oklch() back unchanged and ignores a value it cannot parse.
           set fillStyle(value) {
-            fill = value.startsWith('oklch(') ? 'rgb(1, 2, 3)' : value;
+            if (value in PIXELS || /^#[0-9a-f]{6}$/i.test(value)) fill = value;
           },
           get fillStyle() {
             return fill;
           },
+          clearRect: () => {},
+          fillRect: () => {},
+          getImageData: () => ({
+            data: PIXELS[fill] ?? [...[1, 3, 5].map((offset) => Number.parseInt(fill.slice(offset, offset + 2), 16)), 255],
+          }),
         };
       },
     }),
@@ -77,20 +90,44 @@ test('mapped token names replace the default custom properties', () => {
   assert.equal(getMermaidSemanticTheme('light').background, '#abcdef');
 });
 
-test('oklch token values are converted to rgb through the canvas before Mermaid sees them', () => {
+test('oklch token values are painted to hex before Mermaid sees them', () => {
   stubBrowser({ '--hagilight-mermaid-background': 'oklch(0.2 0 0)' });
-  assert.equal(getMermaidSemanticTheme('dark').background, 'rgb(1, 2, 3)');
+  assert.equal(getMermaidSemanticTheme('dark').background, '#010203');
+});
+
+test('a translucent token keeps its alpha', () => {
+  stubBrowser({ '--hagilight-mermaid-accent': 'rgb(10 20 30 / 0.5)' });
+  assert.equal(getMermaidSemanticTheme('dark').accent, 'rgba(10, 20, 30, 0.502)');
 });
 
 test('an unconvertible color uses the mode fallback, with or without a canvas', () => {
   stubBrowser({ '--hagilight-mermaid-background': 'oklch(0.2 0 0)' }, { canvas: false });
   assert.equal(getMermaidSemanticTheme('light').background, '#ffffff');
-  stubBrowser({ '--hagilight-mermaid-background': 'oklch(0.2 0 0)' });
-  // A canvas that echoes the unconverted oklch() value is treated as unconvertible too.
-  globalThis.document.createElement = () => ({
-    getContext: () => ({ fillStyle: 'oklch(0.2 0 0)' }),
-  });
+  stubBrowser({ '--hagilight-mermaid-background': 'not-a-color' });
   assert.equal(getMermaidSemanticTheme('light').background, '#ffffff');
+});
+
+test('node and cluster surfaces are tints of the page colors when the page supplies them', () => {
+  stubBrowser({
+    '--hagilight-mermaid-background': '#000000',
+    '--hagilight-mermaid-primary': '#64c832',
+    '--hagilight-mermaid-foreground': '#ffffff',
+  });
+  const theme = getMermaidSemanticTheme('dark');
+  assert.equal(theme.node.fill, '#14280a');
+  assert.equal(theme.coreNode.fill, '#224411');
+  assert.equal(theme.coreNode.text, '#ffffff');
+  assert.equal(theme.cluster.fill, '#0d0d0d');
+  assert.equal(getMermaidThemeConfig('dark').themeVariables.edgeLabelBackground, '#000000');
+});
+
+test('a page without color tokens keeps the built-in surfaces', () => {
+  stubBrowser({});
+  const theme = getMermaidSemanticTheme('dark');
+  assert.equal(theme.node.fill, '#1e3a5f');
+  assert.equal(theme.coreNode.fill, '#1d4ed8');
+  assert.equal(theme.coreNode.text, '#111827');
+  assert.equal(theme.cluster.fill, '#1f2937');
 });
 
 test('no DOM at all uses the built-in values and does not throw', () => {
