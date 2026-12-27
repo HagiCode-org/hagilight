@@ -522,7 +522,7 @@ test('classifies destinations by parsed host and never by substring', () => {
     'https://nothagicode.com/',
     'https://github.com/HagiCode-org-fake/site',
     'https://example.com/hagicode.com',
-    'https://discord.gg/qY662sJK',
+    'https://discord.gg/b5kDHUcUZY',
     'https://apps.microsoft.com/detail/9N3PM0N3SVDW',
   ]) assert.equal(classifyLink(href), 'third-party', href);
 
@@ -559,7 +559,7 @@ test('footer destinations on hagicode.com are tagged with the site identifier, l
   assert.equal(href(links.quick, 'blogPosts'),
     'https://docs.hagicode.com/en-US/blog/?utm_source=docs&utm_medium=footer&utm_campaign=blogPosts&utm_content=footer');
   assert.equal(href(links.community, 'github'), 'https://github.com/HagiCode-org/site');
-  assert.equal(href(links.community, 'discord'), 'https://discord.gg/qY662sJK');
+  assert.equal(href(links.community, 'discord'), 'https://discord.gg/b5kDHUcUZY');
   assert.equal(href(links.filings, 'icpFiling'), 'https://beian.miit.gov.cn/');
   assert.equal(links.header[1].href, 'https://docs.hagicode.com/en-US/blog/');
 });
@@ -572,7 +572,7 @@ test('same-origin footer destinations stay clean when the site URL is known', ()
 test('campaign tags skip untagged classes and unidentified sites', () => {
   const tagged = (href, options = {}) => withCampaignUtm(href, { siteId: 'docs', medium: 'footer', ...options });
 
-  assert.equal(tagged('https://discord.gg/qY662sJK'), 'https://discord.gg/qY662sJK');
+  assert.equal(tagged('https://discord.gg/b5kDHUcUZY'), 'https://discord.gg/b5kDHUcUZY');
   assert.equal(tagged('https://github.com/HagiCode-org/site'), 'https://github.com/HagiCode-org/site');
   assert.equal(tagged('mailto:support@hagicode.com'), 'mailto:support@hagicode.com');
   assert.equal(tagged('tel:+8600000000'), 'tel:+8600000000');
@@ -610,8 +610,8 @@ test('campaign and content tags are added only when their keys are absent', () =
     `${base}?utm_source=docs&utm_medium=footer&utm_campaign=a%20b%2Fc`);
   assert.equal(withCampaignUtm('https://docs.hagicode.com/blog/', { siteId: 'docs', medium: 'article', campaign: 'home', content: 'article_promotion' }),
     'https://docs.hagicode.com/blog/?utm_source=docs&utm_medium=article&utm_campaign=home&utm_content=article_promotion');
-  assert.equal(withCampaignUtm('https://discord.gg/qY662sJK', { siteId: 'docs', medium: 'article', campaign: 'x', content: 'y' }),
-    'https://discord.gg/qY662sJK');
+  assert.equal(withCampaignUtm('https://discord.gg/b5kDHUcUZY', { siteId: 'docs', medium: 'article', campaign: 'x', content: 'y' }),
+    'https://discord.gg/b5kDHUcUZY');
 });
 
 test('a tagged footer link keeps its untagged destination for the brand block to re-tag', () => {

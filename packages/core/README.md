@@ -29,9 +29,9 @@ attribution by itself. Plain-Astro sites that want the literal
 `@hagicode/hagilight/Footer`; that component reads the exact build-time version
 from `@hagicode/hagilight`'s own manifest, not from Astro.
 
-## QQ group call to action
+## QQ group and Discord call to action
 
-A pill for a home page hero: it shows the group number and opens a card with a QR code, a copy button and the join link. It is meant to sit below the primary action, not replace it. `group="mods"` (755123281) is for SuperDucky and ModSift; every other site uses the default `main` group (610394020).
+Two pills for a home page hero. The first shows the QQ group number and opens a card with a QR code, a copy button and the join link. The second links to the HagiCode Discord server, the same invite for every group and locale. They are meant to sit below the primary action, not replace it. `group="mods"` (755123281) is for SuperDucky and ModSift; every other site uses the default `main` group (610394020).
 
 ```astro
 ---
@@ -48,7 +48,7 @@ useEffect(() => installQqGroup(), []);
 return <div dangerouslySetInnerHTML={{ __html: renderQqGroup({ locale }) }} />;
 ```
 
-The pill inherits the hero's text color. The card opens in the top layer; map `--hagilight-qq-surface`, `--hagilight-qq-text`, `--hagilight-qq-accent` and `--hagilight-qq-on-accent` to the site theme (defaults: `Canvas`, `CanvasText`, `#1765c9`, `#fff`). `--hagilight-qq-align: center` centers the pill. A link or number change goes in `src/qq-group.ts` and `src/qq-group-qr.ts`.
+The pill inherits the hero's text color. The card opens in the top layer; map `--hagilight-qq-surface`, `--hagilight-qq-text`, `--hagilight-qq-accent` and `--hagilight-qq-on-accent` to the site theme (defaults: `Canvas`, `CanvasText`, `#1765c9`, `#fff`). `--hagilight-qq-align: center` centers the pills. A QQ link or number change goes in `src/qq-group.ts` and `src/qq-group-qr.ts`; the Discord invite is `DISCORD_INVITE_URL` in the former and the `discord` entry in `src/links.ts`.
 
 Other entry points include `Copyright`, `PromotoBanner`, `GoogleAnalytics`, `PostHog`, and `Analytics51LA` Astro components; `@hagicode/hagilight-core/posthog-interactions` provides the interaction observers; `links`, `favicon`, `seo`, `seo-schema`, `rss`, `rss-ownership`, `promotions`, `analytics-events`, and `posthog-events` utilities; and `logo.png` and `favicon.ico` assets. `logo.png` is only the default brand icon of `RootTransit`; its `logo` prop replaces or hides it (see [Root transit](#root-transit-explicit-opt-in)). For example:
 

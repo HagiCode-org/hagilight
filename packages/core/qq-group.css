@@ -1,15 +1,18 @@
 /*
- * QQ group call to action. The pill takes its colors from the hero it sits in (currentColor); the card
+ * QQ group and Discord call to action. The pills take their colors from the hero it sits in (currentColor); the card
  * sits in the top layer and needs an opaque surface. A site maps these to its own theme:
  *   --hagilight-qq-surface, --hagilight-qq-text, --hagilight-qq-accent, --hagilight-qq-on-accent
  */
 .hagilight-qq {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: var(--hagilight-qq-align, flex-start);
   pointer-events: auto;
 }
 
-.hagilight-qq .hagilight-qq__trigger {
+.hagilight-qq .hagilight-qq__trigger,
+.hagilight-qq .hagilight-qq__discord {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -26,12 +29,14 @@
   letter-spacing: normal;
   line-height: 1.4;
   text-align: left;
+  text-decoration: none;
   text-transform: none;
   cursor: pointer;
   transition: background-color 160ms, border-color 160ms;
 }
 
-.hagilight-qq .hagilight-qq__trigger:hover {
+.hagilight-qq .hagilight-qq__trigger:hover,
+.hagilight-qq .hagilight-qq__discord:hover {
   border-color: color-mix(in srgb, currentColor 60%, transparent);
   background: color-mix(in srgb, currentColor 11%, transparent);
 }

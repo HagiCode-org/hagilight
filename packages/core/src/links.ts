@@ -240,7 +240,7 @@ const defaultLinks: Record<SiteLinkKey, LinkDefinition> = {
   rssLocale: { label: translations.rssLocale, href: '' },
   costCalculator: { label: translations.costCalculator, href: 'https://cost.hagicode.com', external: true },
   github: { label: translations.github, href: 'https://github.com/HagiCode-org/site', external: true },
-  discord: { label: translations.discord, href: 'https://discord.gg/qY662sJK', external: true },
+  discord: { label: translations.discord, href: 'https://discord.gg/b5kDHUcUZY', external: true },
   issueFeedback: { label: translations.issueFeedback, href: 'https://github.com/HagiCode-org/site/issues', external: true },
   contactEmail: { label: translations.contactEmail, href: 'mailto:support@hagicode.com' },
   qqGroup: { label: translations.qqGroup, href: 'https://qm.qq.com/q/Fwb0o094kw', external: true },

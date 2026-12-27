@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolveSiteLinks } from '../packages/core/dist/links.js';
-import { QQ_GROUP_COPY, QQ_GROUPS, placeQqCard, renderQqGroup } from '../packages/core/dist/qq-group.js';
+import { DISCORD_INVITE_URL, QQ_GROUP_COPY, QQ_GROUPS, placeQqCard, renderQqGroup } from '../packages/core/dist/qq-group.js';
 import { QQ_GROUP_QR } from '../packages/core/dist/qq-group-qr.js';
 
 test('each group has its number, its link and a QR code made for that link', () => {
@@ -32,6 +32,16 @@ test('the mod group renders its own number, name and link', () => {
   assert.ok(html.includes('Mods from hagicode'));
   assert.ok(html.includes('755123281') && !html.includes('610394020'));
   assert.ok(html.includes('id="hagilight-qq-mods-a-b-"'));
+});
+
+test('both groups in every locale also link to the Discord server from the footer', () => {
+  const link = resolveSiteLinks('en-US').community.find((item) => item.id === 'discord');
+  assert.equal(link.href, DISCORD_INVITE_URL);
+  for (const group of Object.keys(QQ_GROUPS)) {
+    for (const locale of Object.keys(QQ_GROUP_COPY)) {
+      assert.ok(renderQqGroup({ group, locale }).includes(`class="hagilight-qq__discord" href="${DISCORD_INVITE_URL}"`));
+    }
+  }
 });
 
 test('the card stays inside the viewport and flips above a low trigger', () => {
