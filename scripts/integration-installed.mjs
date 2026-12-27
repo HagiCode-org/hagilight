@@ -93,7 +93,7 @@ function verifyDefaultLinksAndAnalytics() {
     'https://docs.hagicode.com/en-US/blog/',
     'https://tasks.hagicode.com/',
     'https://github.com/HagiCode-org/site',
-    'https://discord.gg/qY662sJK',
+    'https://discord.gg/b5kDHUcUZY',
     'https://github.com/HagiCode-org/site/issues',
     'mailto:support@hagicode.com',
     'https://qm.qq.com/q/Fwb0o094kw',
@@ -161,7 +161,7 @@ function verifyDefaultLinksAndAnalytics() {
   );
   assert.match(
     html,
-    /href="https:\/\/discord\.gg\/qY662sJK"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/u,
+    /href="https:\/\/discord\.gg\/b5kDHUcUZY"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/u,
   );
   // Providers load only after consent: the page carries inert descriptors and no provider script tag.
   assert.ok(html.includes('data-hagilight-analytics="googleAnalytics"') && html.includes('G-EN03FMT2Q4'));
