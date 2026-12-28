@@ -203,11 +203,11 @@ The whole decision has a 1800 ms deadline. If nothing has answered by then the r
 
 **Session replay opt-in.** In a not-required region with `sessionReplay: 'optIn'`, PostHog session replay is held off even when the PostHog project enables it. The footer then offers "Allow session replay". Allowing it stores a normal `granted` record and starts replay on the current page, and replay follows the PostHog project setting on later visits. "Not now" stores nothing. The replay hold was verified with the real PostHog SDK in headless Chromium (`test/fixtures/posthog-replay-facts.json`).
 
-**Measurement discontinuity.** For a site that enables regional mode, GA4 and PostHog collection expands again after deployment. Data from then on is a second discontinuity and is not directly comparable with data collected since 2026-10-29. Operators must annotate the deployment date in GA4. The monorepo's `docs/google-analytics-integration-reference.md` has the full rules.
+**Measurement discontinuity.** For a site that enables regional mode, GA4 and PostHog collection expands again after deployment. Data from then on is a second discontinuity and is not directly comparable with data collected since 2026-10-29. Operators must annotate the deployment date in GA4.
 
 **Metadata.** When consent is on, `.well-known/hagilight.metadata.json` reports `features.consentMode` as `globalRequired` (every visitor requires consent) or `regional` (the site sets `regions`). It never contains the country list or the hook name.
 
-> **Legal notice:** This feature is product configuration and is not legal advice. The default country set, the inclusion of Brazil and the default hiding of "Cookie settings" for not-required visitors need confirmation by legal counsel. Site privacy notices may need matching updates; this project does not provide their wording. The monorepo reference `docs/google-analytics-integration-reference.md` (section 3.2) has the full rules.
+> **Legal notice:** This feature is product configuration and is not legal advice. The default country set, the inclusion of Brazil and the default hiding of "Cookie settings" for not-required visitors need confirmation by legal counsel. Site privacy notices may need matching updates; this project does not provide their wording.
 
 ## First-party links and campaign tags
 
