@@ -35,7 +35,7 @@ const expectedExports = {
     'storeSplashImage',
   ],
   '@hagicode/hagilight-core/analytics-setup': ['analyticsTags', 'resolveAnalytics', 'DEFAULT_GOOGLE_ANALYTICS_ID', 'DEFAULT_FIFTY_ONE_LA_ID'],
-  '@hagicode/hagilight-core/vite': ['hagilightAnalytics'],
+  '@hagicode/hagilight-core/vite': ['hagilightAnalytics', 'hagilightBootSplash'],
   '@hagicode/hagilight-core/posthog': ['DEFAULT_POSTHOG_API_KEY', 'POSTHOG_API_HOST', 'POSTHOG_UI_HOST', 'POSTHOG_DEFAULTS', 'POSTHOG_PERSON_PROFILES', 'POSTHOG_API_KEY_PATTERN', 'posthogInitScript'],
   '@hagicode/hagilight-core/links': ['resolveSiteLinks'],
   '@hagicode/hagilight-core/favicon': ['getHagilightFaviconDataUri', 'resolveFaviconHeadEntry'],

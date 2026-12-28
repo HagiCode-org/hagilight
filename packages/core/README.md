@@ -706,6 +706,25 @@ export default defineConfig({
 - The head tags include inline scripts when consent is off, so a strict `script-src` must allow them.
 - Astro renders its own HTML and never runs this hook. Astro sites use `hagilight()`, the Starlight plugin or the components.
 
+### Boot splash
+
+A single-page app's `<div id="root"></div>` stays blank until the bundle has loaded. `hagilightBootSplash()` fills it with one of the [default startup images](#image-paths-from-img-gen) on a dark background, with the site name and a spinner:
+
+```js
+import { hagilightAnalytics, hagilightBootSplash } from '@hagicode/hagilight-core/vite';
+
+export default defineConfig({
+  plugins: [hagilightBootSplash({ siteName: 'My App' }), hagilightAnalytics()],
+});
+```
+
+- The first `createRoot().render()` replaces the splash, so the app needs no code for it.
+- The image is requested from `https://img-gen.hagicode.com`. `splash` takes `baseUrl`, `prefix` and `count` to use another collection. A failed image leaves the dark background and the name.
+- The plugin changes the dev server and every build. Add it only where the splash is wanted.
+- The page needs an empty `<div id="root">`, and the build fails without one.
+- The shell's script and style are inline, so a CSP must allow both. The image origin is added to the `img-src` of a CSP `<meta>`.
+- `id` sets the shell's id. The shell also carries `data-product-splash-state` (`pending`, `ready` or `failed`) for an app that takes it over and animates it out.
+
 ## Analytics consent
 
 Analytics is off until a visitor grants it. With consent on (the default whenever a provider is enabled), Google Analytics, 51LA and PostHog leave only inert `application/json` descriptors in the page. The gate (`@hagicode/hagilight-core/consent-gate`) injects each loader once, after a grant, and nothing from the undecided period is queued or replayed. Consent-off output (`consent` prop `false`, or `analytics.consent.enabled: false` in a framework plugin) keeps the static loaders as before.
