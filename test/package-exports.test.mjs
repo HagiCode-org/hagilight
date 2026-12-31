@@ -121,6 +121,10 @@ const expectedExports = {
     'registerContentImages',
     'satteriContentImages',
   ],
+  '@hagicode/hagilight-core/header': ['resolveHeader'],
+  '@hagicode/hagilight-core/theme': ['applyTheme', 'restoreTheme', 'setThemeMode', 'themeBootScript', 'watchSystemTheme'],
+  '@hagicode/hagilight-core/language': ['resolveLanguages', 'selectLanguage', 'LANGUAGE_NAMES'],
+  '@hagicode/hagilight-core/menu': ['attachMenus'],
   '@hagicode/hagilight-core/footer-brand': [
     'FOOTER_BRAND_LOCALES',
     'pickFooterBrandLinks',

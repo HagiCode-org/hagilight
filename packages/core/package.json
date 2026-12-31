@@ -81,6 +81,23 @@
       "default": "./dist/footer-avatar.js"
     },
     "./Footer": "./Footer.astro",
+    "./Header": "./Header.astro",
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./language": {
+      "types": "./dist/language.d.ts",
+      "default": "./dist/language.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "default": "./dist/menu.js"
+    },
+    "./header": {
+      "types": "./dist/header.d.ts",
+      "default": "./dist/header.js"
+    },
     "./links": {
       "types": "./dist/links.d.ts",
       "default": "./dist/links.js"

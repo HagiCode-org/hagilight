@@ -29,6 +29,41 @@ attribution by itself. Plain-Astro sites that want the literal
 `@hagicode/hagilight/Footer`; that component reads the exact build-time version
 from `@hagicode/hagilight`'s own manifest, not from Astro.
 
+## Header
+
+A sticky site header with a logo and title, navigation, an optional language menu and theme button, the built-in HagiCode buttons, and a collapsed menu under 64rem.
+
+```astro
+---
+import Header from '@hagicode/hagilight-core/Header';
+---
+<Header
+  brand={{ name: 'My Site', subtitle: { 'en-US': 'Docs', 'zh-CN': '文档' }, logo: '/logo.png', logoDark: '/logo-dark.png' }}
+  nav={[{ id: 'docs', href: '/docs/', label: { 'en-US': 'Docs', 'zh-CN': '文档' } }]}
+  languages={[{ lang: 'en-US', href: '/' }, { lang: 'zh-CN', href: '/zh-CN/' }]}
+  themeToggle={{ storageKey: 'theme', modes: ['light', 'dark', 'system'], defaultMode: 'system' }}
+>
+  <a slot="end" href="/download/">Download</a>
+</Header>
+```
+
+- `brand`: every field is optional. `name` defaults to `HagiCode`; without `logo` the name's first character stands in; `logo: false` shows none. The `brand` slot replaces the whole block.
+- The GitHub icon is on by default; point it at the site's repository with `links.overrides.github`, or drop it with `github={false}`. `hagicode={false}` removes it with the buttons.
+- A sticky bar gains a shadow after scrolling. Menus close on an outside click, Escape, a followed link or when focus leaves.
+- The Download HagiCode and Product Docs buttons are on by default and move into the menu under 64rem; `hagicode={false}` removes them. They follow `links.overrides` and `links.removeLinks.quick` (`downloadClient`, `productDocs`), and `links.siteId` adds campaign tags (`utm_medium=header`). React chrome renders `resolveHeader().actions`.
+- `nav` replaces the default Home, Blog and Support links. Without it, `links.overrides` and `links.extraLinks.header` adjust the defaults. A link to the current page gets `aria-current`; on a subpage, pass `currentHref`.
+- `languages`: entries are tags or `{ lang, label, href, current }`; labels default to each language's own name. Without `href` the entry is a button: listen for `hagilight:languagechange` and switch in place. `languageStorageKey` stores the pick.
+- `themeToggle` sets `data-theme`, the `dark` class and `color-scheme` on `<html>`, stores the choice and dispatches `hagilight:themechange`. A stored choice is applied as the header is parsed; put `themeBootScript()` in `<head>` if the page must not flash.
+- Slots: `brand`, `start` (after the brand) and `end` (before the language menu; it stays visible on phones).
+- `sticky={false}` scrolls with the page.
+- The default look is neutral and follows light and dark. Style it with `--hagilight-header-bg`, `-color`, `-border`, `-accent`, `-accent-color` (text on the accent), `-height`, `-width`, `-radius` and `-z` (each prefixed `--hagilight-header`). The default background is `Canvas`, so a dark site without `color-scheme` sets `-bg` and `-color`.
+
+Starlight and Docusaurus sites keep their own header.
+
+### Without the component
+
+React and other chrome uses the same logic: `resolveHeader()` from `./header` (brand, nav with analytics attributes, languages, ten-language labels), `./theme` (`restoreTheme`, `setThemeMode`, `nextThemeMode`, `watchSystemTheme`, `themeBootScript`), `./language` (`resolveLanguages`, `selectLanguage`) and `./menu` (`attachMenus` for `<details data-hagilight-menu>`).
+
 ## QQ group and Discord call to action
 
 Two pills for a home page hero. The first shows the QQ group number and opens a card with a QR code, a copy button and the join link. The second links to the HagiCode Discord server, the same invite for every group and locale. They are meant to sit below the primary action, not replace it. `group="mods"` (755123281) is for SuperDucky and ModSift; every other site uses the default `main` group (610394020).

@@ -25,6 +25,14 @@ const sections = [
         example: "hagilight({\n  notFound: { redirect: { destination: 'https://index.hagicode.com/', seconds: 5 } },\n});",
       },
       {
+        id: 'header',
+        title: 'Site header',
+        kind: 'Component',
+        summary: '@hagicode/hagilight/Header and @hagicode/hagilight-core/Header render a sticky header with brand, navigation, language menu, dark/light button and a phone menu. @hagicode/hagilight-core/header resolves the links and ten-language labels.',
+        evidence: 'nav, languages, themeToggle, the brand, start and end slots, and the --hagilight-header-* variables customize it.',
+        example: "import Header from '@hagicode/hagilight/Header';\nimport CoreHeader from '@hagicode/hagilight-core/Header';\nimport { resolveHeader } from '@hagicode/hagilight-core/header';\nimport { restoreTheme } from '@hagicode/hagilight-core/theme';\nimport { resolveLanguages } from '@hagicode/hagilight-core/language';\nimport { attachMenus } from '@hagicode/hagilight-core/menu';\n\n<Header nav={[{ href: '/docs/', label: 'Docs' }]} themeToggle />",
+      },
+      {
         id: 'footer',
         title: 'Localized footer',
         kind: 'Live component',

@@ -1,0 +1,12 @@
+---
+import type { ComponentProps } from 'astro/types';
+import CoreHeader from '@hagicode/hagilight-core/Header';
+
+interface Props extends ComponentProps<typeof CoreHeader> {}
+---
+
+<CoreHeader {...Astro.props}>
+  <slot name="brand" slot="brand" />
+  <slot name="start" slot="start" />
+  <slot name="end" slot="end" />
+</CoreHeader>

@@ -25,6 +25,14 @@ const sections = [
         example: "hagilight({\n  notFound: { redirect: { destination: 'https://index.hagicode.com/', seconds: 5 } },\n});",
       },
       {
+        id: 'header',
+        title: '站点页眉',
+        kind: '组件',
+        summary: '@hagicode/hagilight/Header 与 @hagicode/hagilight-core/Header 渲染吸顶页眉，包含品牌、导航、语言菜单、深浅色按钮和手机菜单。链接与十种语言的标签由 @hagicode/hagilight-core/header 解析。',
+        evidence: '可以用 nav、languages、themeToggle、brand / start / end 插槽和 --hagilight-header-* 变量定制。',
+        example: "import Header from '@hagicode/hagilight/Header';\nimport CoreHeader from '@hagicode/hagilight-core/Header';\nimport { resolveHeader } from '@hagicode/hagilight-core/header';\nimport { restoreTheme } from '@hagicode/hagilight-core/theme';\nimport { resolveLanguages } from '@hagicode/hagilight-core/language';\nimport { attachMenus } from '@hagicode/hagilight-core/menu';\n\n<Header nav={[{ href: '/docs/', label: 'Docs' }]} themeToggle />",
+      },
+      {
         id: 'footer',
         title: '本地化页脚',
         kind: '实时组件',
