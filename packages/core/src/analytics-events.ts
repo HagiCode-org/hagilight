@@ -1,3 +1,4 @@
+import { withCampaignUtm } from './link-policy.js';
 import type { SiteLink, SiteLinkKey } from './links.js';
 
 export const GA_CATEGORIES = ['download', 'store', 'navigation', 'community', 'promotion'] as const;
@@ -13,7 +14,7 @@ export const GA_CATEGORY_ACTIONS: Readonly<Record<GaCategory, GaAction>> = Objec
   promotion: 'link_click',
 });
 
-export const GA_LOCATIONS = ['header', 'footer', 'footer_brand', 'article_promotion', 'promoto_banner'] as const;
+export const GA_LOCATIONS = ['header', 'footer', 'footer_brand', 'article_promotion', 'promoto_banner', 'cross_site'] as const;
 export type GaLocation = (typeof GA_LOCATIONS)[number];
 
 /** Shared links that report click events, keyed by `SiteLink.id`. Renaming a key changes its GA label. */
@@ -138,6 +139,33 @@ export function readTaggedClick(event: { composedPath(): readonly unknown[] }): 
 }
 
 /**
+ * Reports an event that does not come from a tagged click, for example one raised by a site's own
+ * tracker. Sends only while `gtag` is a function. Never throws.
+ */
+export function sendGaEvent(
+  tag: Omit<GaEventTag, 'location'> & { location: string },
+  getGtag: () => unknown = () => (globalThis as { gtag?: unknown }).gtag,
+): void {
+  try {
+    const gtag = getGtag();
+    if (typeof gtag !== 'function') return;
+    gtag('event', GA_CATEGORY_ACTIONS[tag.category], gaEventParams(tag));
+  } catch {
+    // Analytics must never interfere with the page.
+  }
+}
+
+function gaEventParams({ category, label, location, url }: GaEventTag): GaEventParams {
+  return {
+    event_category: category,
+    event_label: label,
+    link_location: location,
+    ...(url === undefined ? {} : { link_url: url }),
+    transport_type: 'beacon',
+  };
+}
+
+/**
  * Reports the first tagged element in the click's composed path. Never throws and never
  * touches the event, so navigation is unaffected.
  */
@@ -145,11 +173,53 @@ export function handleGaClick(event: { composedPath(): readonly unknown[] }, sen
   try {
     const tagged = readTaggedClick(event);
     if (!tagged) return;
-    send(GA_CATEGORY_ACTIONS[tagged.category], {
-      event_category: tagged.category,
-      event_label: tagged.label,
-      link_location: tagged.location,
-      ...(tagged.url === undefined ? {} : { link_url: tagged.url }),
+    send(GA_CATEGORY_ACTIONS[tagged.category], gaEventParams(tagged));
+  } catch {
+    // Analytics must never interfere with the click.
+  }
+}
+
+function isHagicodeHost(host: string): boolean {
+  return host === 'hagicode.com' || host.endsWith('.hagicode.com');
+}
+
+/**
+ * Handles a click from one `hagicode.com` site to another. Adds `utm_source=<source host>`,
+ * `utm_medium=crosslink` and `utm_content=cross_site` to a link that carries no `utm_*` key, and
+ * reports a `link_click` for a link that no `data-ga-*` tag already covers. Silent on other hosts
+ * (local development, previews). Never throws and never cancels the click.
+ */
+export function handleCrossSiteClick(
+  event: { composedPath(): readonly unknown[] },
+  currentUrl: string | undefined,
+  send: GaSend,
+): void {
+  try {
+    if (!currentUrl) return;
+    const current = new URL(currentUrl);
+    if (!isHagicodeHost(current.hostname)) return;
+    const path = event.composedPath();
+    const anchor = path.find((node): node is { href: string } => {
+      const candidate = node as { tagName?: unknown; href?: unknown } | null;
+      return candidate?.tagName === 'A' && typeof candidate.href === 'string' && candidate.href !== '';
+    });
+    if (!anchor) return;
+    const target = new URL(anchor.href);
+    if (target.protocol !== 'https:' || target.origin === current.origin || !isHagicodeHost(target.hostname)) return;
+    if (![...target.searchParams.keys()].some((key) => key.startsWith('utm_'))) {
+      anchor.href = withCampaignUtm(anchor.href, {
+        siteId: current.hostname,
+        medium: 'crosslink',
+        content: 'cross_site',
+        origin: current.origin,
+      });
+    }
+    if (path.some(isTaggedElement)) return;
+    send('link_click', {
+      event_category: 'navigation',
+      event_label: target.hostname,
+      link_location: 'cross_site',
+      link_url: anchor.href,
       transport_type: 'beacon',
     });
   } catch {
@@ -172,10 +242,13 @@ export function installGaEventTracking(
   if (marked[INSTALLED]) return false;
   marked[INSTALLED] = true;
   target.addEventListener('click', (event) => {
-    handleGaClick(event, (action, params) => {
+    const send: GaSend = (action, params) => {
       const gtag = getGtag();
       if (typeof gtag === 'function') gtag('event', action, params);
-    });
+    };
+    // Runs first, so a tagged link reports the destination with its campaign keys.
+    handleCrossSiteClick(event, (globalThis as { location?: { href?: string } }).location?.href, send);
+    handleGaClick(event, send);
   }, true);
   return true;
 }

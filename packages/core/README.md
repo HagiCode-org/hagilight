@@ -551,6 +551,7 @@ resolveSiteLinks('en-US', { siteId: 'docs' });
 - Existing `utm_source`, `utm_medium`, `utm_campaign` or `utm_content` values win; only missing keys are added. Other query parameters and the fragment are kept.
 - Tags are added after deduplication, so a tagged and a clean destination still collapse into one entry. `normalizeUrl` is unchanged. Canonical URLs, `og:url` and sitemap entries are built from page URLs and never contain `utm_*`.
 - Footer clicks report the tagged `href` as `link_url` in the GA click event. The `link_url` dimension therefore includes `utm_source` and `utm_medium` for first-party footer clicks. No new event parameter is added.
+- Cross-site clicks: on a `hagicode.com` host, the Google Analytics click listener also covers any link to another `hagicode.com` origin, including links in page content. A link without `utm_*` keys gets `utm_source=<source host>`, `utm_medium=crosslink` and `utm_content=cross_site` at click time. A link without `data-ga-*` attributes reports `link_click` with `event_category=navigation`, `event_label=<destination host>` and `link_location=cross_site`. Middle clicks and context-menu opens fire no `click` event and are not covered.
 
 ### Footer columns
 

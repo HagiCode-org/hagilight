@@ -7,7 +7,7 @@
 
 export type LinkClass = 'same-origin' | 'first-party' | 'third-party';
 export type LinkRel = 'noopener' | 'noopener noreferrer';
-export type CampaignMedium = 'article' | 'footer' | 'promoto';
+export type CampaignMedium = 'article' | 'crosslink' | 'footer' | 'promoto';
 
 export interface ClassifyLinkOptions {
   /** The hosting site's origin, e.g. `https://docs.hagicode.com`, when known. */

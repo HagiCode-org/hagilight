@@ -4,6 +4,8 @@ import {
   GA_CATEGORIES,
   GA_CATEGORY_ACTIONS,
   GA_LOCATIONS,
+  handleCrossSiteClick,
+  sendGaEvent,
   TRACKED_SITE_LINKS,
   gaEventAttributes,
   handleGaClick,
@@ -47,7 +49,7 @@ test('vocabulary derives the GA4 event name from the category', () => {
     community: 'link_click',
     promotion: 'link_click',
   });
-  assert.deepEqual([...GA_LOCATIONS], ['header', 'footer', 'footer_brand', 'article_promotion', 'promoto_banner']);
+  assert.deepEqual([...GA_LOCATIONS], ['header', 'footer', 'footer_brand', 'article_promotion', 'promoto_banner', 'cross_site']);
 });
 
 test('tracked site link inventory is a reviewed snapshot', () => {
@@ -323,4 +325,45 @@ test('GA output is identical after the readTaggedClick extraction', () => {
     { event_category: 'navigation', event_label: 'home', link_location: 'header', link_url: 'https://hagilight.example/', transport_type: 'beacon' },
   ]]);
   assert.deepEqual(collect(clickPath(new FakeElement({ 'data-ga-category': 'download' }))), []);
+});
+
+test('cross-site clicks between hagicode.com sites are tagged and reported once', () => {
+  const click = (href, from = 'https://docs.hagicode.com/guide/', extra = {}) => {
+    const sent = [];
+    const anchor = { tagName: 'A', href, getAttribute: (name) => extra[name] ?? null };
+    handleCrossSiteClick({ composedPath: () => [anchor] }, from, (action, params) => sent.push([action, params]));
+    return { href: anchor.href, sent };
+  };
+
+  const plain = click('https://index.hagicode.com/a?x=1#top');
+  assert.equal(plain.href, 'https://index.hagicode.com/a?x=1&utm_source=docs.hagicode.com&utm_medium=crosslink&utm_content=cross_site#top');
+  assert.equal(plain.sent.length, 1);
+  assert.equal(plain.sent[0][1].link_location, 'cross_site');
+  assert.equal(plain.sent[0][1].link_url, plain.href);
+
+  const campaign = 'https://hagicode.com/?utm_source=hagicode-docs';
+  assert.equal(click(campaign).href, campaign);
+
+  const tagged = click('https://hagicode.com/', undefined, { 'data-ga-category': 'navigation' });
+  assert.match(tagged.href, /utm_medium=crosslink/u);
+  assert.equal(tagged.sent.length, 0);
+
+  for (const [href, from] of [
+    ['https://docs.hagicode.com/other/'],
+    ['https://example.com/'],
+    ['https://hagicode.com.evil.test/'],
+    ['https://hagicode.com/', 'http://localhost:4321/'],
+  ]) {
+    const result = click(href, from);
+    assert.deepEqual(result, { href, sent: [] });
+  }
+});
+
+test('sendGaEvent sends the shared parameters only while gtag exists', () => {
+  const calls = [];
+  sendGaEvent({ category: 'download', label: 'desktop', location: 'home' }, () => (...args) => calls.push(args));
+  sendGaEvent({ category: 'download', label: 'desktop', location: 'home' }, () => undefined);
+  assert.deepEqual(calls, [['event', 'download_click', {
+    event_category: 'download', event_label: 'desktop', link_location: 'home', transport_type: 'beacon',
+  }]]);
 });
