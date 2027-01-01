@@ -52,13 +52,13 @@ import Header from '@hagicode/hagilight-core/Header';
 - A sticky bar gains a shadow after scrolling. Menus close on an outside click, Escape, a followed link or when focus leaves.
 - The Download HagiCode and Product Docs buttons are on by default and move into the menu under 64rem; `hagicode={false}` removes them. They follow `links.overrides` and `links.removeLinks.quick` (`downloadClient`, `productDocs`), and `links.siteId` adds campaign tags (`utm_medium=header`). React chrome renders `resolveHeader().actions`.
 - `nav` replaces the default Home, Blog and Support links. Without it, `links.overrides` and `links.extraLinks.header` adjust the defaults. A link to the current page gets `aria-current`; on a subpage, pass `currentHref`.
-- `languages`: entries are tags or `{ lang, label, href, current }`; labels default to each language's own name. Without `href` the entry is a button: listen for `hagilight:languagechange` and switch in place. `languageStorageKey` stores the pick.
+- `languages`: entries are tags or `{ lang, label, href, current }`; labels default to each language's own name. Without `href` the entry is a button: listen for `hagilight:languagechange` and switch in place. `languageStorageKey` stores the pick. The header's own labels and buttons follow the pick and `<html lang>`.
 - `themeToggle` sets `data-theme`, the `dark` class and `color-scheme` on `<html>`, stores the choice and dispatches `hagilight:themechange`. A stored choice is applied as the header is parsed; put `themeBootScript()` in `<head>` if the page must not flash.
 - Slots: `brand`, `start` (after the brand) and `end` (before the language menu; it stays visible on phones).
 - `sticky={false}` scrolls with the page.
 - The default look is neutral and follows light and dark. Style it with `--hagilight-header-bg`, `-color`, `-border`, `-accent`, `-accent-color` (text on the accent), `-height`, `-width`, `-radius` and `-z` (each prefixed `--hagilight-header`). The default background is `Canvas`, so a dark site without `color-scheme` sets `-bg` and `-color`.
 
-Starlight and Docusaurus sites keep their own header.
+Starlight sites keep their own header, which has the Download and Product Docs buttons on wide screens (`header: { hagicode: false }` removes them). Docusaurus sites keep their navbar.
 
 ### Without the component
 
