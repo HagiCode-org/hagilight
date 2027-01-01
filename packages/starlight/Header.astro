@@ -53,6 +53,25 @@ const shouldRenderSearch =
   </div>
 </div>
 
+<script>
+  // How much fits depends on the site's title, social icons and languages, so measure instead of
+  // guessing a breakpoint: drop the second button, then the text links, then the first button.
+  const fit = () => {
+    // Starlight's own page frame is also `.header`, so start from the group inside ours.
+    const group = document.querySelector<HTMLElement>('.right-group');
+    const header = group?.closest<HTMLElement>('.header');
+    if (!header || !group) return;
+    delete header.dataset.fit;
+    for (let level = 1; level <= 3; level += 1) {
+      if (group.getBoundingClientRect().right <= header.getBoundingClientRect().right + 1) return;
+      header.dataset.fit = String(level);
+    }
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+</script>
+
 <style>
   @layer starlight.core {
     .header {
@@ -144,6 +163,13 @@ const shouldRenderSearch =
       .header-actions {
         display: none;
       }
+    }
+
+    .header[data-fit] .header-actions a:not(.primary),
+    .header[data-fit='2'] .header-links,
+    .header[data-fit='3'] .header-links,
+    .header[data-fit='3'] .header-actions {
+      display: none;
     }
 
     @media (max-width: 72rem) {
