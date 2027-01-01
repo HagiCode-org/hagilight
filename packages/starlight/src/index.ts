@@ -231,7 +231,7 @@ interface SerializedOptions {
   imageLightboxEnabled: boolean;
   footerAvatar: ResolvedFooterAvatarOptions;
   links: SiteLinksOptions;
-  headerHagicode: boolean;
+  headerHagicode?: false;
   googleAnalyticsMeasurementId: string | undefined;
   fiftyOneLaId: string | undefined;
   posthogApiKey: string | undefined;
@@ -576,9 +576,9 @@ import Header from ${JSON.stringify(headerPath)};
 ${withLine(extensionDeclaration('headerEnd', 'ExtHeaderEnd'))}import options from '${optionsId}';
 ---
 
-${headerEndTag ? `<Header links={options.links} hagicode={options.headerHagicode}>
+${headerEndTag ? `<Header links={options.links}${serializedOptions.headerHagicode === false ? ' hagicode={false}' : ''}>
   ${headerEndTag}
-</Header>` : '<Header links={options.links} hagicode={options.headerHagicode} />'}
+</Header>` : `<Header links={options.links}${serializedOptions.headerHagicode === false ? ' hagicode={false}' : ''} />`}
 `
     : undefined;
   const promotionImport = serializedOptions.promotoEnabled
@@ -862,7 +862,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
     imageLightboxEnabled,
     footerAvatar,
     links: options.links ?? {},
-    headerHagicode,
+    ...(headerHagicode ? {} : { headerHagicode: false as const }),
     googleAnalyticsMeasurementId,
     fiftyOneLaId,
     posthogApiKey,
