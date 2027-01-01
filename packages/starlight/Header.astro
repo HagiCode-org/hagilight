@@ -5,17 +5,21 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { siteLinkGaAttributes } from '@hagicode/hagilight-core/analytics-events';
+import { resolveHeader } from '@hagicode/hagilight-core/header';
 import { resolveSiteLinks, type SiteLinksOptions } from '@hagicode/hagilight-core/links';
 import LanguageChooser from './LanguageChooser.astro';
 
 interface Props {
   links?: SiteLinksOptions;
+  /** The Download and Product Docs buttons. Defaults to `true`. */
+  hagicode?: boolean;
 }
 
-const { links } = Astro.props;
+const { links, hagicode } = Astro.props;
 const route = Astro.locals.starlightRoute;
 const locale = route.lang ?? route.locale;
 const resolvedLinks = resolveSiteLinks(locale, links);
+const { actions } = resolveHeader(locale, { links, hagicode });
 const shouldRenderSearch =
   config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
 ---
@@ -33,6 +37,13 @@ const shouldRenderSearch =
         <a href={link.href} target={link.target} rel={link.rel} {...siteLinkGaAttributes(link, 'header')}>{link.label}</a>
       ))}
     </nav>
+    {actions.length > 0 && (
+      <div class="header-actions">
+        {actions.map((link) => (
+          <a class:list={{ primary: link.primary }} href={link.href} target={link.target} rel={link.rel} {...link.analytics}>{link.label}</a>
+        ))}
+      </div>
+    )}
     <div class="sl-flex social-icons">
       <SocialIcons />
     </div>
@@ -93,6 +104,46 @@ const shouldRenderSearch =
     .header-links a:hover {
       background: var(--sl-color-gray-6);
       color: var(--sl-color-white);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .header-actions a {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: 0.5rem;
+      color: var(--sl-color-text);
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .header-actions a:hover {
+      border-color: var(--sl-color-text);
+    }
+
+    .header-actions a.primary {
+      border-color: var(--sl-color-text-accent);
+      background: var(--sl-color-text-accent);
+      color: var(--sl-color-black);
+    }
+
+    /* The bar also holds search, social icons and two choosers: the second button needs a wide screen. */
+    @media (max-width: 90rem) {
+      .header-actions a:not(.primary) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 64rem) {
+      .header-actions {
+        display: none;
+      }
     }
 
     @media (max-width: 72rem) {

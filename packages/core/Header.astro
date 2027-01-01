@@ -31,6 +31,25 @@ const header = resolveHeader(propLocale ?? Astro.currentLocale, { links, nav, cu
 const theme = themeToggle ? { storageKey: 'theme', modes: ['light', 'dark'] as const, ...(themeToggle === true ? {} : themeToggle) } : undefined;
 const currentLanguage = header.languages.find((entry) => entry.current);
 const { logo, logoDark, placeholder, name, subtitle } = header.brand;
+// A site that switches language in place gets each language's strings, applied in the browser.
+// Only what differs is sent, so a label the site translates itself is left alone.
+const inPlace = header.languages.some((entry) => entry.href === undefined);
+const linksOf = (resolved: typeof header) => [...resolved.nav, ...resolved.actions, ...(resolved.github ? [resolved.github] : [])];
+let translations: string | undefined;
+if (inPlace) {
+  const all = header.languages.map((entry) => ({
+    lang: entry.lang,
+    resolved: resolveHeader(entry.lang, { links, nav, brand, hagicode, github }),
+  }));
+  const varies = (id: string) => new Set(all.map(({ resolved }) => {
+    const link = linksOf(resolved).find((item) => item.id === id);
+    return `${link?.label}\n${link?.href}`;
+  })).size > 1;
+  translations = JSON.stringify(Object.fromEntries(all.map(({ lang, resolved }) => [lang, {
+    labels: resolved.labels,
+    links: Object.fromEntries(linksOf(resolved).filter((link) => varies(link.id)).map((link) => [link.id, [link.label, link.href]])),
+  }])));
+}
 // A wrapper forwarding an unfilled slot counts as filled, so the content decides.
 const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand')).trim() : '';
 ---
@@ -42,6 +61,7 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
   data-theme-default={theme?.defaultMode}
   data-theme-modes={theme?.modes.join(' ')}
   data-language-key={languageStorageKey}
+  data-i18n={translations}
 >
   <div class="hagilight-header__inner">
     <div class="hagilight-header__brand">
@@ -61,7 +81,7 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
     {header.nav.length > 0 && (
       <nav class="hagilight-header__nav" aria-label={header.labels.navigation}>
         {header.nav.map((link) => (
-          <a href={link.href} target={link.target} rel={link.rel} aria-current={link.current ? 'page' : undefined} {...link.analytics}>{link.label}</a>
+          <a data-link-id={link.id} href={link.href} target={link.target} rel={link.rel} aria-current={link.current ? 'page' : undefined} {...link.analytics}>{link.label}</a>
         ))}
       </nav>
     )}
@@ -70,7 +90,7 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
       {header.actions.length > 0 && (
         <div class="hagilight-header__hagicode">
           {header.actions.map((link) => (
-            <a class:list={{ 'hagilight-header__primary': link.primary }} href={link.href} target={link.target} rel={link.rel} {...link.analytics}>{link.label}</a>
+            <a class:list={{ 'hagilight-header__primary': link.primary }} data-link-id={link.id} href={link.href} target={link.target} rel={link.rel} {...link.analytics}>{link.label}</a>
           ))}
         </div>
       )}
@@ -92,7 +112,7 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
         </details>
       )}
       {header.github && (
-        <a class="hagilight-header__icon" href={header.github.href} target={header.github.target} rel={header.github.rel} aria-label={header.github.label} title={header.github.label} {...header.github.analytics}>
+        <a class="hagilight-header__icon" data-link-id={header.github.id} href={header.github.href} target={header.github.target} rel={header.github.rel} aria-label={header.github.label} title={header.github.label} {...header.github.analytics}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6.3-2.8M15 21.5v-3.7c0-1 .1-1.5-.5-2 2.9-.3 5.9-1.4 5.9-6.400a5 5 0 0 0-1.400-3.400 4.600 4.600 0 0 0-.100-3.500s-1.100-.3-3.600 1.400a12.300 12.300 0 0 0-6.400 0C6.400 2.200 5.300 2.500 5.300 2.500a4.600 4.600 0 0 0-.1 3.500 5 5 0 0 0-1.400 3.500c0 5 3 6.100 5.900 6.400-.6.5-.6 1.200-.6 2v3.6" /></svg>
         </a>
       )}
@@ -118,10 +138,10 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
           <nav aria-label={header.labels.navigation}>
             <ul>
               {header.nav.map((link) => (
-                <li><a href={link.href} target={link.target} rel={link.rel} aria-current={link.current ? 'page' : undefined} {...link.analytics}>{link.label}</a></li>
+                <li><a data-link-id={link.id} href={link.href} target={link.target} rel={link.rel} aria-current={link.current ? 'page' : undefined} {...link.analytics}>{link.label}</a></li>
               ))}
               {header.actions.map((link) => (
-                <li><a href={link.href} target={link.target} rel={link.rel} {...link.analytics}>{link.label}</a></li>
+                <li><a data-link-id={link.id} href={link.href} target={link.target} rel={link.rel} {...link.analytics}>{link.label}</a></li>
               ))}
             </ul>
           </nav>
@@ -161,6 +181,50 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
   };
 
   attachMenus();
+  const translate = (lang: string) => {
+    const bar = document.querySelector<HTMLElement>('.hagilight-header[data-i18n]');
+    const all = bar && JSON.parse(bar.dataset.i18n!);
+    // The page may name a shorter tag than the menu does.
+    const key = all && Object.keys(all).find((tag) => tag === lang || tag.split('-')[0] === lang);
+    if (!bar || !key) return;
+    const { labels, links } = all[key];
+    bar.querySelectorAll<HTMLAnchorElement>('[data-link-id]').forEach((anchor) => {
+      const entry = links[anchor.dataset.linkId!];
+      if (!entry) return;
+      const [label, href] = entry;
+      anchor.setAttribute('href', href);
+      if (anchor.classList.contains('hagilight-header__icon')) {
+        anchor.setAttribute('aria-label', label);
+        anchor.title = label;
+      } else {
+        anchor.textContent = label;
+      }
+    });
+    bar.querySelectorAll('nav').forEach((nav) => nav.setAttribute('aria-label', labels.navigation));
+    bar.querySelector('.hagilight-header__mobile summary')?.setAttribute('aria-label', labels.menu);
+    const button = bar.querySelector<HTMLElement>('.hagilight-header__theme');
+    if (button) {
+      button.dataset.label = labels.theme;
+      for (const name of ['light', 'dark', 'system']) {
+        button.dataset[`mode${name[0]!.toUpperCase()}${name.slice(1)}`] = labels.modes[name];
+      }
+    }
+    const menu = bar.querySelector('.hagilight-header__languages');
+    menu?.querySelectorAll<HTMLElement>('[data-lang]').forEach((item) => {
+      const current = item.dataset.lang === key;
+      item.toggleAttribute('aria-current', current);
+      if (current) item.setAttribute('aria-current', 'true');
+      if (!current) return;
+      const summary = menu.querySelector('summary')!;
+      summary.dataset.label = labels.language;
+      summary.querySelector('span')!.textContent = item.textContent;
+      summary.setAttribute('aria-label', `${labels.language}: ${item.textContent}`);
+    });
+    paint();
+  };
+  // Sites that restore a stored language set <html lang> themselves.
+  new MutationObserver(() => translate(document.documentElement.lang))
+    .observe(document.documentElement, { attributeFilter: ['lang'] });
   // A shadow once the page moves under the bar.
   const shade = () => document.querySelector('.hagilight-header--sticky')?.toggleAttribute('data-scrolled', window.scrollY > 4);
   addEventListener('scroll', shade, { passive: true });
@@ -189,6 +253,7 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
     summary.querySelector('span')!.textContent = picked.textContent;
     summary.setAttribute('aria-label', `${summary.dataset.label}: ${picked.textContent}`);
     menu.open = false;
+    translate(picked.dataset.lang!);
     selectLanguage(picked.dataset.lang!, picked.closest<HTMLElement>('.hagilight-header')!.dataset.languageKey);
   });
 </script>
@@ -317,7 +382,18 @@ const customBrand = Astro.slots.has('brand') ? (await Astro.slots.render('brand'
     text-overflow: ellipsis;
   }
 
+  .hagilight-header__title > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* A long subtitle takes a second line on narrow screens instead of being cut off. */
   .hagilight-header__title small {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0;

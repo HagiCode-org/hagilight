@@ -186,7 +186,8 @@ export interface HagilightStarlightOptions {
    * the file and the plain-Astro integration defers to it.
    */
   metadata?: boolean | HagilightMetadataOptions;
-  header?: HagilightToggleOptions;
+  /** `hagicode: false` removes the Download and Product Docs buttons. */
+  header?: HagilightToggleOptions & { hagicode?: boolean };
   notFoundPage?: HagilightNotFoundPageOptions;
   rss?: HagilightRssOptions;
   analytics?: HagilightAnalyticsOptions;
@@ -230,6 +231,7 @@ interface SerializedOptions {
   imageLightboxEnabled: boolean;
   footerAvatar: ResolvedFooterAvatarOptions;
   links: SiteLinksOptions;
+  headerHagicode: boolean;
   googleAnalyticsMeasurementId: string | undefined;
   fiftyOneLaId: string | undefined;
   posthogApiKey: string | undefined;
@@ -574,9 +576,9 @@ import Header from ${JSON.stringify(headerPath)};
 ${withLine(extensionDeclaration('headerEnd', 'ExtHeaderEnd'))}import options from '${optionsId}';
 ---
 
-${headerEndTag ? `<Header links={options.links}>
+${headerEndTag ? `<Header links={options.links} hagicode={options.headerHagicode}>
   ${headerEndTag}
-</Header>` : '<Header links={options.links} />'}
+</Header>` : '<Header links={options.links} hagicode={options.headerHagicode} />'}
 `
     : undefined;
   const promotionImport = serializedOptions.promotoEnabled
@@ -761,6 +763,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
   const input: Record<string, unknown> = options;
   const header = optionalRecord(input.header, 'header');
   const headerEnabled = optionalBoolean(header, 'enabled', 'header enabled') !== false;
+  const headerHagicode = optionalBoolean(header, 'hagicode', 'header hagicode') !== false;
   const notFoundPage = optionalRecord(input.notFoundPage, 'notFoundPage');
   const notFoundPageEnabled = optionalBoolean(notFoundPage, 'enabled', 'notFoundPage enabled') !== false;
   const notFoundRedirect = resolveNotFoundRedirect(notFoundPage?.redirect, 'notFoundPage.redirect');
@@ -859,6 +862,7 @@ export default function hagilight(options: HagilightStarlightOptions = {}): Star
     imageLightboxEnabled,
     footerAvatar,
     links: options.links ?? {},
+    headerHagicode,
     googleAnalyticsMeasurementId,
     fiftyOneLaId,
     posthogApiKey,

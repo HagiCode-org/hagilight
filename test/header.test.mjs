@@ -93,6 +93,7 @@ const languages = [{ lang: 'en-US', href: '/' }, 'zh-CN'];
   assert.match(html, />Fixture</u);
   assert.match(html, /href="\/"[^>]*aria-current="page"/u);
   assert.match(html, /<button[^>]*data-lang="zh-CN"/u);
+  assert.match(html, /data-i18n="[^"]*下载 HagiCode/u);
   assert.match(html, /hagilight-header__placeholder[^>]*>F</u);
   assert.match(html, /aria-current="true"[^>]*>English</u);
   assert.match(html, /hagilight-header__theme/u);
